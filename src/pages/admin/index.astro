@@ -127,7 +127,7 @@ const installazione: Health = {
   score: crashRate === null ? 50 : scoreInverso(crashRate, 0.5, 2.5),
   label: 'Installazione',
   big: crashRate === null ? '—' : `${crashRate.toFixed(1)}%`,
-  note: crashRate === null ? 'Play API n/d' : 'crash rate 28gg',
+  note: crashRate === null ? 'Play: dati insufficienti (fuori dalla media)' : 'crash rate 28gg',
   trend: crashRate === null || stab === null
     ? 'na'
     : stab.crashRateOggi === null
@@ -176,8 +176,11 @@ const gradimento: Health = {
 };
 
 const dimensioni: Health[] = [fruizione, installazione, utilizzo, utilita, gradimento];
+// Installazione senza dati Play (crash rate null) non pesa sulla media:
+// un 50 neutro inventato falserebbe la diagnosi.
+const dimensioniMisurate = dimensioni.filter((d) => !(d.label === 'Installazione' && crashRate === null));
 const scoreAggregato = Math.round(
-  dimensioni.reduce((s, d) => s + d.score, 0) / dimensioni.length,
+  dimensioniMisurate.reduce((s, d) => s + d.score, 0) / dimensioniMisurate.length,
 );
 const scoreLabel = scoreAggregato >= 70 ? 'ottimo' : scoreAggregato >= 40 ? 'da monitorare' : 'critico';
 const scoreColor = scoreAggregato >= 70 ? 'text-emerald-400' : scoreAggregato >= 40 ? 'text-amber-300' : 'text-red-400';
@@ -287,7 +290,7 @@ const fmtSoloData = (iso: string) =>
             <div class="text-right flex-1 sm:flex-initial">
               <div class="text-[10px] uppercase tracking-widest text-navy-400">Diagnosi</div>
               <div class={`text-base sm:text-lg font-extrabold uppercase ${scoreColor}`}>{scoreLabel}</div>
-              <div class="text-[10px] text-navy-500 mt-1 max-w-[140px] ml-auto">media delle 5 dimensioni</div>
+              <div class="text-[10px] text-navy-500 mt-1 max-w-[140px] ml-auto">media delle dimensioni misurate</div>
             </div>
           </div>
         </div>

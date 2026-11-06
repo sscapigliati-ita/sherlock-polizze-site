@@ -1,20 +1,22 @@
 ---
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { listaOggettiInstalls, ispezionaCsvMese, freshnessReporting } from '../../lib/play';
+import { listaOggettiInstalls, ispezionaCsvMese, freshnessReporting, diagQueryVitals } from '../../lib/play';
 
 const oggi = new Date();
 const ymCorrente = `${oggi.getUTCFullYear()}${String(oggi.getUTCMonth() + 1).padStart(2, '0')}`;
 const meseScorso = new Date(oggi); meseScorso.setUTCMonth(oggi.getUTCMonth() - 1);
 const ymScorso = `${meseScorso.getUTCFullYear()}${String(meseScorso.getUTCMonth() + 1).padStart(2, '0')}`;
 
-const [oggetti, csvScorso, csvCorrente, freshCrash, freshAnr, freshErr] = await Promise.all([
+const [oggetti, csvScorso, csvCorrente, freshCrash, freshAnr, freshErr, qCrash, qAnr] = await Promise.all([
   listaOggettiInstalls(200),
   ispezionaCsvMese(ymScorso),
   ispezionaCsvMese(ymCorrente),
   freshnessReporting('crashRateMetricSet'),
   freshnessReporting('anrRateMetricSet'),
   freshnessReporting('errorCountMetricSet'),
+  diagQueryVitals('crashRateMetricSet', 'userPerceivedCrashRate'),
+  diagQueryVitals('anrRateMetricSet', 'userPerceivedAnrRate'),
 ]);
 
 const adminEmail = Astro.locals.adminEmail ?? '';
@@ -42,6 +44,21 @@ const ordinati = [...oggetti.oggetti].sort((a, b) => b.updated.localeCompare(a.u
               <span class="text-navy-400"> · freshness mancante</span>
             )}
             {f.errore && <span class="text-red-400"> · {f.errore}</span>}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-gold-400 text-xs font-bold tracking-widest mb-2">QUERY VITALS 28GG — RIGHE RESTITUITE</h2>
+      <div class="rounded-xl bg-navy-900/50 border border-navy-700 p-3 font-mono text-xs">
+        {[qCrash, qAnr].map((q) => (
+          <div class="mb-1">
+            <span class="text-gold-300">{q.metricSet}</span>
+            {' · righe: '}<span class={q.righe > 0 ? 'text-emerald-400' : 'text-amber-400'}>{q.righe}</span>
+            {q.primo && <span> · {q.primo} → {q.ultimo}</span>}
+            {q.righe === 0 && !q.errore && <span class="text-navy-400"> · nessun dato pubblicato da Play (utenti insufficienti?)</span>}
+            {q.errore && <span class="text-red-400"> · {q.errore}</span>}
           </div>
         ))}
       </div>

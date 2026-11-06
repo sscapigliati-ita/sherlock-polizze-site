@@ -412,3 +412,22 @@ export async function leggiUsoApp(): Promise<UsoApp> {
     }
   });
 }
+
+// ===== Diagnostica raw query vitals (usata da /admin/play-diag) =====
+// Mostra quante righe restituisce davvero la Reporting API per la finestra
+// dei 28 giorni: 0 righe con status 200 = Play non pubblica le metriche
+// (tipicamente per pochi utenti), non un errore del nostro codice.
+export type DiagQueryVitals = { metricSet: string; righe: number; primo?: string; ultimo?: string; errore?: string };
+
+export async function diagQueryVitals(
+  metricSet: 'crashRateMetricSet' | 'anrRateMetricSet',
+  metric: string,
+): Promise<DiagQueryVitals> {
+  try {
+    const rows = await queryMetricSet(metricSet, [metric], 28);
+    const serie = rowsAdSerie(rows, metric);
+    return { metricSet, righe: rows.length, primo: serie[0]?.giorno, ultimo: serie.at(-1)?.giorno };
+  } catch (e: any) {
+    return { metricSet, righe: 0, errore: e?.message ?? String(e) };
+  }
+}
