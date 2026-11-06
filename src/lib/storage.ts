@@ -328,6 +328,7 @@ export type PayPalProcessingStats = {
   withCaptureId: number;
   stuckProcessing: number; // record processing con updatedAt > 10 min fa
   ultimoAggiornamento?: string; // ISO più recente tra tutti i record
+  falliti: Array<{ orderId: string; errorReason?: string; plan?: string; updatedAt: string }>;
 };
 
 export async function contaPayPalProcessing(): Promise<PayPalProcessingStats> {
@@ -338,6 +339,7 @@ export async function contaPayPalProcessing(): Promise<PayPalProcessingStats> {
     failed: 0,
     withCaptureId: 0,
     stuckProcessing: 0,
+    falliti: [],
   };
   const dieciMinFa = Date.now() - 10 * 60 * 1000;
 
@@ -347,7 +349,10 @@ export async function contaPayPalProcessing(): Promise<PayPalProcessingStats> {
       stats.total++;
       if (rec.status === 'processing') stats.processing++;
       else if (rec.status === 'completed') stats.completed++;
-      else if (rec.status === 'failed') stats.failed++;
+      else if (rec.status === 'failed') {
+        stats.failed++;
+        stats.falliti.push({ orderId: rec.orderId, errorReason: rec.errorReason, plan: rec.plan, updatedAt: rec.updatedAt });
+      }
       if (rec.captureId) stats.withCaptureId++;
       if (rec.status === 'processing' && new Date(rec.updatedAt).getTime() < dieciMinFa) {
         stats.stuckProcessing++;
@@ -384,7 +389,10 @@ export async function contaPayPalProcessing(): Promise<PayPalProcessingStats> {
       stats.total++;
       if (rec.status === 'processing') stats.processing++;
       else if (rec.status === 'completed') stats.completed++;
-      else if (rec.status === 'failed') stats.failed++;
+      else if (rec.status === 'failed') {
+        stats.failed++;
+        stats.falliti.push({ orderId: rec.orderId, errorReason: rec.errorReason, plan: rec.plan, updatedAt: rec.updatedAt });
+      }
       if (rec.captureId) stats.withCaptureId++;
       if (rec.status === 'processing' && new Date(rec.updatedAt).getTime() < dieciMinFa) {
         stats.stuckProcessing++;
