@@ -64,6 +64,9 @@ export default defineConfig({
         // Niente navigateFallback globale: era la causa di "Sembri offline" falsi positivi
         // su connessioni mobili lente. Il fallback offline si attiva solo via runtimeCaching
         // catch handler sotto.
+        // @vite-pwa/astro imposta di default navigateFallback '/': ogni URL non in precache
+        // (es. /app?gclid=..., nuove guide) veniva servito con la HOME. Disattivato esplicitamente.
+        navigateFallback: null,
         navigateFallbackDenylist: [
           /^\/admin/,
           /^\/abbonati/,

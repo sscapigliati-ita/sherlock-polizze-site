@@ -54,6 +54,116 @@ const jsonLd = [
 >
   <Header slot="header" />
 
+  <section id="hero-app" class="px-5 pt-14 pb-16 max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-[3fr_2fr] gap-10 items-start">
+      <div>
+        <a href="/esempio-report" data-track="hero_badge_esempio_click" class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/40 px-3 py-1 rounded-full text-xs text-emerald-300 font-semibold mb-3 hover:bg-emerald-500/20 transition">
+          <span class="bg-emerald-400 text-navy-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded">METODO</span>
+          Guarda una simulazione di analisi
+        </a>
+        <div class="inline-flex items-center gap-2 bg-gold-400/10 border border-gold-400/30 px-3 py-1 rounded-full text-xs text-gold-400 font-semibold mb-5 ml-0 sm:ml-2">
+          <span class="w-1.5 h-1.5 bg-gold-400 rounded-full animate-pulse"></span>
+          1ª analisi gratis · Nessuna carta richiesta
+        </div>
+        <h1 class="text-4xl lg:text-5xl xl:text-[3.6rem] font-extrabold text-white tracking-tight leading-[1.05] mb-5">
+          La compagnia ti ha detto no? Fai leggere la polizza a Sherlock.
+        </h1>
+        <p class="text-lg text-navy-100 leading-relaxed mb-6">
+          Carica la polizza o la lettera di diniego. In 30 secondi Sherlock ti dice
+          <strong class="text-white">cosa copre davvero, quali clausole puoi contestare</strong>
+          e prepara il reclamo da inviare via PEC.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="/app/"
+            data-track="hero_cta_polizza_click"
+            class="bg-gold-400 text-navy-900 font-extrabold text-lg px-7 py-4 rounded-xl hover:bg-gold-300 transition shadow-lg shadow-gold-400/25 text-center"
+          >
+            Analizza la mia polizza gratis
+          </a>
+          <a
+            href="/esempio-report"
+            data-track="hero_cta_esempio_click"
+            class="border border-navy-600 text-navy-100 font-semibold text-base px-5 py-4 rounded-xl hover:bg-navy-800 transition text-center"
+          >
+            Guarda un report di esempio
+          </a>
+        </div>
+        <p class="text-sm text-navy-300 mt-3">
+          Prima analisi gratis, senza registrazione e senza carta. Se hai ragione, la lettera per il tuo caso costa 3,99&nbsp;€ una volta sola.
+        </p>
+        <p class="text-sm text-navy-400 mt-5 leading-relaxed">
+          Sherlock individua garanzie, esclusioni, franchigie e clausole contestabili.
+          Se serve, prepara una bozza di <strong class="text-white">reclamo PEC o esposto IVASS</strong>
+          con i riferimenti normativi giusti.
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-navy-400">
+          <span>Preferisci l'app nativa?</span>
+          <a
+            href={playStoreUrl}
+            target="_blank"
+            rel="noopener"
+            data-preserve-android="1"
+            data-track="hero_cta_playstore_click"
+            class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold underline underline-offset-4 decoration-emerald-400/40"
+          >
+            <span aria-hidden="true">▶</span>
+            Scarica l'app Android su Google Play
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-5 h-full">
+      <div class="bg-gradient-to-br from-navy-800 to-navy-900 border border-navy-700 rounded-2xl p-6 shadow-2xl">
+        <div class="text-xs uppercase tracking-widest text-navy-400 mb-3">Esempio di report Sherlock</div>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center justify-between p-3 rounded-lg bg-red-500/10 border border-red-500/30">
+            <span class="text-navy-200">Rischio complessivo</span>
+            <span class="font-bold text-red-300 uppercase tracking-wider">Alto</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
+            <span class="text-navy-200">Clausole critiche trovate</span>
+            <span class="font-bold text-amber-300">4</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
+            <span class="text-navy-200">Franchigie / scoperti</span>
+            <span class="font-bold text-amber-300">2</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg bg-navy-950 border border-navy-700">
+            <span class="text-navy-200">Azione consigliata</span>
+            <span class="font-bold text-white">Reclamo</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+            <span class="text-navy-200">Lettera pronta</span>
+            <span class="font-bold text-emerald-300">Sì</span>
+          </div>
+        </div>
+        <div class="mt-5 pt-5 border-t border-navy-700">
+          <div class="text-xs uppercase tracking-widest text-navy-400 mb-2">Tipi di polizze analizzate</div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            {['RC auto','Casa','Vita','Salute','Infortuni','RC professionale','Viaggio','Multirischi'].map(t => (
+              <span class="bg-navy-800 text-navy-200 px-2.5 py-1 rounded">{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <a
+        href="/esempio-report"
+        data-track="hero_cta_esempio_click"
+        class="text-sm text-navy-400 hover:text-gold-300 underline underline-offset-4 transition"
+      >
+        Scopri come viene costruito il report →
+      </a>
+      <p class="text-xs text-navy-500">
+        Disponibile su Web, Android e iPhone (installabile come app) · Pagamento PayPal · Nessun rinnovo automatico
+      </p>
+    </div>
+  </section>
+
   <section
     aria-labelledby="caso-studio-hero"
     class="relative overflow-hidden border-b border-gold-400/40 bg-gradient-to-br from-navy-900 via-navy-950 to-navy-900"
@@ -110,131 +220,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <section id="hero-app" class="px-5 pt-14 pb-16 max-w-6xl mx-auto">
-    <div class="grid lg:grid-cols-[2fr_3fr] gap-8 items-stretch">
-      <div>
-        <a href="/esempio-report" data-track="hero_badge_esempio_click" class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/40 px-3 py-1 rounded-full text-xs text-emerald-300 font-semibold mb-3 hover:bg-emerald-500/20 transition">
-          <span class="bg-emerald-400 text-navy-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded">METODO</span>
-          Guarda una simulazione di analisi
-        </a>
-        <div class="inline-flex items-center gap-2 bg-gold-400/10 border border-gold-400/30 px-3 py-1 rounded-full text-xs text-gold-400 font-semibold mb-5 ml-0 sm:ml-2">
-          <span class="w-1.5 h-1.5 bg-gold-400 rounded-full animate-pulse"></span>
-          1ª analisi gratis · Nessuna carta richiesta
-        </div>
-        <h1 class="text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.05] mb-5">
-          La compagnia ti ha detto <span class="text-red-400">no</span>?<br />
-          <span class="text-gold-400">Prima di arrenderti</span>, fai leggere la polizza a Sherlock.
-        </h1>
-        <p class="text-lg text-navy-100 leading-relaxed mb-6">
-          <strong class="text-white">Hai ricevuto un rifiuto dalla compagnia?</strong><br />
-          Carica il testo del diniego o la polizza: Sherlock ti aiuta a capire
-          <strong class="text-white">quali punti verificare</strong>.
-        </p>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <a
-            href="/app/"
-            data-track="hero_cta_polizza_click"
-            class="bg-gold-400 text-navy-900 font-bold text-base px-4 py-4 rounded-xl hover:bg-gold-300 transition shadow-lg shadow-gold-400/20 text-center"
-          >
-            Analizza una polizza
-          </a>
-          <a
-            href="/app/"
-            data-track="hero_cta_diniego_click"
-            class="bg-red-500/15 border border-red-500/40 text-red-100 font-bold text-base px-4 py-4 rounded-xl hover:bg-red-500/25 transition text-center"
-          >
-            Analizza un diniego
-          </a>
-          <a
-            href="/esempio-report"
-            data-track="hero_cta_esempio_click"
-            class="border border-navy-600 text-navy-100 font-semibold text-base px-4 py-4 rounded-xl hover:bg-navy-800 transition text-center"
-          >
-            Guarda esempio report
-          </a>
-        </div>
-        <p class="text-sm text-navy-400 mt-5 leading-relaxed">
-          Sherlock individua garanzie, esclusioni, franchigie e clausole contestabili.
-          Se serve, prepara una bozza di <strong class="text-white">reclamo PEC o esposto IVASS</strong>
-          con i riferimenti normativi giusti.
-        </p>
-        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-navy-400">
-          <span>Preferisci l'app nativa?</span>
-          <a
-            href={playStoreUrl}
-            target="_blank"
-            rel="noopener"
-            data-preserve-android="1"
-            data-track="hero_cta_playstore_click"
-            class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold underline underline-offset-4 decoration-emerald-400/40"
-          >
-            <span aria-hidden="true">▶</span>
-            Scarica l'app Android su Google Play
-          </a>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-5 h-full">
-      <div class="bg-gradient-to-br from-navy-800 to-navy-900 border border-navy-700 rounded-2xl p-6 shadow-2xl">
-        <div class="text-xs uppercase tracking-widest text-navy-400 mb-3">Esempio di report Sherlock</div>
-        <div class="space-y-3 text-sm">
-          <div class="flex items-center justify-between p-3 rounded-lg bg-red-500/10 border border-red-500/30">
-            <span class="text-navy-200">Rischio complessivo</span>
-            <span class="font-bold text-red-300 uppercase tracking-wider">Alto</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
-            <span class="text-navy-200">Clausole critiche trovate</span>
-            <span class="font-bold text-amber-300">4</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
-            <span class="text-navy-200">Franchigie / scoperti</span>
-            <span class="font-bold text-amber-300">2</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-navy-950 border border-navy-700">
-            <span class="text-navy-200">Azione consigliata</span>
-            <span class="font-bold text-white">Reclamo</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-            <span class="text-navy-200">Lettera pronta</span>
-            <span class="font-bold text-emerald-300">Sì</span>
-          </div>
-        </div>
-        <div class="mt-5 pt-5 border-t border-navy-700">
-          <div class="text-xs uppercase tracking-widest text-navy-400 mb-2">Tipi di polizze analizzate</div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            {['RC auto','Casa','Vita','Salute','Infortuni','RC professionale','Viaggio','Multirischi'].map(t => (
-              <span class="bg-navy-800 text-navy-200 px-2.5 py-1 rounded">{t}</span>
-            ))}
-          </div>
-        </div>
-      </div>
-        <div class="flex-1 min-h-0 relative">
-          <img
-            src="/logo-sherlock.png"
-            alt="Sherlock"
-            width="512"
-            height="900"
-            class="absolute inset-0 m-auto max-h-full max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl shadow-black/60 ring-1 ring-gold-400/20"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <a
-        href="/esempio-report"
-        data-track="hero_cta_esempio_click"
-        class="text-sm text-navy-400 hover:text-gold-300 underline underline-offset-4 transition"
-      >
-        Scopri come viene costruito il report →
-      </a>
-      <p class="text-xs text-navy-500">
-        Disponibile su Web, Android e iPhone (installabile come app) · Pagamento PayPal · Nessun rinnovo automatico
-      </p>
-    </div>
-  </section>
 
   <section class="bg-navy-900 border-y border-navy-800 px-5 py-16">
     <div class="max-w-6xl mx-auto">
