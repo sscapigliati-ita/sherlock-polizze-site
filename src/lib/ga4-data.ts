@@ -179,6 +179,59 @@ export async function leggiAnalyticsProperty(
   }
 }
 
+export type PassoFunnel = { evento: string; utenti: number; eventi: number };
+export type FunnelResult = { giorni: number; passi: PassoFunnel[]; dettaglioErrori: Array<{ evento: string; motivo: string; eventi: number }> } | { errore: string };
+
+/**
+ * Imbuto di conversione: utenti ed eventi per ciascun nome evento richiesto,
+ * più il dettaglio dei parametri `reason` per gli errori di pagamento Play.
+ */
+export async function leggiFunnel(eventi: string[], giorni = 90): Promise<FunnelResult> {
+  const propertyId = envVar('GA4_PROPERTY_ID_ADS');
+  if (!propertyId) return { errore: 'GA4_PROPERTY_ID_ADS non configurata' };
+  try {
+    return await cached(`ga4:v2:funnel:${propertyId}:${giorni}:${eventi.join(',')}`, 60 * 60, async () => {
+      const range = { startDate: `${giorni}daysAgo`, endDate: 'today' };
+      const res = await runReport(propertyId, {
+        dateRanges: [range],
+        dimensions: [{ name: 'eventName' }],
+        metrics: [{ name: 'totalUsers' }, { name: 'eventCount' }],
+        dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: eventi } } },
+        limit: 100,
+      });
+      const mappa = new Map<string, PassoFunnel>();
+      for (const r of res.rows ?? []) {
+        const evento = r.dimensionValues?.[0]?.value ?? '';
+        mappa.set(evento, { evento, utenti: Number(r.metricValues?.[0]?.value ?? 0), eventi: Number(r.metricValues?.[1]?.value ?? 0) });
+      }
+      const passi = eventi.map((e) => mappa.get(e) ?? { evento: e, utenti: 0, eventi: 0 });
+
+      // Il parametro "reason" richiede una custom dimension registrata: se non
+      // c'è, l'API risponde errore e semplicemente non mostriamo il dettaglio.
+      let dettaglioErrori: Array<{ evento: string; motivo: string; eventi: number }> = [];
+      try {
+        const det = await runReport(propertyId, {
+          dateRanges: [range],
+          dimensions: [{ name: 'eventName' }, { name: 'customEvent:reason' }],
+          metrics: [{ name: 'eventCount' }],
+          dimensionFilter: { filter: { fieldName: 'eventName', inListFilter: { values: ['play_billing_error_ui', 'play_billing_unavailable', 'analysis_failed'] } } },
+          limit: 50,
+        });
+        dettaglioErrori = (det.rows ?? []).map((r: any) => ({
+          evento: r.dimensionValues?.[0]?.value ?? '',
+          motivo: r.dimensionValues?.[1]?.value ?? '',
+          eventi: Number(r.metricValues?.[0]?.value ?? 0),
+        }));
+      } catch {
+        dettaglioErrori = [];
+      }
+      return { giorni, passi, dettaglioErrori };
+    });
+  } catch (e: any) {
+    return { errore: String(e?.message ?? e) };
+  }
+}
+
 /**
  * Invalida le cache GA4 (chiamata da /admin?refresh=ga4).
  */

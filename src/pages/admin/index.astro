@@ -5,7 +5,7 @@ import BarreGiornaliere from '../../components/admin/BarreGiornaliere.astro';
 import { leggiStats, leggiUltimiEventi } from '../../lib/log';
 import { leggiAbbonati, contaFounderVenduti, contaCheckoutPayPal } from '../../lib/storage';
 import { leggiStabilitaApp, leggiUsoApp, invalidaCachePlay } from '../../lib/play';
-import { leggiAnalyticsProperty, invalidaCacheGa4 } from '../../lib/ga4-data';
+import { leggiAnalyticsProperty, leggiFunnel, invalidaCacheGa4 } from '../../lib/ga4-data';
 import { verificaAppLinks } from '../../lib/app-links-check';
 import { FOUNDER_MAX } from '../../lib/paypal';
 
@@ -25,7 +25,24 @@ if (refresh) {
 
 // Le fonti esterne possono fallire (SA, permessi, quote): ognuna ha il suo
 // fallback così un errore non rompe l'intera pagina.
-const [stats, abb, eventi, stabRes, ga4, usoApp, appLinks, founderVenduti, checkoutPP] = await Promise.all([
+// Imbuto dall'apertura dell'app al pagamento (eventi app Android + web).
+const FUNNEL: Array<[string, string]> = [
+  ['app_open', 'Apertura app'],
+  ['document_upload_started', 'Caricamento polizza'],
+  ['analysis_completed', 'Analisi completata'],
+  ['report_opened', 'Report aperto'],
+  ['preview_report_viewed', 'Report in anteprima (gratis finito)'],
+  ['paywall_viewed', 'Paywall visto'],
+  ['paywall_cta_clicked', 'Click su acquista'],
+  ['play_billing_initiated', 'Pagamento Play avviato'],
+  ['play_billing_user_dismissed', 'Pagamento annullato'],
+  ['play_billing_error_ui', 'Errore pagamento'],
+  ['play_billing_unavailable', 'Play Billing non disponibile'],
+  ['pro_activated', 'Pro attivato'],
+];
+const GIORNI_FUNNEL = 90;
+
+const [stats, abb, eventi, stabRes, ga4, usoApp, appLinks, founderVenduti, checkoutPP, funnel] = await Promise.all([
   leggiStats(GIORNI),
   leggiAbbonati(),
   leggiUltimiEventi(20),
@@ -35,6 +52,7 @@ const [stats, abb, eventi, stabRes, ga4, usoApp, appLinks, founderVenduti, check
   verificaAppLinks().catch(() => ({ ok: false, problemi: ['verifica non riuscita'], fingerprintsCount: 0 })),
   contaFounderVenduti().catch(() => 0),
   contaCheckoutPayPal().catch(() => null),
+  leggiFunnel(FUNNEL.map(([e]) => e), GIORNI_FUNNEL),
 ]);
 
 const fmtNum = (n: number) => new Intl.NumberFormat('it-IT').format(n);
@@ -268,6 +286,38 @@ const generata = new Date().toLocaleString('it-IT', {
             Non è un errore; i dati compariranno da soli quando l'uso crescerà.
           </div>
         )}
+      </div>
+    </section>
+
+    {/* ===== FUNNEL ===== */}
+    <section class="mb-6">
+      <div class="text-xs uppercase tracking-widest text-navy-400 font-bold mb-2">Imbuto verso l'acquisto ({GIORNI_FUNNEL} giorni, GA4)</div>
+      <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
+        {'errore' in funnel ? (
+          <div class="text-[11px] text-amber-200">{funnel.errore}</div>
+        ) : (() => {
+          const base = Math.max(1, funnel.passi[0]?.utenti ?? 1);
+          return (
+            <>
+              <div class="space-y-1.5">
+                {funnel.passi.map((p, i) => (
+                  <div class="grid grid-cols-[minmax(0,14rem)_1fr_5rem] gap-3 items-center text-xs">
+                    <span class="text-navy-200 truncate">{FUNNEL[i][1]}</span>
+                    <div class="h-2 bg-navy-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-gold-500 to-gold-300" style={`width:${Math.min(100, (p.utenti / base) * 100)}%`}></div>
+                    </div>
+                    <span class="text-right font-mono text-white">{fmtNum(p.utenti)} <span class="text-navy-500">ut.</span></span>
+                  </div>
+                ))}
+              </div>
+              {funnel.dettaglioErrori.length > 0 && (
+                <div class="mt-3 text-[11px] text-navy-400">
+                  Motivi errore: {funnel.dettaglioErrori.map((d) => `${d.evento}=${d.motivo || 'n/d'} (${d.eventi})`).join(' · ')}
+                </div>
+              )}
+            </>
+          );
+        })()}
       </div>
     </section>
 
