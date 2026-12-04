@@ -424,6 +424,27 @@ button.tab { background: transparent; border: none; }
 button.tab:focus-visible, button.set-row:focus-visible, button.btn-back:focus-visible, button.btn-gear:focus-visible, button.lt-btn:focus-visible, button.acc-hdr:focus-visible, button.ac:focus-visible, #upload-zone:focus-visible {
   outline: 2px solid var(--amber); outline-offset: 2px;
 }
+
+/* v4.6.21 home: azione principale sopra la piega */
+.hc{padding:22px 4px 6px;}
+.hc-title{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:2.05rem;line-height:1.08;color:var(--text);letter-spacing:-.005em;margin-bottom:12px;}
+.hc-sub{font-size:.95rem;line-height:1.55;color:var(--text2);margin-bottom:20px;max-width:34ch;}
+.hc-cta{font-size:1.02rem;padding:17px 22px;}
+.hc-trust{font-size:.76rem;color:var(--text3);margin-top:10px;line-height:1.5;}
+.hc-steps{list-style:none;counter-reset:st;margin:24px 4px 6px;border-left:2px solid rgba(251,191,36,.35);padding-left:0;}
+.hc-steps li{counter-increment:st;position:relative;padding:0 0 16px 30px;font-size:.86rem;line-height:1.5;color:var(--text2);}
+.hc-steps li b{color:var(--text);font-weight:700;}
+.hc-steps li::before{content:counter(st);position:absolute;left:-12px;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--amber);color:var(--amber);font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.hc-more{display:flex;flex-direction:column;gap:6px;margin:8px 4px 24px;}
+.hc-link{background:none;border:0;color:var(--amber3);font:inherit;font-size:.86rem;font-weight:600;padding:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.sin-det{margin-top:4px;}
+.sin-det summary{cursor:pointer;font-size:.9rem;color:var(--amber3);font-weight:600;padding:12px 2px;list-style:none;}
+.sin-det summary::-webkit-details-marker{display:none;}
+.sin-det summary::before{content:"+ ";font-weight:800;}
+.sin-det[open] summary::before{content:"\2212  ";}
+.res-cta-top{display:flex;align-items:center;gap:12px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.4);border-radius:12px;padding:12px 14px;margin-bottom:12px;}
+.res-cta-top div{flex:1;font-size:.82rem;line-height:1.45;color:var(--text2);}
+.res-cta-top strong{color:var(--text);}
 </style>
 <style>
 /* Remediation Google Play: controlli leggibili, tattili e sempre riconoscibili. */
@@ -501,13 +522,13 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
       </div>
       <div class="ob-slide">
         <div class="ob-icon">&#128269;</div>
-        <div class="ob-title">Analisi AI in 30 secondi</div>
-        <div class="ob-desc">Carica il PDF o scatta una foto. Sherlock identifica esclusioni critiche, clausole rischiose e termini di decadenza con precisione legale.</div>
+        <div class="ob-title">Risposta in 30 secondi</div>
+        <div class="ob-desc">Carica il PDF o scatta una foto. Sherlock trova esclusioni, clausole rischiose e scadenze da rispettare, e ti spiega cosa significano per te.</div>
       </div>
       <div class="ob-slide">
         <img class="ob-dog" src="img/dog_medium.png" alt="Sherlock">
-        <div class="ob-title">1 analisi gratis completa, Pro per il resto</div>
-        <div class="ob-desc">Con il piano gratuito analizzi 5 polizze con report completo. Sherlock Pro trasforma le criticita trovate in reclami, ricorsi IVASS e diffide pronte da inviare.</div>
+        <div class="ob-title">La prima analisi completa è gratis</div>
+        <div class="ob-desc">Scopri cosa copre davvero la tua polizza. Se la compagnia ha torto, Sherlock ti prepara il reclamo, l'esposto IVASS o la diffida da inviare via PEC: 4,99 €, senza abbonamento.</div>
         <button class="btn btn-outline btn-sm mt16" style="font-size:.82rem" onclick="S.onboardingDone=true;save();track('onboarding_completed',{via:'demo'});goDemoReport('onboarding');">&#128269; Guarda subito un esempio</button>
       </div>
     </div>
@@ -537,7 +558,7 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
     <div class="free-dots" id="free-dots"></div>
   </div>
   <div class="stats" id="home-stats"></div>
-  <div style="padding:0 18px 10px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
+  <div id="home-sec" style="padding:0 18px 10px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
     <button class="btn btn-outline btn-full" onclick="goDemoReport('home')" data-i18n="home_demo_label">
       &#128269; Guarda un esempio reale di analisi Sherlock
     </button>
@@ -555,16 +576,8 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
     <span id="scan-count-badge" style="font-size:.72rem;color:var(--text3)"></span>
   </div>
   <div class="scr-scroll">
-    <button class="btn btn-outline btn-full mb12" onclick="goDemoReport('scanner')" data-i18n="scanner_demo_label" style="font-size:.86rem;">
-      &#128269; Prima di caricare: guarda un esempio reale
-    </button>
     <div class="step-block">
-      <div class="step-head"><span class="step-num">1</span><span class="step-tt">Hai un sinistro da verificare?</span><span class="step-opt">facoltativo</span></div>
-      <textarea class="input" id="sinistro-input" rows="4" maxlength="3000" placeholder="Descrivi cosa è successo: data, fatti, danni, eventuali risposte della compagnia. Sherlock dirà se è coperto e cosa fare." data-i18n-attr="placeholder:placeholder_sinistro"></textarea>
-      <div class="step-hint">Esempio: "Furto auto 12/06 davanti casa, denuncia ai Carabinieri il giorno stesso. La compagnia rifiuta perché non avevo l'antifurto attivo."</div>
-    </div>
-    <div class="step-block">
-      <div class="step-head"><span class="step-num">2</span><span class="step-tt">Carica la polizza</span></div>
+      <div class="step-head"><span class="step-tt" style="font-size:1.05rem">Carica la polizza da analizzare</span></div>
       <button id="upload-zone" type="button" aria-label="Seleziona documento da analizzare">
         <span aria-hidden="true" style="display:block;font-size:2.6rem;margin-bottom:10px;color:var(--gold3)">&#128194;</span>
         <span style="display:block;font-size:.98rem;color:var(--text);margin-bottom:5px">Tocca per selezionare il documento</span>
@@ -575,11 +588,17 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
         <button class="btn btn-outline btn-full" id="btn-photo" data-i18n="btn_camera">&#128247; Scatta foto</button>
       </div>
     </div>
+    <details class="sin-det" id="sin-det">
+      <summary>Hai un sinistro rifiutato? Descrivilo (facoltativo)</summary>
+      <textarea class="input" id="sinistro-input" rows="4" maxlength="3000" placeholder="Descrivi cosa è successo: data, fatti, danni, eventuali risposte della compagnia. Sherlock dirà se è coperto e cosa fare." data-i18n-attr="placeholder:placeholder_sinistro"></textarea>
+      <div class="step-hint">Esempio: "Furto auto 12/06 davanti casa, denuncia ai Carabinieri il giorno stesso. La compagnia rifiuta perché non avevo l'antifurto attivo." Scrivilo prima di caricare il documento.</div>
+    </details>
     <div id="scan-free-info" class="card2 hide">
       <div style="font-size:.82rem;color:var(--text2);margin-bottom:5px">&#128273; Piano gratuito</div>
-      <div style="font-size:.76rem;color:var(--text3);line-height:1.6">Stai usando una delle tue <strong style="color:var(--gold)" id="scans-left-text">5</strong> analisi gratuite. Report completo sempre incluso. Per trasformare questa analisi in una lettera pronta serve Sherlock Pro.</div>
+      <div style="font-size:.76rem;color:var(--text3);line-height:1.6">Questa è la tua analisi completa gratuita (<span id="scans-left-text">1</span> disponibile). Se trovi un problema, la lettera pronta per il tuo caso costa 4,99 €, senza abbonamento.</div>
     </div>
-    <div style="font-size:.74rem;color:var(--text3);text-align:center;padding:10px 0;border-top:1px solid var(--border)">Includi frontespizio e condizioni generali per massima accuratezza</div>
+    <div style="font-size:.74rem;color:var(--text3);text-align:center;padding:10px 0;border-top:1px solid var(--border)">Includi frontespizio e condizioni generali per un risultato più preciso</div>
+    <button class="hc-link" style="width:100%" onclick="goDemoReport('scanner')">Prima guarda un esempio reale</button>
   </div>
   <input type="file" id="file-input" accept="application/pdf,image/jpeg,image/png,image/jpg" style="display:none">
   <!-- Input dedicati: separano PDF (file picker) e foto (fotocamera).
@@ -1628,17 +1647,22 @@ function renderHome(){
     var rem=freeLeft();var html="";
     for(var i=0;i<MAX_FREE;i++){html+='<div class="free-dot'+(i<(MAX_FREE-rem)?" used":"")+'"></div>';}
     if(fd)fd.innerHTML=html;
-    if(fl)fl.textContent=rem>0?rem+" analisi gratuite rimaste":"Analisi gratuite esaurite - passa a Pro";
+    if(fl)fl.textContent=rem>0?(rem===1?"1 analisi completa gratuita disponibile":rem+" analisi gratuite disponibili"):"Analisi gratuita già usata";
   }else{fb.classList.add("hide");}
-  document.getElementById("home-stats").innerHTML=
+  var hs=document.getElementById("home-stats");hs.style.display="none";hs.innerHTML=
     '<div class="stat"><div class="stat-n">'+(S.isPro?"&#8734;":freeLeft())+'</div><div class="stat-l">'+(S.isPro?"DISPONIBILI":"ANALISI RIMASTE")+'</div></div>'+
     '<div class="stat"><div class="stat-n">'+S.analyses.length+'</div><div class="stat-l">ANALISI SALVATE</div></div>';
   var list=document.getElementById("home-list");
   var h="";
+  var sec=document.getElementById("home-sec");if(sec)sec.style.display=S.analyses.length?"":"none";
   if(!S.analyses.length){
+    h='<section class="hc"><h1 class="hc-title">La compagnia ti ha detto no?</h1><p class="hc-sub">Carica la polizza: Sherlock trova le clausole che contano, ti dice se hai ragione e cosa scrivere alla compagnia.</p><button class="btn btn-gold btn-full hc-cta" id="btn-es">Analizza la mia polizza gratis</button><div class="hc-trust">PDF o foto, nessuna registrazione. Il documento non viene conservato.</div></section>'+
+      '<ol class="hc-steps"><li><b>Carica</b> il PDF o una foto della polizza</li><li><b>In 30 secondi</b> vedi coperture, esclusioni e scadenze da rispettare</li><li><b>Se hai ragione</b>, ottieni il reclamo, l\'esposto IVASS o la diffida pronti da inviare</li></ol>'+
+      '<div class="hc-more"><button class="btn btn-outline btn-full" onclick="goDemoReport(\'home_empty\')">Guarda un esempio reale di analisi</button><button class="hc-link" onclick="goCompara()">Confronta due polizze</button></div>';
+  }else if(false){
     h='<div class="empty-state"><img class="empty-dog" src="img/dog_icon.png" alt=""><div class="empty-bubble">Pronto a investigare.<br>Carica la tua prima polizza!</div><button class="btn btn-gold" id="btn-es">Analizza ora</button><button class="btn btn-outline btn-sm mt12" style="font-size:.82rem" onclick="goDemoReport(\'home_empty\')">&#128269; Prima guarda un esempio</button></div>';
   }else{
-    h+='<div style="padding:8px 0 4px;font-size:.7rem;color:var(--text3);letter-spacing:.1em;margin-bottom:6px">ANALISI RECENTI</div>';
+    h+='<button class="btn btn-gold btn-full mb12" id="btn-es">Analizza un\'altra polizza</button><div style="padding:8px 0 4px;font-size:.78rem;color:var(--text3);font-weight:600;margin-bottom:6px">Le tue analisi</div>';
     S.analyses.forEach(function(a){h+=cardHtml(a);});
     if(!S.isPro&&freeLeft()===0){h+='<div class="upgrade-bar mt8"><div class="upgrade-text"><div class="upgrade-title">Analisi gratuite esaurite</div><div class="upgrade-sub">Passa a Pro per analisi illimitate e documenti legali</div></div><button class="btn btn-gold btn-sm" id="btn-upgrade-home">Pro &#8250;</button></div>';}
   }
@@ -1654,7 +1678,7 @@ function cardHtml(a){
 function viewA(a){
   S.curA=a;
   document.getElementById("res-title").textContent=a.compagnia||"Polizza";
-  document.getElementById("res-partial-bar").classList.toggle("hide",S.isPro);
+  document.getElementById("res-partial-bar").classList.add("hide");
   var isPreview = !S.isPro && a.preview === true;
   track('report_opened', { rischio: a.rischio||'?', is_preview: isPreview?1:0, is_pro: S.isPro?1:0, lang: currentLang });
   if (isPreview) track('preview_report_viewed', { rischio: a.rischio||'?' });
@@ -1684,6 +1708,8 @@ function viewA(a){
   }
   h+='<div class="risk-banner '+rc+'"><div class="risk-lv">'+xe(a.rischio||"?")+'</div><div class="risk-sub">'+xe(rl[rc]||"")+'</div></div>';
   h+='<div class="card mb12"><div style="font-size:1rem;color:var(--gold2)">'+xe(a.compagnia||"")+'</div><div style="font-size:.76rem;color:var(--text2)">'+xe(a.tipo_polizza||"")+(a.numero_polizza?" n. "+xe(a.numero_polizza):"")+'</div><div class="divider"></div><p style="font-size:.82rem">'+xe(a.riepilogo||"")+'</p></div>';
+  var nEsc=(a.esclusioni_critiche||[]).length+(a.clausole_rischiose||[]).length;
+  if(!S.isPro && nEsc>0){h+='<div class="res-cta-top"><div><strong>'+nEsc+(nEsc===1?' punto contestabile':' punti contestabili')+'</strong> trovati. Puoi trasformarli in una lettera alla compagnia.</div><button class="btn btn-gold btn-sm" id="btn-upgrade-top">Ottieni la lettera</button></div>';}
   if (isPreview) {
     var allEscl = a.esclusioni_critiche || [];
     var shownEscl = allEscl.slice(0, 3);
@@ -1715,7 +1741,7 @@ function viewA(a){
     h+='<button class="btn btn-outline btn-full" id="rb2">&#127963; Genera ricorso IVASS</button>';
     h+='<button class="btn btn-outline btn-full" id="rb3">&#9878; Genera diffida formale</button>';
   }else{
-    h+='<div class="card2" style="border-color:var(--gold3)"><div style="font-size:.72rem;color:var(--gold3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Sherlock Pro</div><div style="font-size:1rem;color:var(--gold);font-weight:bold;margin-bottom:6px">Vuoi trasformare questa analisi in una lettera pronta da inviare?</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;margin-bottom:12px">Sherlock puo generare un reclamo, una diffida o una segnalazione IVASS basata su questa polizza.</div><div style="background:#f7f1df;color:#20160a;border-radius:10px;padding:13px;margin-bottom:10px;position:relative;overflow:hidden"><div style="font-size:.66rem;letter-spacing:.12em;color:#7b642c;font-weight:bold;margin-bottom:8px">ANTEPRIMA LETTERA</div><div style="font-weight:bold;font-size:.82rem;margin-bottom:7px">Oggetto: reclamo formale relativo alla polizza</div><div style="font-size:.76rem;line-height:1.55;color:#4a3820">Spett.le Compagnia,<br>con la presente intendo contestare la gestione della copertura assicurativa relativa a...</div><div style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(13,10,7,.08);text-align:center;color:#20160a;font-size:.72rem;font-weight:bold">Sblocca la lettera completa con Pro</div></div><button class="btn btn-gold btn-full" id="btn-upgrade-res">Genera lettera con Sherlock Pro</button><div style="font-size:.68rem;color:var(--text3);text-align:center;margin-top:8px">Da 2,99 euro/mese. Pagamento sicuro via PayPal.</div></div>';
+    h+='<div class="card2" style="border-color:var(--gold3)"><div style="font-size:.72rem;color:var(--gold3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px">Sherlock Pro</div><div style="font-size:1rem;color:var(--gold);font-weight:bold;margin-bottom:6px">Vuoi trasformare questa analisi in una lettera pronta da inviare?</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6;margin-bottom:12px">Sherlock puo generare un reclamo, una diffida o una segnalazione IVASS basata su questa polizza.</div><div style="background:#f7f1df;color:#20160a;border-radius:10px;padding:13px;margin-bottom:10px;position:relative;overflow:hidden"><div style="font-size:.66rem;letter-spacing:.12em;color:#7b642c;font-weight:bold;margin-bottom:8px">ANTEPRIMA LETTERA</div><div style="font-weight:bold;font-size:.82rem;margin-bottom:7px">Oggetto: reclamo formale relativo alla polizza '+xe(a.compagnia||'')+(a.numero_polizza?' n. '+xe(a.numero_polizza):'')+'</div><div style="font-size:.76rem;line-height:1.55;color:#4a3820">Spett.le '+xe(a.compagnia||'Compagnia')+',<br>con la presente contesto '+(((a.esclusioni_critiche||[])[0]||{}).titolo?'l\'applicazione della clausola &laquo;'+xe(a.esclusioni_critiche[0].titolo)+'&raquo;':'la gestione della copertura assicurativa')+' e chiedo...</div><div style="margin-top:10px;padding:10px;border-radius:8px;background:rgba(13,10,7,.08);text-align:center;color:#20160a;font-size:.72rem;font-weight:bold">Lettera completa dopo lo sblocco</div></div><button class="btn btn-gold btn-full" id="btn-upgrade-res">Ottieni la lettera per il tuo caso</button><div style="font-size:.68rem;color:var(--text3);text-align:center;margin-top:8px">4,99 € una tantum, senza abbonamento. Pagamento sicuro con Google Play.</div></div>';
   }
   h+='</div>';
   document.getElementById("res-content").innerHTML=h;
@@ -1724,6 +1750,7 @@ function viewA(a){
   var r3=document.getElementById("rb3");if(r3)r3.addEventListener("click",function(){goLetter("diffida");});
   var lr=document.getElementById("btn-locked-rec");if(lr)lr.addEventListener("click",function(){goPaywall('result');});
   var ur=document.getElementById("btn-upgrade-res");if(ur)ur.addEventListener("click",function(){goPaywall('result');});
+  var ut=document.getElementById("btn-upgrade-top");if(ut)ut.addEventListener("click",function(){track('result_top_cta_clicked',{n:nEsc});goPaywall('result');});
   var lp=document.getElementById("btn-locked-preview");if(lp)lp.addEventListener("click",function(){track('preview_cta_click',{});goPaywall('preview');});
   show("result",true);
 }
@@ -1744,7 +1771,7 @@ function renderSettings(){
   }
 }
 var slide=0;
-function setSlide(n){slide=n;document.getElementById("ob-inner").style.transform="translateX(-"+(n/3*100)+"%)";[].forEach.call(document.querySelectorAll(".ob-dot"),function(d,i){d.classList.toggle("active",i===n);});document.getElementById("btn-ob-next").textContent=n===2?"Inizia":"Avanti";}
+function setSlide(n){slide=n;document.getElementById("ob-inner").style.transform="translateX(-"+(n/3*100)+"%)";[].forEach.call(document.querySelectorAll(".ob-dot"),function(d,i){d.classList.toggle("active",i===n);});document.getElementById("btn-ob-next").textContent=n===2?"Analizza la mia polizza":"Avanti";}
 function goLetter(type){if(!S.isPro){goPaywall();return;}S.curLType=type||"reclamo";[].forEach.call(document.querySelectorAll(".lt-btn"),function(b){b.classList.toggle("active",b.dataset.t===S.curLType);});document.getElementById("lt-out-wrap").classList.add("hide");document.getElementById("lt-extra").value="";show("letter",true);}
 function doAnalysis(b64,mime,sinistroTxt){
   var hdrs={"Content-Type":"application/json"};
@@ -2033,11 +2060,13 @@ function init(){
   try{
     load();
     track('app_open', { is_pro: S.isPro?1:0, free_used: S.freeUsed||0, build: APP_BUILD, lang: currentLang });
-    // Splash intro 5s + splash cinematografica 6s = 11s totali (v4.4)
-    setTimeout(function(){var intro=document.getElementById("screen-intro");if(intro)intro.classList.add("fade-out");},5000);
-    setTimeout(function(){try{if(!S.onboardingDone){show("onboard",true);}else{goHome();show("home");}}catch(e){goHome();show("home");}},11000);
+    // Avvio rapido (v4.6.21): prima 11s obbligatori, ora ~1,6s e tocco per saltare
+    var started=false;
+    var startApp=function(){if(started)return;started=true;var intro=document.getElementById("screen-intro");if(intro)intro.classList.add("fade-out");setTimeout(function(){if(intro)intro.remove();},650);try{if(!S.onboardingDone){show("onboard",true);}else{goHome();show("home");}}catch(e){goHome();show("home");}};
+    setTimeout(startApp,S.onboardingDone?900:1600);
+    on("screen-intro","click",startApp);
     on("btn-skip","click",function(){S.onboardingDone=true;save();track('onboarding_completed',{});goHome();show("home");});
-    on("btn-ob-next","click",function(){if(slide<2)setSlide(slide+1);else{S.onboardingDone=true;save();track('onboarding_completed',{});goHome();show("home");}});
+    on("btn-ob-next","click",function(){if(slide<2)setSlide(slide+1);else{S.onboardingDone=true;save();track('onboarding_completed',{via:'cta_scan'});goHome();goScanner();}});
     on("tab-home","click",function(){goHome();show("home");});
     on("tab-scan","click",goScanner);
     on("tab-set","click",goSettings);

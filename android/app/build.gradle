@@ -13,8 +13,8 @@ android {
         // < 0.3% del parco installato Android 5.x nel 2026, accettabile.
         minSdk 24
         targetSdk 36
-        versionCode 78
-        versionName '4.6.20'
+        versionCode 79
+        versionName '4.6.21'
     }
 
     def releaseKeystore = System.getenv('KEYSTORE_PATH')
