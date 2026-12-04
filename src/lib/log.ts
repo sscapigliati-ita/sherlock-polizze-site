@@ -125,10 +125,10 @@ export type StatsAPI = {
   bloccatiAnalizzaTotali: number;
   bloccatiLetteraTotali: number;
   bloccatiComparaTotali: number;
-  perGiorno: Array<{ giorno: string; analisi: number; errori: number }>;
+  perGiorno: Array<{ giorno: string; analisi: number; lettere: number; errori: number }>;
 };
 
-export async function leggiStats(): Promise<StatsAPI> {
+export async function leggiStats(giorniSerie = 7): Promise<StatsAPI> {
   const oggi = dateKey(new Date());
 
   if (!kvOn()) {
@@ -156,7 +156,7 @@ export async function leggiStats(): Promise<StatsAPI> {
       bloccatiAnalizzaTotali: blocsTipo('analizza'),
       bloccatiLetteraTotali: blocsTipo('lettera'),
       bloccatiComparaTotali: blocsTipo('compara'),
-      perGiorno: serie7giorni(fallbackLog),
+      perGiorno: serieGiorni(fallbackLog, giorniSerie),
     };
   }
 
@@ -185,24 +185,16 @@ export async function leggiStats(): Promise<StatsAPI> {
     r.get<number>('count:bloccato:compara:total'),
   ]);
 
-  const giorni: string[] = [];
-  // Ancoro a mezzogiorno UTC per evitare scivolamenti di giorno dovuti al DST
-  // o all'offset Europe/Rome quando l'invocazione cade vicino a mezzanotte.
-  const ancoraRome = new Date(`${oggi}T12:00:00Z`);
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(ancoraRome);
-    d.setUTCDate(d.getUTCDate() - i);
-    giorni.push(dateKey(d));
-  }
-  const perGiornoRaw = await Promise.all(
-    giorni.map(async (g) => {
-      const [a, e] = await Promise.all([
-        r.get<number>(`count:analizza:${g}`),
-        r.get<number>(`count:errore:${g}`),
-      ]);
-      return { giorno: g, analisi: a ?? 0, errori: e ?? 0 };
-    }),
-  );
+  const giorni = ultimiGiorni(oggi, giorniSerie);
+  // Una sola MGET per tutta la serie (3 counter x N giorni) invece di 2N GET.
+  const chiavi = giorni.flatMap((g) => [`count:analizza:${g}`, `count:lettera:${g}`, `count:errore:${g}`]);
+  const valori = await r.mget<(number | null)[]>(...chiavi);
+  const perGiornoRaw = giorni.map((g, i) => ({
+    giorno: g,
+    analisi: Number(valori[i * 3] ?? 0),
+    lettere: Number(valori[i * 3 + 1] ?? 0),
+    errori: Number(valori[i * 3 + 2] ?? 0),
+  }));
 
   return {
     analisiTotali: analisiT ?? 0,
@@ -223,21 +215,29 @@ export async function leggiStats(): Promise<StatsAPI> {
   };
 }
 
-function serie7giorni(eventi: EventoAPI[]): Array<{ giorno: string; analisi: number; errori: number }> {
-  const out: Array<{ giorno: string; analisi: number; errori: number }> = [];
-  const ancoraRome = new Date(`${dateKey(new Date())}T12:00:00Z`);
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(ancoraRome);
+// Ancoro a mezzogiorno UTC per evitare scivolamenti di giorno dovuti al DST
+// o all'offset Europe/Rome quando l'invocazione cade vicino a mezzanotte.
+function ultimiGiorni(oggi: string, n: number): string[] {
+  const ancora = new Date(`${oggi}T12:00:00Z`);
+  const out: string[] = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(ancora);
     d.setUTCDate(d.getUTCDate() - i);
-    const g = dateKey(d);
-    const giorno = eventi.filter((e) => dateKey(new Date(e.ts)) === g);
-    out.push({
-      giorno: g,
-      analisi: giorno.filter((e) => e.tipo === 'analizza').length,
-      errori: giorno.filter((e) => e.esito === 'errore').length,
-    });
+    out.push(dateKey(d));
   }
   return out;
+}
+
+function serieGiorni(eventi: EventoAPI[], n: number): StatsAPI['perGiorno'] {
+  return ultimiGiorni(dateKey(new Date()), n).map((g) => {
+    const giorno = eventi.filter((e) => dateKey(new Date(e.ts)) === g);
+    return {
+      giorno: g,
+      analisi: giorno.filter((e) => e.tipo === 'analizza').length,
+      lettere: giorno.filter((e) => e.tipo === 'lettera').length,
+      errori: giorno.filter((e) => e.esito === 'errore').length,
+    };
+  });
 }
 
 export function nuovoRequestId(): string {

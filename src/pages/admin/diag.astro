@@ -186,7 +186,7 @@ const fmtData = (iso: string) =>
               <div class="text-xs text-navy-400 uppercase tracking-widest">Stream GA4 Web</div>
               <div class="text-sm font-mono text-navy-300 mt-1">GA4_WEB_MEASUREMENT_ID + GA4_WEB_API_SECRET</div>
               <div class="text-[10px] text-navy-500 mt-2">
-                Proprietà "Sherlock Polizze Web" collegata a Google Ads. Riceve <code class="font-mono text-navy-300">purchase</code>, <code class="font-mono text-navy-300">analysis_complete</code>, <code class="font-mono text-navy-300">pro_status_lookup_success</code>, <code class="font-mono text-navy-300">checkout_started</code>, <code class="font-mono text-navy-300">paypal_redirect</code>.
+                Property unica sherlock-6f88c (web + app, collegata a Google Ads). Riceve <code class="font-mono text-navy-300">purchase</code>, <code class="font-mono text-navy-300">analysis_complete</code>, <code class="font-mono text-navy-300">pro_status_lookup_success</code>, <code class="font-mono text-navy-300">checkout_started</code>, <code class="font-mono text-navy-300">paypal_redirect</code>.
               </div>
             </div>
             <div class={`text-2xl font-extrabold ${streamsConfigurati.web ? 'text-emerald-400' : 'text-red-400'}`}>{streamsConfigurati.web ? '✓' : '✗'}</div>
@@ -203,7 +203,7 @@ const fmtData = (iso: string) =>
               <div class="text-xs text-navy-400 uppercase tracking-widest">Stream GA4 Firebase</div>
               <div class="text-sm font-mono text-navy-300 mt-1">GA4_FIREBASE_MEASUREMENT_ID + GA4_FIREBASE_API_SECRET</div>
               <div class="text-[10px] text-navy-500 mt-2">
-                Proprietà Firebase legacy (project sherlock-6f88c). Riceve <code class="font-mono text-navy-300">play_billing_verified</code> quando l'app Android trasmetterà <span class="italic">app_instance_id</span> via bridge. Fallback retrocompat: <code class="font-mono">PUBLIC_FIREBASE_MEASUREMENT_ID</code> + <code class="font-mono">GA4_API_SECRET</code>.
+                Stessa property sherlock-6f88c, stream app Android. Riceve <code class="font-mono text-navy-300">play_billing_verified</code> quando l'app Android trasmetterà <span class="italic">app_instance_id</span> via bridge. Fallback retrocompat: <code class="font-mono">PUBLIC_FIREBASE_MEASUREMENT_ID</code> + <code class="font-mono">GA4_API_SECRET</code>.
               </div>
             </div>
             <div class={`text-2xl font-extrabold ${streamsConfigurati.firebase ? 'text-emerald-400' : 'text-amber-300'}`}>{streamsConfigurati.firebase ? '✓' : '⚠'}</div>

@@ -1,0 +1,42 @@
+---
+// Mini grafico a barre giornaliero per la dashboard admin (nessuna libreria).
+interface Props {
+  titolo: string;
+  totale: string;
+  serie: Array<{ giorno: string; valore: number; dettaglio?: string }>;
+  colore?: string;
+  vuoto?: string;
+}
+const { titolo, totale, serie, colore = 'from-gold-500 to-gold-300', vuoto = 'Nessun dato nel periodo.' } = Astro.props;
+const max = Math.max(1, ...serie.map((s) => s.valore));
+const etichetta = (g: string) =>
+  new Date(`${g}T12:00:00Z`).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', timeZone: 'Europe/Rome' });
+const primo = serie[0]?.giorno;
+const ultimo = serie.at(-1)?.giorno;
+---
+<div class="rounded-xl border border-navy-700 bg-navy-900 p-4 min-w-0">
+  <div class="flex items-baseline justify-between gap-2 mb-3">
+    <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">{titolo}</div>
+    <div class="text-sm font-extrabold text-white">{totale}</div>
+  </div>
+  {serie.length === 0 ? (
+    <div class="text-[11px] text-navy-500 py-6 text-center">{vuoto}</div>
+  ) : (
+    <>
+      <div class="flex gap-[2px] items-end h-20">
+        {serie.map((s) => (
+          <div
+            class={`flex-1 rounded-t ${s.valore > 0 ? `bg-gradient-to-t ${colore}` : 'bg-navy-800'}`}
+            style={`height:${s.valore > 0 ? Math.max(6, Math.round((s.valore / max) * 100)) : 3}%`}
+            title={`${etichetta(s.giorno)}: ${s.dettaglio ?? s.valore}`}
+          ></div>
+        ))}
+      </div>
+      <div class="flex justify-between text-[9px] text-navy-500 mt-1">
+        <span>{primo && etichetta(primo)}</span>
+        <span>max {max}/giorno</span>
+        <span>{ultimo && etichetta(ultimo)}</span>
+      </div>
+    </>
+  )}
+</div>
