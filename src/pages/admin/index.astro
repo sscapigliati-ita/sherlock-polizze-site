@@ -68,7 +68,6 @@ const gaErr = 'errore' in ga4 ? ga4.errore : null;
 const installs = usoApp.installazioniPerGiorno;
 const nuove28 = installs.reduce((s, r) => s + r.nuove, 0);
 const disinstall28 = installs.reduce((s, r) => s + r.disinstall, 0);
-const installTotali = installs.at(-1)?.cumulative ?? null;
 const playVecchio = usoApp.giorniRitardo !== null && usoApp.giorniRitardo > 10;
 const stab = stabRes && stabRes.crashRate28gg !== null ? stabRes : null;
 
@@ -185,7 +184,6 @@ const generata = new Date().toLocaleString('it-IT', {
         <div class="text-3xl font-extrabold text-white mt-1">{usoApp.errore ? '—' : `+${fmtNum(nuove28)}`}</div>
         <div class="text-[11px] text-navy-400 mt-1">
           {usoApp.errore ? 'dati Play non leggibili' : `${fmtNum(disinstall28)} disinstallazioni · 28gg Play`}
-          {installTotali !== null && <> · {fmtNum(installTotali)} totali</>}
         </div>
       </div>
       <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
@@ -219,10 +217,10 @@ const generata = new Date().toLocaleString('it-IT', {
         vuoto={gaErr ?? 'Nessun dato.'}
       />
       <BarreGiornaliere
-        titolo="Installazioni nette al giorno (Play)"
-        totale={usoApp.errore ? '—' : fmtNum(nuove28 - disinstall28)}
+        titolo="Nuove installazioni al giorno (Play)"
+        totale={usoApp.errore ? '—' : `+${fmtNum(nuove28)}`}
         colore="from-emerald-500 to-emerald-300"
-        serie={installs.map((r) => ({ giorno: r.giorno, valore: Math.max(0, r.nuove - r.disinstall), dettaglio: `+${r.nuove} / −${r.disinstall}` }))}
+        serie={installs.map((r) => ({ giorno: r.giorno, valore: r.nuove, dettaglio: `+${r.nuove} / −${r.disinstall}` }))}
         vuoto={usoApp.errore ?? 'Nessun CSV Play disponibile.'}
       />
     </section>
