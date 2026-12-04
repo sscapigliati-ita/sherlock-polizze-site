@@ -413,6 +413,144 @@ export async function leggiUsoApp(): Promise<UsoApp> {
   });
 }
 
+// ===== Analisi installazioni per dimensione (usata da /admin/play-diag) =====
+
+// Parser CSV con supporto ai campi tra virgolette (nomi dispositivo e testi
+// delle recensioni possono contenere virgole e a capo).
+function parseCsvQuoted(testo: string): Array<Record<string, string>> {
+  const righe: string[][] = [];
+  let campo = '';
+  let riga: string[] = [];
+  let inQuote = false;
+  for (let i = 0; i < testo.length; i++) {
+    const c = testo[i];
+    if (inQuote) {
+      if (c === '"' && testo[i + 1] === '"') { campo += '"'; i++; }
+      else if (c === '"') inQuote = false;
+      else campo += c;
+    } else if (c === '"') inQuote = true;
+    else if (c === ',') { riga.push(campo); campo = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && testo[i + 1] === '\n') i++;
+      riga.push(campo); campo = '';
+      if (riga.some((x) => x.trim())) righe.push(riga);
+      riga = [];
+    } else campo += c;
+  }
+  riga.push(campo);
+  if (riga.some((x) => x.trim())) righe.push(riga);
+  if (!righe.length) return [];
+  const header = righe[0].map((h) => h.trim());
+  return righe.slice(1).map((r) => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? '').trim()])));
+}
+
+function ultimiMesi(n: number): string[] {
+  const out: string[] = [];
+  const d = new Date();
+  d.setUTCDate(1);
+  for (let i = 0; i < n; i++) {
+    out.unshift(ymToString(d));
+    d.setUTCMonth(d.getUTCMonth() - 1);
+  }
+  return out;
+}
+
+const num = (v: string | undefined) => (v ? Number(v) || 0 : 0);
+
+export type RigaDimensione = { valore: string; installazioni: number; disinstallazioni: number };
+export type AnalisiDimensione = { dimensione: string; righe: RigaDimensione[]; colonna?: string; errore?: string };
+
+export async function installsPerDimensione(
+  dimensione: 'app_version' | 'device' | 'country' | 'os_version' | 'language' | 'carrier',
+  mesi = 2,
+): Promise<AnalisiDimensione> {
+  try {
+    const p = pkg();
+    const csvs = await Promise.all(
+      ultimiMesi(mesi).map((ym) => fetchCsv(`stats/installs/installs_${p}_${ym}_${dimensione}.csv`)),
+    );
+    const mappa = new Map<string, RigaDimensione>();
+    let colonna: string | undefined;
+    for (const csv of csvs) {
+      if (!csv) continue;
+      const righe = parseCsvQuoted(csv);
+      if (!righe.length) continue;
+      // La colonna della dimensione è quella dopo "Date" e "Package Name".
+      colonna = Object.keys(righe[0])[2];
+      for (const r of righe) {
+        const chiave = r[colonna!] || '(n/d)';
+        const acc = mappa.get(chiave) ?? { valore: chiave, installazioni: 0, disinstallazioni: 0 };
+        acc.installazioni += num(r['Daily User Installs'] ?? r['Daily Device Installs']);
+        acc.disinstallazioni += num(r['Daily User Uninstalls'] ?? r['Daily Device Uninstalls']);
+        mappa.set(chiave, acc);
+      }
+    }
+    const righe = [...mappa.values()]
+      .filter((r) => r.installazioni || r.disinstallazioni)
+      .sort((a, b) => b.disinstallazioni + b.installazioni - (a.disinstallazioni + a.installazioni));
+    return { dimensione, colonna, righe };
+  } catch (e: any) {
+    return { dimensione, righe: [], errore: e?.message ?? String(e) };
+  }
+}
+
+export type GiornoOverview = { giorno: string; installazioni: number; disinstallazioni: number; aggiornamenti: number; attivi: number };
+
+export async function overviewGiornaliera(mesi = 2): Promise<{ giorni: GiornoOverview[]; colonne: string[]; errore?: string }> {
+  try {
+    const p = pkg();
+    const csvs = await Promise.all(
+      ultimiMesi(mesi).map((ym) => fetchCsv(`stats/installs/installs_${p}_${ym}_overview.csv`)),
+    );
+    const giorni: GiornoOverview[] = [];
+    let colonne: string[] = [];
+    for (const csv of csvs) {
+      if (!csv) continue;
+      const righe = parseCsvQuoted(csv);
+      if (righe.length) colonne = Object.keys(righe[0]);
+      for (const r of righe) {
+        giorni.push({
+          giorno: r['Date'] ?? '',
+          installazioni: num(r['Daily User Installs'] ?? r['Daily Device Installs']),
+          disinstallazioni: num(r['Daily User Uninstalls'] ?? r['Daily Device Uninstalls']),
+          aggiornamenti: num(r['Daily Device Upgrades'] ?? r['Update events']),
+          attivi: num(r['Active Device Installs'] ?? r['Total User Installs']),
+        });
+      }
+    }
+    return { giorni: giorni.sort((a, b) => a.giorno.localeCompare(b.giorno)), colonne };
+  } catch (e: any) {
+    return { giorni: [], colonne: [], errore: e?.message ?? String(e) };
+  }
+}
+
+export type Recensione = { data: string; stelle: number; testo: string; versione: string; dispositivo: string; lingua: string };
+
+// Recensioni dal bucket (reviews/reviews_<pkg>_<YYYYMM>.csv), più recenti prima.
+export async function recensioniRecenti(mesi = 6): Promise<{ recensioni: Recensione[]; errore?: string }> {
+  try {
+    const p = pkg();
+    const csvs = await Promise.all(ultimiMesi(mesi).map((ym) => fetchCsv(`reviews/reviews_${p}_${ym}.csv`)));
+    const recensioni: Recensione[] = [];
+    for (const csv of csvs) {
+      if (!csv) continue;
+      for (const r of parseCsvQuoted(csv)) {
+        recensioni.push({
+          data: r['Review Submit Date and Time'] ?? r['Review Last Update Date and Time'] ?? '',
+          stelle: num(r['Star Rating']),
+          testo: [r['Review Title'], r['Review Text']].filter(Boolean).join(' — '),
+          versione: r['App Version Name'] || r['App Version Code'] || '',
+          dispositivo: r['Device'] ?? '',
+          lingua: r['Reviewer Language'] ?? '',
+        });
+      }
+    }
+    return { recensioni: recensioni.sort((a, b) => b.data.localeCompare(a.data)) };
+  } catch (e: any) {
+    return { recensioni: [], errore: e?.message ?? String(e) };
+  }
+}
+
 // ===== Diagnostica raw query vitals (usata da /admin/play-diag) =====
 // Mostra quante righe restituisce davvero la Reporting API per la finestra
 // dei 28 giorni: 0 righe con status 200 = Play non pubblica le metriche

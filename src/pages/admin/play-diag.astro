@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { listaOggettiInstalls, ispezionaCsvMese, freshnessReporting, diagQueryVitals } from '../../lib/play';
+import { listaOggettiInstalls, ispezionaCsvMese, freshnessReporting, diagQueryVitals, installsPerDimensione, overviewGiornaliera, recensioniRecenti } from '../../lib/play';
 
 const oggi = new Date();
 const ymCorrente = `${oggi.getUTCFullYear()}${String(oggi.getUTCMonth() + 1).padStart(2, '0')}`;
@@ -19,6 +19,24 @@ const [oggetti, csvScorso, csvCorrente, freshCrash, freshAnr, freshErr, qCrash, 
   diagQueryVitals('anrRateMetricSet', 'userPerceivedAnrRate'),
 ]);
 
+// Analisi abbandono: ultimi 3 mesi per dimensione + andamento giornaliero + recensioni.
+const MESI_ANALISI = 3;
+const [dimensioni, overview, recensioni] = await Promise.all([
+  Promise.all((['app_version', 'device', 'country', 'os_version', 'language'] as const).map((d) => installsPerDimensione(d, MESI_ANALISI))),
+  overviewGiornaliera(MESI_ANALISI),
+  recensioniRecenti(12),
+]);
+const totInst = overview.giorni.reduce((s, g) => s + g.installazioni, 0);
+const totDis = overview.giorni.reduce((s, g) => s + g.disinstallazioni, 0);
+const perMese = new Map<string, { inst: number; dis: number }>();
+for (const g of overview.giorni) {
+  const m = g.giorno.slice(0, 7);
+  const acc = perMese.get(m) ?? { inst: 0, dis: 0 };
+  acc.inst += g.installazioni; acc.dis += g.disinstallazioni;
+  perMese.set(m, acc);
+}
+const ultimiAttivi = overview.giorni.at(-1)?.attivi ?? null;
+
 const adminEmail = Astro.locals.adminEmail ?? '';
 
 // Ordina oggetti per "updated" desc, limita a 40 più recenti
@@ -30,6 +48,57 @@ const ordinati = [...oggetti.oggetti].sort((a, b) => b.updated.localeCompare(a.u
       <h1 class="text-2xl font-extrabold text-white">Play Diagnostica</h1>
       <p class="text-navy-400 text-xs mt-1">{adminEmail} · <a href="/admin" class="underline hover:text-gold-300">← dashboard</a></p>
     </header>
+
+    <section class="mb-8">
+      <h2 class="text-gold-400 text-xs font-bold tracking-widest mb-2">ANALISI INSTALLAZIONI / ABBANDONI — ULTIMI {MESI_ANALISI} MESI</h2>
+      {overview.errore ? (
+        <div class="text-red-400 text-xs">{overview.errore}</div>
+      ) : (
+        <div class="rounded-xl bg-navy-900/50 border border-navy-700 p-3 text-xs mb-3">
+          <div class="mb-2">
+            Totale: <span class="text-emerald-400 font-bold">+{totInst}</span> installazioni utente ·
+            <span class="text-red-400 font-bold"> −{totDis}</span> disinstallazioni
+            {ultimiAttivi !== null && <> · installazioni attive all'ultimo giorno: <span class="text-white font-bold">{ultimiAttivi}</span></>}
+          </div>
+          <div class="font-mono text-[11px] text-navy-300">
+            {[...perMese.entries()].map(([m, v]) => <div>{m}: +{v.inst} / −{v.dis}</div>)}
+          </div>
+          <div class="font-mono text-[10px] text-navy-500 mt-2">colonne overview: {overview.colonne.join(' | ')}</div>
+        </div>
+      )}
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        {dimensioni.map((d) => (
+          <div class="rounded-xl bg-navy-900/50 border border-navy-700 p-3">
+            <div class="text-gold-300 text-[11px] font-bold mb-2">{d.colonna ?? d.dimensione}</div>
+            {d.errore ? <div class="text-red-400 text-xs">{d.errore}</div> : (
+              <table class="w-full text-[11px] font-mono">
+                <thead><tr class="text-navy-400"><th class="text-left">valore</th><th class="text-right">+inst</th><th class="text-right">−disinst</th></tr></thead>
+                <tbody>
+                  {d.righe.slice(0, 12).map((r) => (
+                    <tr><td class="text-navy-200 truncate max-w-[220px] pr-2">{r.valore}</td><td class="text-right text-emerald-400">{r.installazioni}</td><td class="text-right text-red-400">{r.disinstallazioni}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mb-8">
+      <h2 class="text-gold-400 text-xs font-bold tracking-widest mb-2">RECENSIONI PLAY (ULTIMI 12 MESI) · {recensioni.recensioni.length}</h2>
+      <div class="rounded-xl bg-navy-900/50 border border-navy-700 p-3 text-xs space-y-2">
+        {recensioni.errore && <div class="text-red-400">{recensioni.errore}</div>}
+        {recensioni.recensioni.length === 0 && !recensioni.errore && <div class="text-navy-400">Nessuna recensione nel bucket.</div>}
+        {recensioni.recensioni.slice(0, 40).map((r) => (
+          <div class="border-b border-navy-800 pb-2">
+            <span class={r.stelle <= 2 ? 'text-red-400' : r.stelle >= 4 ? 'text-emerald-400' : 'text-amber-300'}>{'★'.repeat(r.stelle)}</span>
+            <span class="text-navy-500"> · {r.data.slice(0, 10)} · v{r.versione} · {r.dispositivo} · {r.lingua}</span>
+            <div class="text-navy-200">{r.testo || '(solo voto)'}</div>
+          </div>
+        ))}
+      </div>
+    </section>
 
     <section class="mb-8">
       <h2 class="text-gold-400 text-xs font-bold tracking-widest mb-2">REPORTING API FRESHNESS (DAILY)</h2>
