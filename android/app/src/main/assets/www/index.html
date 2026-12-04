@@ -278,8 +278,8 @@ p{line-height:1.7;color:var(--text2);font-size:.92rem;}
 .set-row-ic{font-size:1.1rem;width:30px;text-align:center;flex-shrink:0;}
 .set-row-ic img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid var(--border2);}
 .set-row-c{flex:1;}
-.set-row-t{font-size:.93rem;color:var(--text);font-weight:600;}
-.set-row-s{font-size:.74rem;color:var(--text3);margin-top:2px;}
+.set-row-t{font-size:.93rem;color:var(--text);font-weight:600;line-height:1.3;display:block;}
+.set-row-s{font-size:.74rem;color:var(--text3);margin-top:6px;line-height:1.4;display:block;}
 
 .dev-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);border-radius:10px;padding:11px;margin-bottom:12px;font-size:.76rem;color:#fcd34d;line-height:1.55;font-weight:500;}
 
@@ -646,56 +646,52 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
   </div>
   <div class="scr-scroll">
     <div class="pw-hero">
-      <div class="pw-icon">&#128274;</div>
-      <div class="pw-title">SHERLOCK PRO</div>
-      <div class="pw-sub">Tutto incluso per 12 mesi</div>
+      <div class="pw-icon">&#9878;&#65039;</div>
+      <div class="pw-title">FATTI VALERE</div>
+      <div class="pw-sub" id="pw-context">Trasforma l'analisi in una lettera di reclamo, esposto IVASS o diffida pronta da inviare via PEC.</div>
     </div>
+
+    <!-- OFFERTA PRIMARIA: Lettera Singola -->
+    <div class="price-box mb12">
+      <div class="price-n">&#128231; Lettera singola</div>
+      <div class="price-p">La lettera per il tuo caso, scritta sui punti deboli trovati nella polizza</div>
+      <div class="price-s">Pagamento unico. Nessun abbonamento.</div>
+      <div style="font-size:1.6rem;color:var(--gold);font-weight:900;margin-top:12px">4,99 &euro;</div>
+    </div>
+    <label class="lbl" for="founder-email">Email per la ricevuta e per recuperare l'acquisto</label>
+    <input type="email" class="input mb12" id="founder-email" placeholder="nome@esempio.it" autocomplete="email" inputmode="email">
+    <button class="btn btn-gold btn-full mb16" id="btn-singolo" type="button" onclick="startPlayPurchase('lettera_singola')">&#128274; Ottieni la mia lettera - 4,99 &euro;</button>
+
+    <!-- OFFERTA SECONDARIA: Founder a vita -->
+    <div class="code-div"><span>oppure, se hai più polizze o più casi</span></div>
+    <div style="padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:12px;margin-bottom:12px">
+      <div style="font-size:.9rem;color:var(--text);font-weight:700">&#127942; Pass Pro a vita</div>
+      <div style="font-size:.76rem;color:var(--text3);margin-top:4px;line-height:1.55">Analisi e lettere illimitate per tutte le tue polizze (auto, casa, vita, salute). Pagamento unico, nessun rinnovo. Riservato ai primi 50 utenti.</div>
+      <div style="font-size:1.1rem;color:var(--gold);font-weight:800;margin-top:8px">19,90 &euro; <small style="font-size:.7rem;color:var(--text3);font-weight:400">= 4 lettere singole</small></div>
+      <button class="btn btn-outline btn-full mt12" id="btn-founder" type="button" onclick="startPlayPurchase('founder_lifetime')">Sblocca a vita - 19,90 &euro;</button>
+    </div>
+    <div class="tc mb12"><small style="color:var(--text3);line-height:1.7">&#128274; Pagamento sicuro con Google Play. Rimborso secondo le regole di Google Play.</small></div>
+
+    <button class="btn btn-outline btn-full mb8" id="btn-view-example" type="button">&#128196; Guarda un esempio reale di lettera</button>
+    <button class="btn btn-outline btn-full mb12" onclick="goDemoReport('paywall')" data-i18n="paywall_demo_label" type="button">&#128269; Guarda un esempio reale di analisi Sherlock</button>
+
     <div class="card">
       <div class="cmp-row" style="font-size:.67rem;color:var(--text3);letter-spacing:.08em;font-weight:bold">
         <span class="cmp-f"></span><span class="cmp-a">GRATIS</span><span class="cmp-b" style="color:var(--gold)">PRO</span>
       </div>
-      <div class="cmp-row"><span class="cmp-f">Analisi polizza - report completo</span><span class="cmp-a" style="font-size:.75rem">5 totali</span><span class="cmp-b text-gold">&#8734;</span></div>
-      <div class="cmp-row"><span class="cmp-f">Livello di rischio (ALTO / CRITICO)</span><span class="cmp-a">&#10003;</span><span class="cmp-b">&#10003;</span></div>
-      <div class="cmp-row"><span class="cmp-f">Esclusioni e clausole rischiose</span><span class="cmp-a">&#10003;</span><span class="cmp-b">&#10003;</span></div>
-      <div class="cmp-row"><span class="cmp-f">Base legale contestabile</span><span class="cmp-a">&#10003;</span><span class="cmp-b">&#10003;</span></div>
+      <div class="cmp-row"><span class="cmp-f">Analisi polizza completa</span><span class="cmp-a" style="font-size:.75rem">1</span><span class="cmp-b text-gold">&#8734;</span></div>
+      <div class="cmp-row"><span class="cmp-f">Livello di rischio ed esclusioni</span><span class="cmp-a">&#10003;</span><span class="cmp-b">&#10003;</span></div>
       <div class="cmp-row"><span class="cmp-f">Raccomandazioni personalizzate</span><span class="cmp-a" style="color:var(--danger)">&#10007;</span><span class="cmp-b text-ok">&#10003;</span></div>
       <div class="cmp-row"><span class="cmp-f">Lettera di reclamo (pronta PEC)</span><span class="cmp-a" style="color:var(--danger)">&#10007;</span><span class="cmp-b text-ok">&#10003;</span></div>
-      <div class="cmp-row"><span class="cmp-f">Ricorso IVASS</span><span class="cmp-a" style="color:var(--danger)">&#10007;</span><span class="cmp-b text-ok">&#10003;</span></div>
-      <div class="cmp-row"><span class="cmp-f">Diffida formale stragiudiziale</span><span class="cmp-a" style="color:var(--danger)">&#10007;</span><span class="cmp-b text-ok">&#10003;</span></div>
+      <div class="cmp-row"><span class="cmp-f">Esposto IVASS</span><span class="cmp-a" style="color:var(--danger)">&#10007;</span><span class="cmp-b text-ok">&#10003;</span></div>
+      <div class="cmp-row"><span class="cmp-f">Diffida formale</span><span class="cmp-a" style="color:var(--danger)">&#10007;</span><span class="cmp-b text-ok">&#10003;</span></div>
     </div>
-    <!-- Social proof: le 14 recensioni Play 5⭐ -->
     <div class="mt12 mb12 tc" style="padding:10px 14px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:12px">
       <div style="font-size:.98rem;color:var(--gold);font-weight:700;letter-spacing:.02em">&#9733;&#9733;&#9733;&#9733;&#9733; 5,0 su Google Play</div>
-      <div style="font-size:.72rem;color:var(--text3);margin-top:3px">basato sulle prime recensioni utenti</div>
+      <div style="font-size:.72rem;color:var(--text3);margin-top:3px">dalle recensioni degli utenti</div>
     </div>
 
-    <button class="btn btn-outline btn-full mb8" onclick="goDemoReport('paywall')" data-i18n="paywall_demo_label">&#128269; Guarda un esempio reale di analisi Sherlock</button>
-    <button class="btn btn-outline btn-full mb12" id="btn-view-example">&#128196; Vedi un esempio reale di lettera Pro</button>
-
-    <label class="lbl" for="founder-email">La tua email (per attivare l'acquisto e recuperare il codice)</label>
-    <input type="email" class="input mb12" id="founder-email" placeholder="nome@esempio.it" autocomplete="email" inputmode="email">
-
-    <!-- OFFERTA PRIMARIA: Lettera Singola €4,99 (CTA gold grosso) -->
-    <div class="price-box mb12">
-      <div class="price-n">&#128231; Lettera singola</div>
-      <div class="price-p">1 analisi + 1 lettera PEC pronta all'invio</div>
-      <div class="price-s">Nessun abbonamento. Paga solo per questa pratica.</div>
-      <div style="font-size:1.6rem;color:var(--gold);font-weight:900;margin-top:12px">4,99 &euro;</div>
-    </div>
-    <button class="btn btn-gold btn-full mb16" id="btn-singolo" onclick="startPlayPurchase('lettera_singola')" disabled>&#128274; Sblocca la mia lettera - 4,99 &euro;</button>
-
-    <!-- OFFERTA SECONDARIA: Founder a vita (CTA outline piccolo) -->
-    <div class="code-div"><span>oppure — se hai piu casi</span></div>
-    <div style="padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:12px;margin-bottom:12px">
-      <div style="font-size:.9rem;color:var(--text);font-weight:700">&#127942; Pass Pro a vita</div>
-      <div style="font-size:.76rem;color:var(--text3);margin-top:4px;line-height:1.55">Analisi e lettere illimitate, per sempre. Una tantum, nessun rinnovo. Solo per i primi 50 utenti.</div>
-      <div style="font-size:1.1rem;color:var(--gold);font-weight:800;margin-top:8px">19,90 &euro;</div>
-      <button class="btn btn-outline btn-full mt12" id="btn-founder" onclick="startPlayPurchase('founder_lifetime')" disabled>Sblocca a vita - 19,90 &euro;</button>
-    </div>
-
-    <div class="mt12 tc"><small style="color:var(--text3);line-height:1.8">Pagamento sicuro via Google Play. La tua email serve a recuperare il Pro se cambi device.</small></div>
-
-    <div class="code-div"><span>ho gia un codice</span></div>
+<div class="code-div"><span>ho gia un codice</span></div>
     <label class="lbl">La tua email (per recuperare un codice gi&agrave; emesso)</label>
     <input type="email" class="input mb12" id="pw-email" placeholder="nome@esempio.it" autocomplete="email" data-i18n-attr="placeholder:placeholder_email">
     <button class="btn btn-outline btn-full" id="btn-activate-email" data-i18n="activate_email_btn">Recupera codice via email</button>
@@ -895,6 +891,19 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
       <button class="set-row" id="btn-share-app" type="button">
         <span class="set-row-ic" aria-hidden="true">&#128229;</span>
         <span class="set-row-c"><span class="set-row-t" data-i18n="share_title">Condividi Sherlock</span><span class="set-row-s" data-i18n="share_sub">Invia il link a un amico o familiare</span></span>
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+    </div>
+    <div class="set-sec">
+      <div class="set-sec-t">Sherlock online</div>
+      <button class="set-row" id="btn-rate-app" type="button">
+        <span class="set-row-ic" aria-hidden="true">&#11088;</span>
+        <span class="set-row-c"><span class="set-row-t">Valuta l'app Sherlock Polizze</span><span class="set-row-s">Lascia una recensione sul Play Store</span></span>
+        <span aria-hidden="true">&#8250;</span>
+      </button>
+      <button class="set-row" id="btn-website" type="button">
+        <span class="set-row-ic" aria-hidden="true">&#127760;</span>
+        <span class="set-row-c"><span class="set-row-t">www.sherlockpolizze.it</span><span class="set-row-s">Visita il sito ufficiale</span></span>
         <span aria-hidden="true">&#8250;</span>
       </button>
     </div>
@@ -1202,9 +1211,13 @@ function startPlayPurchase(productId) {
   var emailEl = document.getElementById('founder-email');
   var email = ((emailEl && emailEl.value) || '').trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    try { if (typeof Br !== 'undefined' && Br.toast) Br.toast("Inserisci la tua email per continuare."); } catch(e) {}
+    try { if (typeof Br !== 'undefined' && Br.toast) Br.toast("Scrivi la tua email: serve per la ricevuta e per recuperare l'acquisto."); } catch(e) {}
     try { if (typeof track === 'function') track('play_billing_email_required', { product: pid }); } catch(e) {}
-    if (emailEl) emailEl.focus();
+    if (emailEl) {
+      emailEl.style.borderColor = 'var(--danger)';
+      try { emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e) {}
+      emailEl.focus();
+    }
     return;
   }
   try { if (typeof track === 'function') track('play_billing_initiated', { product: pid }); } catch(e) {}
@@ -1567,16 +1580,29 @@ function canScan(){return S.isPro||S.freeUsed<MAX_TOTAL;}
 function isPreviewMode(){return !S.isPro && S.freeUsed>=MAX_FREE;}
 function freeLeft(){return Math.max(0,MAX_FREE-S.freeUsed);}
 function totalLeft(){return Math.max(0,MAX_TOTAL-S.freeUsed);}
-var Br={a:(typeof Android!=="undefined"),url:function(u){this.a?Android.openURL(u):window.open(u,"_blank");},toast:function(m){this.a?Android.showToast(m):console.log(m);},share:function(t){this.a?Android.shareText(t,"Sherlock"):(navigator.clipboard&&navigator.clipboard.writeText(t));},vibe:function(){this.a?Android.vibrate():(navigator.vibrate&&navigator.vibrate(50));}};
+var Br={a:(typeof Android!=="undefined"),url:function(u){this.a?Android.openURL(u):window.open(u,"_blank");},ext:function(u){this.a&&typeof Android.openExternal==="function"?Android.openExternal(u):(this.a?Android.openURL(u):window.open(u,"_blank"));},toast:function(m){this.a?Android.showToast(m):console.log(m);},share:function(t){this.a?Android.shareText(t,"Sherlock"):(navigator.clipboard&&navigator.clipboard.writeText(t));},vibe:function(){this.a?Android.vibrate():(navigator.vibrate&&navigator.vibrate(50));}};
 var _cn=0,_cb={};
 window._apiReady=function(k){var r=Br.a?Android.getResult(k):"";var id=k.replace("cb_","");if(!_cb[id])return;var c=_cb[id];delete _cb[id];try{var out=JSON.parse(r);if(!out.ok){c.rej(new Error(out.error||"server_error"));return;}var decoded=atob(out.payload||"");try{c.res(JSON.parse(decoded));}catch(e){c.res(decoded);}}catch(e){c.rej(new Error("invalid_response"));}};
 function apicall(url,method,headers,body){return new Promise(function(res,rej){var id=String(++_cn);_cb[id]={res:res,rej:rej};if(Br.a){Android.callAPI(url,method,JSON.stringify(headers),body||"",id);}else{fetch(url,{method:method,headers:headers,body:body}).then(function(r){return r.json();}).then(function(d){var c=_cb[id];delete _cb[id];c.res(d);}).catch(function(e){var c=_cb[id];delete _cb[id];c.rej(e);});}});}
 var MAIN=["home","scanner","settings"];
 function show(id,noNav,fromBack){[].forEach.call(document.querySelectorAll(".screen"),function(s){s.classList.remove("active");});var el=document.getElementById("screen-"+id);if(el)el.classList.add("active");document.getElementById("bnav").style.display=(noNav||MAIN.indexOf(id)<0)?"none":"flex";[].forEach.call(document.querySelectorAll("#bnav .tab"),function(t){t.classList.remove("active");});var m={home:"tab-home",scanner:"tab-scan",settings:"tab-set"};if(m[id]){var t=document.getElementById(m[id]);if(t)t.classList.add("active");}if(!fromBack&&NAV_STACK[NAV_STACK.length-1]!==id)NAV_STACK.push(id);}
-window.SherlockNavigation={canGoBack:function(){return NAV_STACK.length>1;},goBack:function(){if(!this.canGoBack())return false;NAV_STACK.pop();var previous=NAV_STACK[NAV_STACK.length-1];show(previous,MAIN.indexOf(previous)<0,true);return true;}};
+window.SherlockNavigation={canGoBack:function(){return NAV_STACK.length>1;},goBack:function(){if(!this.canGoBack())return false;NAV_STACK.pop();var previous=NAV_STACK[NAV_STACK.length-1];show(previous,MAIN.indexOf(previous)<0,true);return true;},handleAppExit:function(){return showExitReviewPrompt();}};
 function goHome(){show("home");renderHome();}
 function goSettings(){show("settings",true);renderSettings();}
 function goPaywall(from){
+  try {
+    var ctx = document.getElementById('pw-context');
+    var a = S.curA;
+    if (ctx) {
+      var n = (a && a.esclusioni_critiche) ? a.esclusioni_critiche.length : 0;
+      if (a && n > 0) {
+        ctx.textContent = 'Sherlock ha trovato ' + n + (n === 1 ? ' punto critico' : ' punti critici') +
+          ' nella polizza ' + (a.compagnia || '') + '. Trasformali in una lettera di reclamo pronta da inviare via PEC.';
+      } else {
+        ctx.textContent = "Trasforma l'analisi in una lettera di reclamo, esposto IVASS o diffida pronta da inviare via PEC.";
+      }
+    }
+  } catch(e) {}
   track('paywall_viewed', { analyses_used: S.freeUsed||0, from_screen: from||'unknown' });
   if (from === 'result') track('letter_preview_opened', { from_screen: from });
   show("paywall",true);
@@ -1822,6 +1848,24 @@ function hideReviewPrompt(){
   var m=document.getElementById("review-modal");
   if(m)m.hidden=true;
 }
+// Variante mostrata alla pressione del back all'ultima schermata: apre il
+// modale review UNA SOLA VOLTA nella vita dell'app (S.reviewShown persistito).
+// Se già mostrato in passato ritorna false → Java procede col doppio-tap Indietro.
+// Se mostrato ora, i bottoni "Valuta" / "Più tardi" chiudono l'app dopo la scelta.
+function showExitReviewPrompt(){
+  if(S.reviewShown)return false;
+  var m=document.getElementById("review-modal");
+  if(!m)return false;
+  S.reviewShown=true;save();
+  m.hidden=false;
+  m.dataset.exitAfter="1";
+  track('review_prompt_shown', { from: 'exit', lang: currentLang });
+  return true;
+}
+function closeAppSafely(){
+  try{ if(typeof Android!=="undefined" && Android.exitApp) Android.exitApp(); }
+  catch(e){ /* noop */ }
+}
 
 // ====== COMPARA 2 POLIZZE (v4.2) ======
 var comparaState={a:null,b:null};
@@ -2029,8 +2073,22 @@ function init(){
     on("btn-demo-back","click",function(){if(S.curA)viewA(S.curA);else{goHome();show("home");}});
     on("btn-demo-carica","click",function(){track('paywall_cta_clicked',{from:'demo_report_carica'});goHome();goScanner();});
     on("btn-demo-pro","click",function(){track('paywall_cta_clicked',{from:'demo_report_pro'});goPaywall('demo_report');});
-    on("btn-review-rate","click",function(){track('review_clicked',{lang:currentLang});hideReviewPrompt();Br.url(PLAY_STORE_URL);});
-    on("btn-review-later","click",function(){hideReviewPrompt();});
+    on("btn-review-rate","click",function(){
+      var m=document.getElementById("review-modal");
+      var exitAfter=!!(m && m.dataset && m.dataset.exitAfter==="1");
+      track('review_clicked',{lang:currentLang, from_exit:exitAfter?1:0});
+      hideReviewPrompt();
+      if(m && m.dataset) delete m.dataset.exitAfter;
+      Br.ext(PLAY_STORE_URL);
+      if(exitAfter) setTimeout(closeAppSafely, 300);
+    });
+    on("btn-review-later","click",function(){
+      var m=document.getElementById("review-modal");
+      var exitAfter=!!(m && m.dataset && m.dataset.exitAfter==="1");
+      hideReviewPrompt();
+      if(m && m.dataset) delete m.dataset.exitAfter;
+      if(exitAfter) closeAppSafely();
+    });
     [].forEach.call(document.querySelectorAll(".lt-btn"),function(b){b.addEventListener("click",function(){if(!S.isPro){goPaywall();return;}[].forEach.call(document.querySelectorAll(".lt-btn"),function(x){x.classList.remove("active");if(x.setAttribute)x.setAttribute("aria-selected","false");});b.classList.add("active");if(b.setAttribute)b.setAttribute("aria-selected","true");S.curLType=b.dataset.t;document.getElementById("lt-out-wrap").classList.add("hide");});});
     on("btn-gen-lt","click",function(){
       if(!S.isPro){goPaywall();return;}if(!S.curA){Br.toast("Nessuna analisi");return;}
@@ -2046,13 +2104,11 @@ function init(){
     var founderEmailEl = document.getElementById('founder-email');
     var singoloBtnEl = document.getElementById('btn-singolo');
     var founderBtnEl = document.getElementById('btn-founder');
+    // v4.6.20: i pulsanti restano sempre attivi (prima erano grigi finché
+    // non si scriveva l'email e nessuno tentava l'acquisto). L'email si chiede
+    // al tap in startPlayPurchase().
     if (founderEmailEl) {
-      founderEmailEl.addEventListener('input', function(){
-        var v = (founderEmailEl.value || '').trim().toLowerCase();
-        var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
-        if (singoloBtnEl) singoloBtnEl.disabled = !ok;
-        if (founderBtnEl) founderBtnEl.disabled = !ok;
-      });
+      founderEmailEl.addEventListener('input', function(){ founderEmailEl.style.borderColor = ''; });
     }
     on("btn-activate","click",function(){
       var c=document.getElementById("pw-code").value;
@@ -2085,6 +2141,8 @@ function init(){
         || 'Sherlock — Detective Polizze: analizza polizze e dinieghi assicurativi con AI. Scaricala: '+PLAY_STORE_URL;
       Br.share(msg,"Sherlock");
     });
+    on("btn-rate-app","click",function(){track('rate_app_clicked',{lang:currentLang});Br.ext(PLAY_STORE_URL);});
+    on("btn-website","click",function(){track('website_clicked',{lang:currentLang});Br.ext("https://www.sherlockpolizze.it");});
     on("btn-clr-data","click",function(){
       if(confirm("Cancellare tutte le analisi salvate? La licenza Pro rimarrà attiva.")){
         S.analyses=[]; S.freeUsed=0; S.curA=null; S.curLetter=""; S.curLType="reclamo";

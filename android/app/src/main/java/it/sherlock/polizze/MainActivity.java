@@ -441,13 +441,55 @@ public class MainActivity extends Activity {
     }
 
     private void handleExitConfirmation() {
-        long now = System.currentTimeMillis();
-        if (now - lastBackPressedAt <= 2000L) {
-            super.onBackPressed();
-            return;
+        // Se non abbiamo mai chiesto la valutazione, delega al JS il prompt
+        // "vuoi valutare l'app prima di uscire?". Il JS mostra il modale e,
+        // in base alla scelta dell'utente, chiama Android.exitApp(). Se la
+        // valutazione è già stata richiesta in passato, il JS risponde false
+        // e proseguiamo con il classico doppio-tap Indietro.
+        webView.evaluateJavascript(
+                "Boolean(window.SherlockNavigation&&window.SherlockNavigation.handleAppExit&&window.SherlockNavigation.handleAppExit())",
+                value -> {
+                    if ("true".equals(value)) return;
+                    long now = System.currentTimeMillis();
+                    if (now - lastBackPressedAt <= 2000L) {
+                        finish();
+                        return;
+                    }
+                    lastBackPressedAt = now;
+                    Toast.makeText(MainActivity.this, "Premi di nuovo Indietro per uscire", Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    /**
+     * Cerca un browser installato (escludendo la nostra app) capace di gestire
+     * l'URL passato e restituisce un intent VIEW con setPackage esplicito. Se
+     * nessun browser è disponibile ritorna null. Serve a evitare che gli App
+     * Link autoVerify del nostro dominio dirottino il link dentro l'app.
+     */
+    private Intent buildBrowserIntent(String url) {
+        try {
+            Intent probe = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"));
+            probe.addCategory(Intent.CATEGORY_BROWSABLE);
+            java.util.List<android.content.pm.ResolveInfo> browsers =
+                    getPackageManager().queryIntentActivities(probe, 0);
+            if (browsers == null || browsers.isEmpty()) return null;
+            String myPackage = getPackageName();
+            String preferred = null;
+            for (android.content.pm.ResolveInfo ri : browsers) {
+                if (ri == null || ri.activityInfo == null) continue;
+                String pkg = ri.activityInfo.packageName;
+                if (pkg == null || pkg.equals(myPackage)) continue;
+                if ("com.android.chrome".equals(pkg)) { preferred = pkg; break; }
+                if (preferred == null) preferred = pkg;
+            }
+            if (preferred == null) return null;
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            intent.setPackage(preferred);
+            return intent;
+        } catch (Exception ignore) {
+            return null;
         }
-        lastBackPressedAt = now;
-        Toast.makeText(this, "Premi di nuovo Indietro per uscire", Toast.LENGTH_SHORT).show();
     }
 
     private boolean handleUrl(String url) {
@@ -493,6 +535,36 @@ public class MainActivity extends Activity {
                 public void run() {
                     handleUrl(url);
                 }
+            });
+        }
+
+        // Forza l'apertura in un'app esterna (browser, Play Store) anche per host
+        // classificati INTERNAL da NavigationPolicy — utile per link "visita il sito"
+        // che altrimenti sovrascriverebbero la WebView dell'app.
+        // Per gli URL https del nostro dominio, un semplice ACTION_VIEW verrebbe
+        // intercettato dal nostro stesso App Link (autoVerify) riaprendo l'app:
+        // qui selezioniamo esplicitamente un browser installato escludendo il
+        // nostro package. Fallback: intent generico se nessun browser rilevato.
+        @JavascriptInterface
+        public void openExternal(final String url) {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    try {
+                        Intent browserIntent = buildBrowserIntent(url);
+                        startActivity(browserIntent != null
+                                ? browserIntent
+                                : new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                    } catch (ActivityNotFoundException error) {
+                        Toast.makeText(MainActivity.this, "Nessuna app disponibile per aprire questo link", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void exitApp() {
+            runOnUiThread(new Runnable() {
+                public void run() { finish(); }
             });
         }
 

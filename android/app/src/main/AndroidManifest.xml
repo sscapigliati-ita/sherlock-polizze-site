@@ -13,6 +13,15 @@
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
+        <!-- Consente a queryIntentActivities di enumerare i browser installati:
+             serve a openExternal() per aprire www.sherlockpolizze.it in un
+             browser esterno (senza queste queries Android 11+ nasconderebbe
+             i browser e l'App Link riporterebbe l'utente dentro l'app). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
     </queries>
 
     <application
