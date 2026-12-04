@@ -20,7 +20,7 @@ const [oggetti, csvScorso, csvCorrente, freshCrash, freshAnr, freshErr, qCrash, 
 ]);
 
 // Analisi abbandono: ultimi 3 mesi per dimensione + andamento giornaliero + recensioni.
-const MESI_ANALISI = 3;
+const MESI_ANALISI = Math.min(12, Math.max(1, Number(Astro.url.searchParams.get('mesi')) || 3));
 const [dimensioni, overview, recensioni] = await Promise.all([
   Promise.all((['app_version', 'device', 'country', 'os_version', 'language'] as const).map((d) => installsPerDimensione(d, MESI_ANALISI))),
   overviewGiornaliera(MESI_ANALISI),
