@@ -11,7 +11,7 @@ android {
         applicationId 'it.sherlock.polizze'
         // Play Billing 9.0.0 richiede minSdk >= 23 (Android 6.0 Marshmallow).
         // < 0.3% del parco installato Android 5.x nel 2026, accettabile.
-        minSdk 23
+        minSdk 24
         targetSdk 36
         versionCode 78
         versionName '4.6.20'
