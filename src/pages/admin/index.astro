@@ -2,8 +2,8 @@
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BarreGiornaliere from '../../components/admin/BarreGiornaliere.astro';
-import { leggiStats, leggiUltimiEventi } from '../../lib/log';
-import { leggiAbbonati, contaFounderVenduti, contaCheckoutPayPal } from '../../lib/storage';
+import { leggiStats, leggiUltimiEventi, mascheraIp } from '../../lib/log';
+import { leggiAbbonati, contaFounderVenduti, contaCheckoutPayPal, leggiCodicePro } from '../../lib/storage';
 import { leggiStabilitaApp, leggiUsoApp, invalidaCachePlay } from '../../lib/play';
 import { leggiAnalyticsProperty, leggiFunnel, invalidaCacheGa4 } from '../../lib/ga4-data';
 import { verificaAppLinks } from '../../lib/app-links-check';
@@ -77,6 +77,20 @@ const analisiPeriodo = stats.perGiorno.reduce((s, g) => s + g.analisi, 0);
 const letterePeriodo = stats.perGiorno.reduce((s, g) => s + g.lettere, 0);
 const erroriPeriodo = stats.perGiorno.reduce((s, g) => s + g.errori, 0);
 const ultimoOk = eventi.find((e) => e.esito === 'ok');
+
+// Chi ha fatto la richiesta: email dell'abbonato se l'app ha inviato il codice
+// Pro, altrimenti IP mascherato. Gli eventi registrati prima di questa modifica
+// non hanno il codice e risultano anonimi.
+const codiciEventi = [...new Set(eventi.map((e) => e.codicePro).filter((c): c is string => Boolean(c)))];
+const emailPerCodice = new Map(
+  await Promise.all(
+    codiciEventi.map(async (c) => [c, (await leggiCodicePro(c).catch(() => null))?.email ?? ''] as const),
+  ),
+);
+const chi = (e: (typeof eventi)[number]) =>
+  e.codicePro
+    ? { testo: emailPerCodice.get(e.codicePro) || e.codicePro, dettaglio: `Pro · ${e.codicePro}`, pro: true }
+    : { testo: mascheraIp(e.ip), dettaglio: 'utente gratuito / non identificato', pro: false };
 const ultimoEvento = eventi[0];
 
 // ---- GA4 ----
@@ -380,6 +394,7 @@ const generata = new Date().toLocaleString('it-IT', {
             <tr class="text-navy-400 uppercase tracking-widest text-[10px] border-b border-navy-800">
               <th class="text-left p-3">Quando</th>
               <th class="text-left p-3">Tipo</th>
+              <th class="text-left p-3">Chi</th>
               <th class="text-left p-3">Esito</th>
               <th class="text-left p-3">Dettaglio</th>
               <th class="text-right p-3">Durata</th>
@@ -387,15 +402,17 @@ const generata = new Date().toLocaleString('it-IT', {
           </thead>
           <tbody>
             {eventi.length === 0 ? (
-              <tr><td colspan="5" class="p-6 text-center text-navy-400">Nessuna richiesta registrata.</td></tr>
+              <tr><td colspan="6" class="p-6 text-center text-navy-400">Nessuna richiesta registrata.</td></tr>
             ) : eventi.map((e) => {
               const colore = e.esito === 'ok'
                 ? 'bg-emerald-500/15 text-emerald-300'
                 : e.esito === 'bloccato' ? 'bg-amber-500/15 text-amber-300' : 'bg-red-500/15 text-red-300';
+              const c = chi(e);
               return (
                 <tr class="border-b border-navy-800 last:border-0">
                   <td class="p-3 text-navy-300 whitespace-nowrap">{fmtData(e.ts)}</td>
                   <td class="p-3 text-navy-200">{e.tipo}</td>
+                  <td class={`p-3 whitespace-nowrap ${c.pro ? 'text-gold-300' : 'text-navy-400'}`} title={c.dettaglio}>{c.testo}</td>
                   <td class="p-3"><span class={`inline-block rounded px-2 py-0.5 text-[10px] font-bold uppercase ${colore}`}>{e.esito}</span></td>
                   <td class="p-3 text-navy-400 max-w-md truncate" title={e.errore ?? ''}>{e.errore ?? '—'}</td>
                   <td class="p-3 text-right text-navy-200 whitespace-nowrap">{(e.ms / 1000).toFixed(1)} s</td>

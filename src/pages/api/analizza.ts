@@ -4,6 +4,7 @@ import { estraiIp, loggaEvento, nuovoRequestId, type EventoAPI } from '../../lib
 import { ga4TrackServer } from '../../lib/ga4';
 import { sanitizeContext } from '../../lib/analytics-context';
 import { validateBase64Upload } from '../../lib/upload-validation';
+import { leggiCodicePro } from '../../lib/storage';
 import { AI_UNTRUSTED_DATA_RULES, boundedText } from '../../lib/ai-safety';
 
 // Bucket del tempo di processing per non inviare valori grezzi (ridurrebbe la
@@ -145,6 +146,14 @@ export const POST: APIRoute = async ({ request }) => {
   const t0 = Date.now();
   const requestId = nuovoRequestId();
   const ip = estraiIp(request);
+  // Identità di chi analizza: l'app invia il codice Pro se l'utente è abbonato.
+  // Lo registro solo se esiste davvero nel KV; non blocca mai l'analisi.
+  let codicePro: string | undefined;
+  const codiceHeader = (request.headers.get('x-pro-code') ?? '').trim().toUpperCase();
+  if (/^SHK-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codiceHeader)) {
+    const rec = await leggiCodicePro(codiceHeader).catch(() => null);
+    if (rec) codicePro = rec.codice;
+  }
   // NB: awaitare traccia() prima di ritornare la response. Le promise non
   // awaited su Vercel serverless possono essere sospese a metà, lasciando
   // l'evento nel log ma il counter non incrementato.
@@ -157,6 +166,7 @@ export const POST: APIRoute = async ({ request }) => {
       requestId,
       ip,
       ms: Date.now() - t0,
+      codicePro,
     }).catch(() => undefined);
 
   const apiKey = getAnthropicKey();

@@ -1775,6 +1775,7 @@ function setSlide(n){slide=n;document.getElementById("ob-inner").style.transform
 function goLetter(type){if(!S.isPro){goPaywall();return;}S.curLType=type||"reclamo";[].forEach.call(document.querySelectorAll(".lt-btn"),function(b){b.classList.toggle("active",b.dataset.t===S.curLType);});document.getElementById("lt-out-wrap").classList.add("hide");document.getElementById("lt-extra").value="";show("letter",true);}
 function doAnalysis(b64,mime,sinistroTxt){
   var hdrs={"Content-Type":"application/json"};
+  if(S.isPro&&S.proCode)hdrs["x-pro-code"]=S.proCode;
   var body={documento_base64:b64,mime:mime,lingua:currentLang};
   if(sinistroTxt && sinistroTxt.trim())body.sinistro_testo=sinistroTxt.trim();
   return apicall(ENDP_ANALIZZA,"POST",hdrs,JSON.stringify(body)).then(function(r){if(r&&r.error)throw new Error(r.error||"Errore analisi");return r;});

@@ -33,7 +33,20 @@ export type EventoAPI = {
   requestId: string;
   ip: string;
   ms: number;
+  // Codice Pro inviato dall'app (header x-pro-code), solo se esiste nel KV.
+  // Serve alla dashboard admin per risalire all'email dell'abbonato.
+  // Assente per gli utenti gratuiti.
+  codicePro?: string;
 };
+
+// Per gli utenti senza codice Pro la dashboard mostra solo una parte dell'IP:
+// basta a distinguere richieste diverse senza esporre l'indirizzo completo.
+export function mascheraIp(ip: string): string {
+  if (!ip || ip === 'unknown') return 'IP sconosciuto';
+  if (ip.includes(':')) return ip.split(':').slice(0, 3).join(':') + ':…';
+  const p = ip.split('.');
+  return p.length === 4 ? `${p[0]}.${p[1]}.x.x` : ip;
+}
 
 function kvOn(): boolean {
   return Boolean(urlRedis() && tokenRedis());

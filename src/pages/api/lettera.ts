@@ -62,6 +62,7 @@ export const POST: APIRoute = async ({ request }) => {
   const t0 = Date.now();
   const requestId = nuovoRequestId();
   const ip = estraiIp(request);
+  let codiceValido: string | undefined;
   const traccia = (esito: EventoAPI['esito'], errore?: string) =>
     loggaEvento({
       ts: new Date().toISOString(),
@@ -71,6 +72,7 @@ export const POST: APIRoute = async ({ request }) => {
       requestId,
       ip,
       ms: Date.now() - t0,
+      codicePro: codiceValido,
     }).catch(() => undefined);
 
   const apiKey = getAnthropicKey();
@@ -91,6 +93,7 @@ export const POST: APIRoute = async ({ request }) => {
     await traccia('bloccato', `Codice rifiutato (${esito.motivo})`);
     return json({ error: msg }, 401);
   }
+  codiceValido = codicePro.trim().toUpperCase();
 
   let payload: { analisi?: any; tipo?: string; extra?: string; lingua?: string };
   try {
