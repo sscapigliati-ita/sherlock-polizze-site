@@ -1121,7 +1121,7 @@ function renderHome(){
   var list=document.getElementById("home-list");
   var h="";
   if(!S.analyses.length){
-    h='<section class="hc"><h1 class="hc-title">La compagnia ti ha detto no?</h1><p class="hc-sub">Carica la polizza o la lettera di diniego: Sherlock trova le clausole che contano, ti dice se hai ragione e cosa scrivere alla compagnia.</p><button class="btn btn-gold btn-full hc-cta" id="btn-es">Analizza la mia polizza gratis</button><div class="hc-trust">PDF o foto, nessuna registrazione, nessuna carta. Il documento non viene conservato.</div></section><ol class="hc-steps"><li><b>Carica</b> il PDF o una foto della polizza</li><li><b>In 30 secondi</b> vedi coperture, esclusioni e scadenze da rispettare</li><li><b>Se hai ragione</b>, ottieni la bozza di reclamo, esposto IVASS o diffida da 3,99 €</li></ol>';
+    h='<section class="hc"><h1 class="hc-title">La compagnia ti ha detto no?</h1><p class="hc-sub">Carica la polizza o la lettera di diniego: Sherlock trova le clausole che contano, ti dice se hai ragione e cosa scrivere alla compagnia.</p><button class="btn btn-gold btn-full hc-cta" id="btn-es">Analizza la mia polizza gratis</button><div class="hc-trust">PDF o foto, nessuna registrazione, nessuna carta. Il documento non viene conservato.</div></section><ol class="hc-steps"><li><b>Carica</b> il PDF o una foto della polizza</li><li><b>Leggi il report</b>: coperture, esclusioni e scadenze da rispettare</li><li><b>Se hai ragione</b>, ottieni la bozza di reclamo, esposto IVASS o diffida da 3,99 €</li></ol>';
   }else{
     h+='<div style="padding:8px 0 4px;font-size:.7rem;color:var(--text3);letter-spacing:.1em;margin-bottom:6px">ANALISI RECENTI</div>';
     S.analyses.forEach(function(a){h+=cardHtml(a);});
