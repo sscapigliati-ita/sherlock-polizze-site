@@ -58,9 +58,9 @@ Se la compagnia non risponde entro 45 giorni o la risposta non è soddisfacente,
 
 - **Tempo di risposta:** 45 giorni di istruttoria
 - **Costo:** zero
-- **Forma:** PEC a `ivass@pec.ivass.it` oppure modulo online sul sito IVASS
+- **Forma:** PEC a `tutela.consumatore@pec.ivass.it`, email a `email@ivass.it`, posta (IVASS – Servizio Tutela del Consumatore, Via del Quirinale 21, 00187 Roma) o fax 06 42133206. Trovi il [fac simile di reclamo IVASS](/guide/esposto-ivass-modello) da copiare
 
-IVASS non può obbligare la compagnia a risarcirti, ma può aprire un procedimento sanzionatorio. Nella pratica, il semplice ricevimento di un esposto IVASS spinge spesso la compagnia a rivedere la posizione.
+IVASS non può obbligare la compagnia a risarcirti, ma può aprire un procedimento sanzionatorio. Di norma l'IVASS inoltra il reclamo alla compagnia chiedendole chiarimenti, e comunica l'esito entro 90 giorni da quando ha gli elementi per valutare.
 
 ### Livello 3 — Arbitro Assicurativo
 

@@ -18,15 +18,8 @@ const jsonLd = [
     '@type': 'Product',
     name: 'Sherlock — Lettera di reclamo assicurativo',
     description:
-      "Analisi AI della polizza + bozza di lettera di reclamo (PEC), esposto IVASS o diffida pronti da personalizzare. Prima analisi gratis. Lettera singola 4,99€. Nessun abbonamento.",
+      "Analisi AI della polizza + bozza di lettera di reclamo (PEC), esposto IVASS o diffida pronti da personalizzare. Prima analisi gratis. Lettera singola 3,99€ sul sito (4,99€ nell'app Android).",
     brand: { '@type': 'Brand', name: 'Sherlock' },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5',
-      reviewCount: '14',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'AggregateOffer',
       lowPrice: '0',
@@ -55,7 +48,7 @@ const jsonLd = [
         acceptedAnswer: {
           '@type': 'Answer',
           text:
-            "L'analisi della prima polizza è gratis. Se vuoi la lettera pronta paghi 4,99€ una tantum (una sola pratica). Se hai più casi o vuoi tutto per sempre, c'è il Pass Pro a vita a 19,90€. Nessun abbonamento, nessun rinnovo, nessuna carta a scadenza.",
+            "L'analisi della prima polizza è gratis. Se vuoi la lettera pronta paghi 3,99€ una tantum sul sito (4,99€ nell'app Android), per una sola pratica. Se hai più casi c'è il Pass Pro da 2,99€ per un mese, oppure il Pass Pro a vita a 19,90€. Nessun rinnovo automatico.",
         },
       },
       {
@@ -82,7 +75,7 @@ const jsonLd = [
 ---
 <BaseLayout
   title="Reclamo alla compagnia assicurativa: la lettera pronta in 3 minuti — Sherlock"
-  description="La compagnia ha respinto il sinistro o non ti convince? Sherlock analizza polizza e diniego, individua le clausole contestabili e prepara la lettera di reclamo (o esposto IVASS). Prima analisi gratis, lettera 4,99€."
+  description="La compagnia ha respinto il sinistro o non ti convince? Sherlock analizza polizza e diniego, individua le clausole contestabili e prepara la lettera di reclamo (o esposto IVASS). Prima analisi gratis, lettera 3,99€."
   jsonLd={jsonLd}
 >
   <Header slot="header" />
@@ -105,7 +98,7 @@ const jsonLd = [
         Sherlock legge la tua polizza e la lettera di diniego, trova le clausole
         contestabili e prepara una bozza di reclamo PEC — pronta da inviare.
         <strong class="text-white">L'analisi è gratis</strong>, la lettera costa
-        <strong class="text-white">4,99€</strong>. Nessun abbonamento.
+        <strong class="text-white">3,99€</strong>, una volta sola.
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center mb-6">
         <a
@@ -152,7 +145,7 @@ const jsonLd = [
       </div>
       <div class="bg-navy-900 border border-navy-700 rounded-xl p-6">
         <div class="text-gold-400 text-3xl font-black mb-3">3</div>
-        <h3 class="text-white font-bold mb-2">Genera la lettera PEC (4,99€)</h3>
+        <h3 class="text-white font-bold mb-2">Genera la lettera PEC (3,99€)</h3>
         <p class="text-navy-300 text-sm leading-relaxed">
           Reclamo alla compagnia, esposto IVASS o diffida formale — scegli tu.
           Testo pronto, con intestazione, oggetto, riferimenti e firma. Copi, personalizzi, invii.
@@ -169,7 +162,7 @@ const jsonLd = [
         <div class="bg-gradient-to-br from-navy-900 to-navy-800 border-2 border-gold-400 rounded-xl p-6 shadow-2xl shadow-gold-400/10 relative">
           <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-400 text-navy-900 text-xs font-bold px-3 py-1 rounded-full">Consigliato</div>
           <div class="text-gold-400 font-bold text-sm mb-1">Sherlock — Lettera Singola</div>
-          <div class="text-4xl font-black text-white mb-3">4,99€</div>
+          <div class="text-4xl font-black text-white mb-3">3,99€</div>
           <ul class="text-navy-200 text-sm space-y-1.5 mb-5">
             <li>✓ Analisi polizza inclusa (gratis)</li>
             <li>✓ 1 lettera PEC pronta</li>
@@ -271,10 +264,10 @@ const jsonLd = [
           </summary>
           <p class="text-navy-300 text-sm leading-relaxed mt-3">
             L'analisi della prima polizza è <strong class="text-white">gratis</strong>. Se vuoi la
-            lettera pronta paghi <strong class="text-white">4,99€ una tantum</strong> (una sola
+            lettera pronta paghi <strong class="text-white">3,99€ una tantum</strong> (una sola
             pratica). Se hai più casi o vuoi tutto per sempre, c'è il
             <strong class="text-white">Pass Pro a vita</strong> a 19,90€ (numero limitato).
-            Nessun abbonamento, nessun rinnovo automatico.
+            Nessun rinnovo automatico.
           </p>
         </details>
         <details class="bg-navy-900 border border-navy-800 rounded-xl px-5 py-4 group">
@@ -336,7 +329,7 @@ const jsonLd = [
           🔍 Analizza il mio caso adesso
         </a>
       </div>
-      <p class="text-xs text-navy-400">Nessuna carta · Nessun abbonamento · Puoi provare l'analisi prima di pagare la lettera</p>
+      <p class="text-xs text-navy-400">Nessuna carta · Nessun rinnovo automatico · Puoi provare l'analisi prima di pagare la lettera</p>
     </div>
   </section>
 

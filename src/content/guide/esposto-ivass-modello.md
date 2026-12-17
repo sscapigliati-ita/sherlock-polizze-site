@@ -1,324 +1,247 @@
 ---
-title: "Esposto IVASS: modello PDF gratis e guida 2026"
+title: "Fac simile reclamo IVASS 2026: modello gratuito da copiare"
 slug: esposto-ivass-modello
-description: "Come scrivere un esposto all'IVASS contro la tua compagnia assicurativa. Modello PDF gratuito, riferimenti normativi e tempi di risposta. Aggiornato 2026."
+description: "Fac simile di reclamo all'IVASS e di reclamo alla compagnia, gratis e da copiare. Indirizzi ufficiali (PEC tutela.consumatore@pec.ivass.it), cosa allegare, tempi e cosa IVASS può fare. Aggiornato a dicembre 2026."
 author: Stefano Scapigliati
-date: 2026-06-15
-keywords: esposto IVASS modello, come fare esposto IVASS, IVASS modulo reclamo, IVASS PEC, lettera IVASS PDF
+date: 2026-12-17
+keywords: fac simile reclamo ivass, modello reclamo ivass, reclamo ivass fac simile, esposto ivass modello, reclamo isvap, pec ivass reclami
 ---
 
-# Esposto IVASS: il modello aggiornato 2026 + guida completa
+# Fac simile reclamo IVASS: il modello gratuito, aggiornato a dicembre 2026
 
-> **TL;DR:** L'esposto IVASS è uno strumento **gratuito**, accessibile a chiunque, che obbliga l'autorità di vigilanza assicurativa italiana ad aprire un'istruttoria sulla tua compagnia. Si invia per PEC, costa zero euro, e in molti casi la sola ricezione spinge la compagnia a riaprire la pratica. In questa guida trovi: cos'è IVASS, quando rivolgerti, struttura corretta dell'esposto, modello PDF, tempi di risposta.
+> **In breve.** Il reclamo all'IVASS è gratuito, ma si può fare solo **dopo** aver scritto alla compagnia: se l'ufficio reclami non risponde entro **45 giorni**, o risponde in modo che non ti soddisfa, puoi rivolgerti all'IVASS. Qui sotto trovi **due modelli da copiare** (reclamo alla compagnia e reclamo all'IVASS), gli **indirizzi ufficiali**, cosa allegare e cosa aspettarti. Le informazioni vengono dalla guida ufficiale IVASS "Presentazione dei reclami".
 
-**Cosa imparerai:**
-- Quando ha senso fare esposto IVASS (e quando no)
-- Come è strutturato un esposto efficace
-- I PEC e indirizzi ufficiali a cui inviarlo
-- Tempi di legge per la risposta
-- Cosa succede dopo che l'esposto è stato presentato
-
----
-
-## Cos'è IVASS e quando puoi rivolgerti
-
-**IVASS** è l'**Istituto per la Vigilanza sulle Assicurazioni**, l'autorità pubblica italiana che vigila su tutte le compagnie assicurative operanti sul territorio nazionale. È stata istituita nel 2013, prendendo il posto dell'ISVAP. Ha sede a Roma ed è collegata funzionalmente alla Banca d'Italia.
-
-### Cosa può fare IVASS
-
-- Aprire **procedimenti sanzionatori** contro le compagnie inadempienti (multe fino a 50.000€ e più)
-- Richiedere alla compagnia **chiarimenti** e **documentazione** su un caso specifico
-- **Segnalare al pubblico** le compagnie con anomalie ricorrenti
-- Sospendere o revocare la licenza in casi gravi
-
-### Cosa NON può fare IVASS
-
-- **Non può condannare la compagnia** a risarcirti direttamente
-- **Non può sostituirsi al giudice** per controversie civili
-- **Non può rappresentarti** in causa
-
-Quindi: IVASS è uno strumento di **pressione** e **segnalazione**, non un giudice. Nella pratica però è efficace: una compagnia che riceve molti esposti su uno stesso tipo di caso rischia sanzioni rilevanti. Quasi sempre, dopo aver ricevuto la notifica IVASS, la compagnia **rivede la propria posizione** e riapre la pratica.
+**In questa pagina:**
+- [Prima di tutto: il reclamo alla compagnia](#passo-1-il-reclamo-alla-compagnia)
+- [Fac simile di reclamo alla compagnia](#fac-simile-di-reclamo-alla-compagnia)
+- [Quando e come scrivere all'IVASS](#passo-2-il-reclamo-allivass)
+- [Fac simile di reclamo all'IVASS](#fac-simile-di-reclamo-allivass)
+- [Indirizzi ufficiali IVASS](#a-quale-indirizzo-inviarlo)
+- [Cosa fa (e cosa non fa) l'IVASS](#cosa-succede-dopo)
+- [Domande frequenti](#domande-frequenti)
 
 ---
 
-## Quando puoi presentare esposto IVASS
+## Passo 1: il reclamo alla compagnia
 
-L'esposto si può presentare in queste situazioni:
+Ogni impresa di assicurazione ha un **ufficio reclami** che deve rispondere **entro 45 giorni** dalla ricezione. Il reclamo va inviato:
 
-| Situazione | Esempio |
-|---|---|
-| Reclamo alla compagnia ignorato per oltre 45 giorni | Hai mandato PEC alla compagnia ma silenzio |
-| Reclamo respinto senza motivazione adeguata | Compagnia ha risposto con "Si conferma quanto già comunicato" |
-| Violazione delle condizioni di polizza | Compagnia interpreta una clausola in modo distorto |
-| Mancata fornitura di documentazione | Compagnia non ti dà la perizia che hai richiesto |
-| Comportamenti vessatori dei call center | Ti richiamano in continuazione per farti ritirare il reclamo |
-| Sospetto di clausole potenzialmente vessatorie | Hai una clausola che ti sembra contraria al Codice del Consumo |
-| Mancata applicazione di sconti o bonus | La compagnia non ti applica il bonus dovuto |
-| Ritardo nei rimborsi anche dopo accordo | La compagnia ha accettato di pagare ma non paga |
+- **all'impresa**, se riguarda la compagnia o un suo agente;
+- **all'intermediario**, se il problema riguarda un broker, una banca o un altro intermediario iscritto nella sezione D del RUI.
 
-> ⚠️ **Importante:** prima di fare esposto IVASS devi **sempre** avere già presentato un reclamo formale alla compagnia. IVASS può rigettare l'esposto come "inammissibile" se non hai prima esperito il primo livello.
+Possono presentare reclamo il **contraente**, l'**assicurato**, il **beneficiario**, il **danneggiato** e le associazioni dei consumatori riconosciute.
+
+L'indirizzo dell'ufficio reclami di solito è nelle condizioni di polizza (nella sezione "Reclami") o sul sito della compagnia. L'IVASS pubblica anche l'elenco degli uffici reclami delle imprese italiane ed estere.
+
+> **Conserva la prova dell'invio.** La PEC è il modo più semplice: la ricevuta di consegna dimostra la data, e da quella data partono i 45 giorni.
+
+### Fac simile di reclamo alla compagnia
+
+```
+Spett.le [NOME COMPAGNIA]
+Ufficio Reclami
+[Indirizzo dell'ufficio reclami / PEC]
+
+OGGETTO: Reclamo – Polizza n. [NUMERO] – Sinistro n. [NUMERO, se presente]
+
+Il/La sottoscritto/a [Nome Cognome], nato/a a [Luogo] il [Data],
+residente in [Indirizzo], codice fiscale [CF],
+recapiti: [PEC/email], [telefono],
+in qualità di [contraente / assicurato / beneficiario / danneggiato],
+
+PRESENTA RECLAMO
+
+per i seguenti motivi.
+
+1. I fatti
+- in data [GG/MM/AAAA] ho stipulato la polizza n. [NUMERO], garanzia [tipo];
+- in data [GG/MM/AAAA] si è verificato [breve descrizione dell'evento];
+- in data [GG/MM/AAAA] ho denunciato il sinistro tramite [PEC/raccomandata/agenzia];
+- in data [GG/MM/AAAA] la Compagnia ha comunicato [diniego / offerta / silenzio],
+  motivandolo con [motivazione indicata dalla compagnia].
+
+2. Perché non sono d'accordo
+[Spiega in poche righe perché la decisione è sbagliata. Cita l'articolo
+delle condizioni di polizza che ti dà ragione, ad esempio:
+"l'art. [X] delle Condizioni di Assicurazione prevede che..."]
+
+3. Cosa chiedo
+Chiedo alla Compagnia di riesaminare la pratica e di [liquidare il sinistro /
+rivedere l'importo offerto / fornirmi copia della perizia / altro],
+e di darmi una risposta scritta e motivata entro 45 giorni dal ricevimento
+del presente reclamo.
+
+In mancanza di risposta, o in caso di risposta insoddisfacente, mi riservo
+di rivolgermi all'IVASS e alle altre sedi previste dalla legge.
+
+Allegati:
+1. copia della polizza (o della scheda di polizza)
+2. copia della denuncia di sinistro
+3. copia della comunicazione della Compagnia
+4. [altri documenti utili]
+
+[Luogo, data]
+[Firma]
+```
 
 ---
 
-## Come si scrive un esposto IVASS — la struttura
+## Passo 2: il reclamo all'IVASS
 
-L'esposto ha una struttura tecnica più severa rispetto al reclamo. Vediamola sezione per sezione.
+Puoi scrivere all'IVASS se:
 
-### 1. Intestazione corretta
+- sono passati **45 giorni** dal reclamo e la compagnia **non ha risposto**; oppure
+- la compagnia ha risposto, ma la risposta **non ti soddisfa**.
+
+Secondo l'IVASS, il reclamo deve contenere una **lamentela circostanziata** del comportamento che ritieni irregolare o scorretto. Gli elementi essenziali sono:
+
+1. i tuoi **dati anagrafici** (nome, cognome, indirizzo postale, PEC se ce l'hai, eventuale telefono);
+2. l'**impresa** di cui ti lamenti;
+3. una **descrizione chiara e sintetica** del motivo della lamentela;
+4. la **copia del reclamo** già inviato alla compagnia, l'eventuale **risposta** e altri documenti utili.
+
+È opportuno allegare anche la **copia di un documento d'identità**. Se il reclamo lo presenta un'altra persona per tuo conto, servono la **delega** e i documenti di entrambi.
+
+> ⚠️ **Non allegare documentazione medica** (cartelle cliniche, certificati), foto o altri documenti con dati sulla salute: l'IVASS chiede espressamente di non inviarli.
+
+### Fac simile di reclamo all'IVASS
+
 ```
 Spett.le IVASS
 Servizio Tutela del Consumatore
 Via del Quirinale, 21
 00187 Roma
+PEC: tutela.consumatore@pec.ivass.it
 
-PEC: ivass@pec.ivass.it
-```
+OGGETTO: Reclamo nei confronti di [NOME COMPAGNIA] –
+Polizza n. [NUMERO] – Sinistro n. [NUMERO, se presente]
 
-### 2. Oggetto
-```
-OGGETTO: ESPOSTO ai sensi del Regolamento ISVAP 24/2008
-contro [NOME COMPAGNIA] – Polizza n. [XXX] – Sinistro n. [XXX]
-del [data]
-```
+Il/La sottoscritto/a [Nome Cognome], residente in [Indirizzo],
+PEC [indirizzo PEC, se disponibile], telefono [numero],
+in qualità di [contraente / assicurato / beneficiario / danneggiato],
 
-### 3. Generalità dell'esponente
-```
-Il sottoscritto [Nome Cognome], nato a [Luogo] il [Data],
-codice fiscale [CF], residente in [Indirizzo completo],
-email [email], telefono [tel], di seguito "l'Esponente"
-```
+espone quanto segue.
 
-### 4. Identificazione del soggetto vigilato
-```
-Premesso che la compagnia [Nome Compagnia],
-con sede in [Indirizzo], codice IVASS [eventuale, opzionale],
-opera quale impresa assicurativa autorizzata in Italia,
-```
+1. Il reclamo alla compagnia
+In data [GG/MM/AAAA] ho inviato reclamo all'ufficio reclami di
+[NOME COMPAGNIA] tramite [PEC/raccomandata] (copia allegata).
+[Scegli una delle due frasi:]
+- A oggi, trascorsi più di 45 giorni, non ho ricevuto risposta.
+- In data [GG/MM/AAAA] la compagnia ha risposto (copia allegata), ma la
+  risposta non è soddisfacente perché [motivo in una o due righe].
 
-### 5. Cronologia dei fatti
-Questa è la parte più importante. Va scritta in ordine cronologico, con date precise, in forma asciutta:
+2. Il comportamento che contesto
+[Descrivi in modo chiaro e sintetico cosa ha fatto la compagnia e perché
+lo ritieni irregolare o scorretto. Esempi: diniego senza motivazione,
+applicazione di una clausola che non riguarda il tuo caso, mancata
+risposta, ritardo nella liquidazione dopo l'accordo, mancata consegna
+di documenti richiesti.]
 
-```
-- in data [XX/XX/XXXX], stipulava polizza n. [XXX] presso la
-  compagnia sopra indicata, garanzia [tipo], premio annuo [€];
-- in data [XX/XX/XXXX], si verificava il sinistro [breve descrizione];
-- in data [XX/XX/XXXX], l'Esponente provvedeva alla denuncia
-  formale del sinistro mediante [PEC/raccomandata], protocollo
-  n. [XXX];
-- in data [XX/XX/XXXX], la compagnia comunicava [contenuto della
-  comunicazione], in particolare [punto chiave];
-- in data [XX/XX/XXXX], l'Esponente presentava reclamo formale,
-  trasmesso a mezzo [PEC/raccomandata], protocollo n. [XXX];
-- in data [XX/XX/XXXX], la compagnia [rispondeva con XXX / non rispondeva].
-```
+3. Richiesta
+Chiedo all'IVASS di esaminare il presente reclamo e di intervenire
+presso la compagnia nell'ambito dei propri poteri di vigilanza.
 
-### 6. Esposizione dei motivi di doglianza
-Qui spieghi cosa la compagnia ha violato, citando norme e clausole:
+Allegati (in formato PDF):
+1. copia del reclamo inviato alla compagnia e ricevuta di invio
+2. copia della risposta della compagnia (se ricevuta)
+3. copia della polizza o della scheda di polizza
+4. copia di un documento d'identità
+5. [altri documenti utili, senza dati sanitari]
 
-```
-Si rileva quanto segue:
-
-a) violazione dell'art. 148 del Codice delle Assicurazioni
-   Private (D.Lgs. 209/2005), che prevede la liquidazione del
-   sinistro entro 60 giorni dalla richiesta;
-
-b) mancata risposta al reclamo entro il termine di 45 giorni
-   previsto dalla disciplina IVASS;
-
-c) interpretazione distorta della clausola n. [X] delle Condizioni
-   Generali di Assicurazione, in particolare in quanto [argomento];
-
-d) [eventuale altra violazione]
-```
-
-### 7. Richieste
-```
-Tutto ciò premesso, il sottoscritto
-
-CHIEDE
-
-a IVASS, nell'esercizio delle proprie competenze:
-
-1. di valutare l'apertura di procedimento istruttorio nei
-   confronti della compagnia [XXX];
-
-2. di richiedere alla compagnia ogni chiarimento utile in merito
-   alla vicenda sopra esposta;
-
-3. di valutare l'adozione dei provvedimenti sanzionatori
-   eventualmente competenti.
-```
-
-### 8. Documentazione allegata
-```
-Si allegano:
-1. Copia polizza n. [XXX]
-2. Copia denuncia di sinistro
-3. Copia reclamo formale alla compagnia (PEC del XX/XX/XXXX)
-4. Copia risposta della compagnia (se ricevuta)
-5. Copia documento di identità dell'esponente
-6. [Altri allegati pertinenti]
-```
-
-### 9. Sottoscrizione
-```
 [Luogo, data]
-
-Firma
-[Nome cognome]
+[Firma]
 ```
 
 ---
 
-## Come inviare l'esposto: PEC, PEO o lettera
+## A quale indirizzo inviarlo
 
-L'esposto può essere inviato in tre modi. Ti consiglio fortemente il primo.
+Secondo la guida ufficiale IVASS, i canali per il reclamo sono quattro:
 
-### 1. PEC (consigliato)
-**Indirizzo:** `ivass@pec.ivass.it`
+| Canale | Indirizzo | Note |
+|---|---|---|
+| **PEC** | `tutela.consumatore@pec.ivass.it` | Riceve solo da altre caselle PEC. Dà la prova della consegna. |
+| **Email ordinaria** | `email@ivass.it` | Comoda, ma senza prova legale della consegna. |
+| **Posta** | IVASS – Servizio Tutela del Consumatore, Via del Quirinale 21, 00187 Roma | Con raccomandata A/R hai la prova dell'invio. |
+| **Fax** | 06 42133206 | |
 
-Vantaggi:
-- Prova di ricezione legalmente vincolante
-- Tempi: trasmissione istantanea
-- Costo: zero (se hai già una PEC) o ~5€ una tantum per attivarne una
+Per PEC ed email gli allegati devono essere **in PDF** e l'intero messaggio, allegati compresi, non può superare **5 MB**.
 
-### 2. PEO (email ordinaria)
-**Indirizzo:** `tutela.consumatore@ivass.it`
-
-Vantaggi:
-- Comoda
-- Costo: zero
-
-Svantaggi:
-- Nessuna prova di ricezione
-
-### 3. Raccomandata A/R
-**Indirizzo:** Via del Quirinale, 21 — 00187 Roma
-
-Vantaggi:
-- Prova di ricezione
-- Adatta se non hai PEC
-
-Svantaggi:
-- Costo: ~6-8€
-- Tempi: 3-5 giorni di consegna
-
-| Canale | Costo | Prova ricezione | Tempi |
-|--------|-------|------------------|-------|
-| PEC | 0-5€ | ✓ | Immediati |
-| PEO | 0€ | ✗ | Immediati |
-| Raccomandata | 6-8€ | ✓ | 3-5 giorni |
+> La casella `ivass@pec.ivass.it` è la PEC generale dell'Istituto. Per i reclami dei consumatori l'IVASS indica `tutela.consumatore@pec.ivass.it`.
 
 ---
 
-## Tempi di risposta IVASS
+## Cosa succede dopo
 
-Non esiste un termine generale di 45 giorni entro cui IVASS debba concludere la trattazione. I tempi dipendono dal contenuto del reclamo e dagli approfondimenti necessari. In pratica:
+Di norma l'IVASS **inoltra il reclamo alla compagnia** e le chiede chiarimenti e una risposta completa e comprensibile per te.
 
-- **Settimana 1-2:** IVASS protocolla l'esposto e ne valuta l'ammissibilità.
-- **Settimana 2-4:** Se ammissibile, IVASS contatta la compagnia chiedendo chiarimenti. La compagnia ha 30 giorni per rispondere.
-- **Settimana 5-6:** IVASS valuta la risposta della compagnia e comunica all'esponente l'esito dell'istruttoria.
+- Se la compagnia accoglie le tue richieste, o risponde in modo esauriente senza irregolarità, la procedura si chiude **senza ulteriori comunicazioni**.
+- Se la risposta è incompleta o scorretta, l'IVASS **interviene di nuovo**.
+- L'IVASS comunica l'esito **entro 90 giorni** da quando ha tutti gli elementi per valutare. Per le segnalazioni sulla violazione dell'obbligo a contrarre (per esempio una compagnia che rifiuta di assicurare un veicolo RC auto) i tempi sono dimezzati.
+- Se rileva violazioni, può avviare un **procedimento sanzionatorio**.
 
-Possibili esiti:
-1. **Archiviazione**: IVASS ritiene che la compagnia abbia agito legittimamente. Resta la strada civile.
-2. **Apertura procedimento sanzionatorio**: IVASS ritiene che la compagnia abbia commesso violazioni. Multa.
-3. **Richiesta di integrazione**: IVASS chiede ulteriori documenti all'esponente prima di concludere la propria attività di vigilanza sul caso segnalato.
+### Cosa l'IVASS non può fare
 
-> 💡 **Effetto possibile**: la richiesta di chiarimenti di IVASS può indurre la compagnia a riesaminare la pratica, ma non garantisce riapertura, accordo o indennizzo.
+È importante saperlo prima di scrivere, per non avere aspettative sbagliate. L'IVASS:
 
----
+- **non risolve la controversia**: non stabilisce di chi è la responsabilità né quanto ti deve pagare la compagnia;
+- **non entra nel merito** del contratto tra te e la compagnia;
+- di norma **non tratta** casi già portati davanti a un giudice;
+- **non comunica** gli esiti delle verifiche interne sulle compagnie;
+- non considera **segnalazioni ripetute** sullo stesso caso, salvo novità sostanziali.
 
-## Cosa succede dopo l'esposto
+Non vengono trattate nemmeno le richieste di consulenza, di informazioni o i quesiti generici.
 
-Dopo aver presentato esposto IVASS hai tre opzioni:
+### Se vuoi una pronuncia sul tuo caso: l'Arbitro Assicurativo
 
-### Opzione A — Attendi la conclusione della trattazione IVASS
-Se IVASS apre procedimento sanzionatorio, la compagnia paga la multa. Tu **non** ricevi soldi direttamente: la sanzione va allo Stato. Tuttavia, la compagnia spesso ti propone un accordo separato per chiudere la pratica.
+Dal **15 gennaio 2026** esiste l'**Arbitro Assicurativo**: un organismo indipendente che **si pronuncia sulle controversie** tra clienti e compagnie o intermediari (il suo funzionamento è sostenuto dall'IVASS). Il ricorso si presenta solo online, senza avvocato, e costa **20 euro**, che vengono restituiti se il ricorso è accolto. Anche qui serve prima il reclamo alla compagnia. Il Collegio decide entro 180 giorni, prorogabili di 90 nei casi complessi. Ho scritto una [guida all'Arbitro Assicurativo](/arbitro-assicurativo) partendo dal mio caso.
 
-### Opzione B — Procedi parallelamente con diffida
-Mentre IVASS istruisce, puoi inviare una **diffida formale** alla compagnia (vedi [come scrivere una diffida](/guide/diffida-compagnia-assicurativa)). Le due strade sono compatibili e si rafforzano a vicenda.
-
-### Opzione C — Adisci l'Arbitro Assicurativo o il Tribunale
-Se cerchi una decisione sulla controversia individuale, valuta i requisiti dell'Arbitro Assicurativo, della mediazione o dell'azione giudiziale. IVASS non dispone direttamente l'indennizzo.
+> **Attenzione ai prodotti che non sono di competenza IVASS.** Per i prodotti di investimento assicurativo venduti da banche (IBIPs) il reclamo va alla **CONSOB**; per i fondi pensione alla **COVIP**.
 
 ---
 
-## Modello esposto IVASS PDF (download gratuito)
+## Il limite di un fac simile
 
-Ti metto a disposizione un modello PDF aggiornato 2026 con la struttura sopra, da personalizzare con i tuoi dati specifici.
+Un modello ti dà la struttura, ma la parte che fa la differenza è il **punto 2**: spiegare perché la compagnia ha torto, citando la clausola giusta della **tua** polizza. È lì che molti reclami restano generici e ricevono una risposta di rito.
 
-> 📩 **[Scarica il modello in PDF →](#)** (lascia la tua email per riceverlo via newsletter)
-
-### Limiti del modello generico
-
-Un modello prefabbricato è un buon punto di partenza, ma per essere realmente efficace deve essere personalizzato con:
-- Riferimenti normativi **specifici** al tuo caso (le norme variano in base al tipo di polizza)
-- Citazioni della **tua specifica polizza** (clausola tale, articolo tal altro)
-- **Cronologia esatta** dei fatti
-
-> 💡 **Vuoi un esposto personalizzato sulla TUA polizza?**
+> 🔎 **Vuoi il reclamo già scritto sul tuo caso?**
 >
-> Carica polizza e documentazione su **Sherlock — Detective Polizze**: l'app analizza il tutto e genera l'esposto strutturato con le citazioni corrette per il tuo caso. In genere in meno di un minuto. La prima analisi è gratuita.
+> Carica su **Sherlock** la polizza e, se ce l'hai, la lettera della compagnia. L'analisi è **gratis**: ti indica le clausole che contano e se il diniego regge. Se vuoi la lettera pronta (reclamo alla compagnia, reclamo IVASS o diffida), costa **3,99 € una volta sola**, senza abbonamento.
 >
-> [Scarica Sherlock gratis →](https://play.google.com/store/apps/details?id=it.sherlock.polizze)
+> [**Analizza gratis la tua polizza →**](/app/?utm_source=guida&utm_medium=organic&utm_campaign=fac-simile-ivass) · [Vedi un esempio di lettera](/esempio-lettera)
 
 ---
 
 ## Domande frequenti
 
-### L'esposto IVASS è gratuito?
-Sì, l'esposto IVASS è **completamente gratuito**. L'unico costo eventuale è quello della PEC o della raccomandata per inviarlo.
+### Il reclamo all'IVASS costa qualcosa?
+No, è gratuito. Paghi solo l'eventuale invio, per esempio una raccomandata.
 
-### Posso fare esposto senza aver fatto prima reclamo alla compagnia?
-**No.** IVASS rigetta come "inammissibili" gli esposti presentati senza che l'esponente abbia prima esperito il reclamo formale alla compagnia. È un passaggio obbligato.
+### Posso scrivere all'IVASS senza aver fatto reclamo alla compagnia?
+L'IVASS indica come primo passo il reclamo all'ufficio reclami della compagnia, e ti chiede di allegarne la copia. Senza quel passaggio il reclamo non ha gli elementi per essere trattato.
 
-### Posso essere assistito da un avvocato nell'esposto?
-**Sì, ma non è obbligatorio.** Puoi presentare l'esposto in proprio o tramite avvocato. L'assistenza tecnica può essere utile se il caso è complesso o se hai già intenzione di adire le vie giudiziali successivamente.
+### Dopo quanto tempo posso rivolgermi all'IVASS?
+Dopo 45 giorni dal reclamo alla compagnia se non hai avuto risposta. Se la risposta arriva prima ma non ti soddisfa, puoi scrivere subito.
 
-### Posso fare esposto contro una compagnia estera che opera in Italia?
-**Sì.** IVASS è competente per **tutte** le compagnie che operano in Italia, anche se hanno sede legale all'estero (purché operino in regime di libera prestazione di servizi o di stabilimento). Per compagnie con sede UE, IVASS può rivolgersi all'autorità di vigilanza del paese di origine.
+### Qual è l'indirizzo PEC dell'IVASS per i reclami?
+`tutela.consumatore@pec.ivass.it`, che accetta messaggi solo da altre PEC. In alternativa: `email@ivass.it`, posta ordinaria (Via del Quirinale 21, 00187 Roma) o fax 06 42133206.
 
-### Se l'esposto viene archiviato, ho altre strade?
-**Sì.** L'archiviazione IVASS non preclude le vie giudiziali. Puoi:
-- Presentare ricorso all'Arbitro Assicurativo, se ricorrono i requisiti applicabili
-- Promuovere causa civile presso il Tribunale competente
-- Avviare procedura di mediazione obbligatoria (in molti casi è preliminare alla causa)
+### L'IVASS può farmi avere il risarcimento?
+No. L'IVASS vigila sulle compagnie e può chiedere chiarimenti o sanzionarle, ma non stabilisce quanto ti spetta. Per una pronuncia sul tuo caso ci sono l'Arbitro Assicurativo, la mediazione o il giudice.
 
-### Quanto tempo posso aspettare prima di fare esposto?
-Non c'è un termine massimo legale, ma è consigliato presentare l'esposto **entro 6 mesi** dalla risposta negativa (o dal silenzio) della compagnia. Ritardi eccessivi possono indebolire l'efficacia.
+### Il reclamo all'ISVAP e quello all'IVASS sono la stessa cosa?
+Sì. L'ISVAP è stato sostituito dall'IVASS nel 2013. Il regolamento sui reclami porta ancora il vecchio nome: Regolamento ISVAP n. 24 del 19 maggio 2008.
 
-### Cosa succede ai miei dati personali quando faccio esposto?
-IVASS tratta i tuoi dati ai sensi del GDPR e li conserva per la durata dell'istruttoria. La compagnia oggetto dell'esposto viene a conoscenza dei tuoi dati (è normale, deve poter rispondere). Se vuoi mantenere l'anonimato, l'esposto formale non è lo strumento giusto.
+### Quanto tempo ci mette l'IVASS a rispondere?
+Al massimo 90 giorni da quando ha acquisito gli elementi necessari per valutare. Se la compagnia risponde in modo esauriente e non ci sono irregolarità, la procedura può chiudersi senza un'ulteriore comunicazione dell'IVASS.
 
-### IVASS può richiedere il rimborso al posto mio?
-**No.** IVASS non ha poteri di rimborso diretto. Se ottiene che la compagnia versi qualcosa, è la compagnia stessa a versarlo a te, non IVASS.
+### Posso allegare il certificato medico?
+No. L'IVASS chiede di non inviare documentazione medica né altri dati sulla salute.
 
 ---
 
-## Conclusione
-
-Il reclamo a IVASS è uno strumento gratuito di segnalazione e vigilanza. Una presentazione chiara e documentata facilita la trattazione, ma non garantisce la riapertura della pratica né un esito favorevole.
-
-Per la massima efficacia: presenta esposto IVASS **insieme** a una diffida formale alla compagnia. Le due strade lavorano in parallelo.
-
-Se non vuoi gestire la parte tecnica del documento, [Sherlock](https://play.google.com/store/apps/details?id=it.sherlock.polizze) lo genera per te in genere in meno di un minuto, sulla base della tua polizza specifica.
-
----
-
-> **Articoli correlati:**
-> - [Come fare reclamo all'assicurazione auto](/guide/reclamo-assicurazione-auto)
-> - [Diffida alla compagnia assicurativa: modello e quando inviarla](/guide/diffida-compagnia-assicurativa)
-> - [Risarcimento auto negato: i 5 passi per ribaltare la decisione](/guide/risarcimento-auto-negato)
-
-> **Disclaimer:** Questo articolo fornisce informazioni a scopo informativo e non costituisce consulenza legale professionale. Per casi specifici, è sempre consigliato consultare un avvocato. Norme citate aggiornate a giugno 2026.
-
----
-
-## Analizza gratis la tua polizza con Sherlock
-
-Hai una polizza, un diniego o una pratica da contestare?
-[Carica i documenti su Sherlock](/app/): in pochi secondi ricevi un report con clausole, esclusioni e — se serve — la bozza di reclamo PEC o esposto IVASS pronta da rivedere.
-
-[**Analizza gratis ora →**](/app/) · [Vedi esempio report](/esempio-report) · [Vedi esempio reclamo](/esempio-lettera)
-
-> Prima analisi gratis. Nessuna carta richiesta. Documenti non conservati.
+> **Fonti:** IVASS, guida "Presentazione dei reclami" e pagina dell'Arbitro Assicurativo su ivass.it (consultate il 17 dicembre 2026); Codice delle Assicurazioni Private (d.lgs. 209/2005); Regolamento ISVAP n. 24/2008.
+>
+> **Articoli correlati:** [Reclamo all'assicurazione auto](/guide/reclamo-assicurazione-auto) · [PEC di reclamo all'assicurazione](/guide/pec-reclamo-assicurazione) · [Compagnia che non risponde al reclamo](/guide/compagnia-non-risponde-reclamo) · [Diffida alla compagnia](/guide/diffida-compagnia-assicurativa)
+>
+> **Nota:** questa guida ha scopo informativo e non è una consulenza legale. Per casi complessi o di importo elevato conviene sentire un avvocato o un'associazione dei consumatori.

@@ -244,7 +244,11 @@ export const POST: APIRoute = async ({ request }) => {
     await traccia('errore', msgRaw);
     // Traduco gli errori più frequenti di Anthropic in italiano user-friendly
     let msg = msgRaw;
-    if (/prompt is too long|too many tokens|context length/i.test(msgRaw)) {
+    if (/maximum of \d+ PDF pages/i.test(msgRaw)) {
+      msg =
+        'Il PDF ha più di 100 pagine, troppe per un\'analisi sola. ' +
+        'Carica solo le parti che contano: frontespizio o scheda di polizza, condizioni generali ed eventuale lettera della compagnia.';
+    } else if (/prompt is too long|too many tokens|context length/i.test(msgRaw)) {
       msg =
         'Documento troppo grande per essere analizzato in un\'unica volta. ' +
         'Suggerimento: carica solo le sezioni più importanti — frontespizio, condizioni generali e clausole speciali — invece dell\'intero PDF.';

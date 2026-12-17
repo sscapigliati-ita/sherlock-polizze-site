@@ -67,7 +67,7 @@ Per la struttura completa e un modello PDF vedi la guida [Diffida alla compagnia
 
 Se la Compagnia non si muove, esponi il caso all'**IVASS** (Istituto per la Vigilanza sulle Assicurazioni). È **gratuito**, si fa via PEC, e ha un effetto pratico spesso sottovalutato: la sola comunicazione da parte di IVASS alla Compagnia ("vi chiediamo chiarimenti") in molti casi sblocca la pratica.
 
-L'esposto va all'indirizzo PEC <code>tutela.consumatore@pec.ivass.it</code>. IVASS svolge una funzione di vigilanza sulle imprese assicurative: valuta l'esposto secondo le proprie prassi. **Non decide la controversia individuale** e non fissa un termine legale generale di risposta.
+L'esposto va all'indirizzo PEC <code>tutela.consumatore@pec.ivass.it</code>. IVASS svolge una funzione di vigilanza sulle imprese assicurative: valuta l'esposto secondo le proprie prassi. **Non decide la controversia individuale**, ma di norma chiede chiarimenti alla compagnia e comunica l'esito entro 90 giorni da quando ha gli elementi per valutare. Qui trovi il [fac simile di reclamo IVASS](/guide/esposto-ivass-modello) da copiare.
 
 Per la struttura dell'esposto e un modello PDF vedi [Esposto IVASS: modello e guida](/guide/esposto-ivass-modello).
 
