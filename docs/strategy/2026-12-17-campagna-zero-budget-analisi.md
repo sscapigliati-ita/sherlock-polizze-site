@@ -33,3 +33,13 @@
 
 ## Da misurare (fra 7 e 14 giorni)
 - Conversione scheda Play (obiettivo > 3%), clic UTM facebook/linkedin/guida in GA4, posizione "fac simile reclamo ivass" in Search Console, imbuto /admin.
+
+## Gruppi Facebook (2026-12-17, dal profilo personale)
+Post nativi con testo diverso per ogni gruppo, dichiarazione "sono lo sviluppatore", link UTM utm_medium=gruppo:
+- Sos Sinistri Stradali (741 membri) — campaign sos-sinistri
+- Gruppo Tutela Consumatori (6.876) — tutela-consumatori (in attesa di approvazione admin)
+- Forza dei Consumatori (14.485) — forza-consumatori
+- Consigli Legali e Diritti dei Consumatori (1.632) — consigli-legali
+- Tutelandoci (1.283) — tutelandoci
+- Consulenza legale GRATIS (5.469) — consulenza-legale
+Esclusi: Associazione Consumatori Italiani (vieta pubblicità), gruppi di agenti/broker/preventivi, gruppi di studi che vendono consulenze. Rispondere ai commenti entro 24 h; niente ripubblicazioni negli stessi gruppi prima di 2-3 settimane.
