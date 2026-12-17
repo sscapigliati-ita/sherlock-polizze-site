@@ -22,3 +22,14 @@
 3. App: attivazione (polizza di esempio senza upload), ASO della scheda; controllare lo stato di vc79 su Play (account ScapLAB).
 4. Kit di contenuti: post LinkedIn, comunicato stampa, bozze per associazioni e redazioni.
 5. Link UTM per ogni canale e rapporto settimanale.
+
+## Fatto il 2026-12-17
+- Sito (commit ee63585): guida "Fac simile reclamo IVASS" riscritta sulla fonte ufficiale IVASS, indirizzi IVASS corretti in 2 guide, prezzi web 3,99 € coerenti, rating schema coerente, messaggio chiaro per PDF > 100 pagine. Indicizzazione richiesta in Search Console.
+- Play: rilevato 3.830 impressioni → 15 installazioni in 28 giorni (0,4%). Nuova descrizione breve e completa e 6 nuovi screenshot (docs/store-assets), tolti i vecchi (incl. report "CRITICO" con nome di compagnia reale). Inviati in revisione.
+- Facebook: creata la Pagina "Sherlock Polizze" (facebook.com/profile.php?id=61597600535784), primo post sul fac simile IVASS.
+- LinkedIn: post del fondatore con link UTM.
+- Gmail: 8 bozze NON inviate (Federconsumatori, Adiconsum, Adoc, Confconsumatori, Money.it, QuiFinanza, Investire Oggi, Insurance Trade).
+- Contatti solo via modulo o offuscati (da fare a mano): Unione Nazionale Consumatori, Codacons, Movimento Consumatori, Cittadinanzattiva, Assoutenti, Altroconsumo, Il Salvagente.
+
+## Da misurare (fra 7 e 14 giorni)
+- Conversione scheda Play (obiettivo > 3%), clic UTM facebook/linkedin/guida in GA4, posizione "fac simile reclamo ivass" in Search Console, imbuto /admin.
