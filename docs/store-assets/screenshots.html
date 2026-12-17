@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Screenshot Play Store — Sherlock</title>
+<style>
+  :root{--bg:#0b1120;--card:#131c31;--line:#26324d;--gold:#f5b82e;--gold2:#ffd36b;--text:#eef2f8;--muted:#9aa7bf;--red:#f0596b;--green:#3ccf8e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#333;font-family:"Segoe UI",system-ui,sans-serif;color:var(--text)}
+  .frame{width:1080px;height:1920px;position:relative;overflow:hidden;margin:0 0 40px;
+    background:radial-gradient(1200px 900px at 50% -10%,#1d2a4a 0%,var(--bg) 60%);display:flex;flex-direction:column;align-items:center}
+  .head{padding:120px 90px 0;text-align:center}
+  .kicker{display:inline-block;font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:34px}
+  h1{font-family:Georgia,serif;font-size:92px;line-height:1.06;font-weight:700;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--gold)}
+  .sub{font-size:40px;line-height:1.4;color:var(--muted);margin-top:34px}
+  .phone{margin-top:90px;width:760px;flex:1;background:#0e1628;border:3px solid #2b3a5c;border-bottom:none;border-radius:64px 64px 0 0;
+    padding:56px 44px 0;box-shadow:0 -30px 120px rgba(245,184,46,.10)}
+  .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;color:var(--muted);font-size:26px}
+  .brand{font-family:Georgia,serif;color:var(--gold);font-size:34px;letter-spacing:.12em;font-weight:700}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:34px;margin-bottom:26px}
+  .btn{background:var(--gold);color:#1b1306;font-weight:800;font-size:34px;text-align:center;border-radius:22px;padding:34px}
+  .small{font-size:25px;color:var(--muted);line-height:1.5}
+  .t{font-size:34px;font-weight:700;margin-bottom:12px}
+  .row{display:flex;gap:22px;align-items:flex-start}
+  .num{flex:0 0 64px;height:64px;border-radius:50%;background:rgba(245,184,46,.15);color:var(--gold);font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center}
+  .pill{display:inline-block;font-size:22px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border-radius:999px}
+  .p-red{background:rgba(240,89,107,.15);color:var(--red)} .p-green{background:rgba(60,207,142,.15);color:var(--green)} .p-gold{background:rgba(245,184,46,.15);color:var(--gold)}
+  .verdict{border-color:rgba(60,207,142,.55);background:linear-gradient(180deg,rgba(60,207,142,.10),var(--card))}
+  .verdict .big{font-family:Georgia,serif;font-size:48px;color:var(--green);margin:14px 0 10px}
+  .clause{border-left:6px solid var(--gold);padding-left:24px;margin-top:20px}
+  .paper{background:#f7f1df;color:#24190a;border-radius:24px;padding:44px 40px;font-family:Georgia,serif;font-size:27px;line-height:1.55}
+  .paper b{font-family:"Segoe UI",sans-serif}
+  .paper .hl{background:#ffe08a;padding:0 6px}
+  .fade{height:200px;margin-top:-200px;position:relative;background:linear-gradient(180deg,rgba(247,241,223,0),#f7f1df)}
+  .price{display:flex;justify-content:space-between;align-items:center}
+  .price .v{font-family:Georgia,serif;font-size:64px;color:var(--gold);font-weight:700}
+  .drop{border:3px dashed #3a4a70;border-radius:28px;padding:70px 30px;text-align:center}
+  .drop .ico{font-size:96px;margin-bottom:20px}
+  .check{display:flex;gap:20px;align-items:center;font-size:30px;margin:22px 0}
+  .check i{font-style:normal;color:var(--green);font-size:38px;font-weight:800}
+</style>
+</head>
+<body>
+
+<!-- 1 · Il problema -->
+<section class="frame" id="s1">
+  <div class="head">
+    <div class="kicker">Sinistro respinto?</div>
+    <h1>La compagnia ti ha detto <em>no</em>.<br>Scopri se hai ragione.</h1>
+    <p class="sub">Sherlock legge la tua polizza e ti dice se puoi contestare il diniego.</p>
+  </div>
+  <div class="phone">
+    <div class="bar"><span class="brand">SHERLOCK</span><span>Detective polizze</span></div>
+    <div class="card">
+      <div class="t" style="font-family:Georgia,serif;font-size:46px">La compagnia ti ha detto no?</div>
+      <p class="small" style="font-size:28px;margin:10px 0 34px">Carica la polizza o la lettera di diniego: Sherlock trova le clausole che contano e ti dice cosa scrivere.</p>
+      <div class="btn">Analizza la mia polizza gratis</div>
+      <p class="small" style="text-align:center;margin-top:20px">PDF o foto · nessuna registrazione · nessuna carta</p>
+    </div>
+    <div class="card"><div class="row"><div class="num">1</div><div><div class="t">Carica</div><div class="small">il PDF o una foto della polizza</div></div></div></div>
+    <div class="card"><div class="row"><div class="num">2</div><div><div class="t">Leggi il report</div><div class="small">coperture, esclusioni, scadenze</div></div></div></div>
+    <div class="card"><div class="row"><div class="num">3</div><div><div class="t">Se hai ragione</div><div class="small">ottieni la lettera di reclamo</div></div></div></div>
+  </div>
+</section>
+
+<!-- 2 · Caricamento -->
+<section class="frame" id="s2">
+  <div class="head">
+    <div class="kicker">Facile</div>
+    <h1>Fotografa la polizza.<br><em>Al resto pensa Sherlock.</em></h1>
+    <p class="sub">Auto, casa, vita, salute, infortuni, viaggio. Aggiungi anche la lettera della compagnia.</p>
+  </div>
+  <div class="phone">
+    <div class="bar"><span class="brand">SHERLOCK</span><span>Nuova analisi</span></div>
+    <div class="drop card">
+      <div class="ico">📄</div>
+      <div class="t">Carica la polizza</div>
+      <div class="small">PDF o foto nitida</div>
+    </div>
+    <div class="card">
+      <div class="t">Hai una lettera della compagnia?</div>
+      <div class="small" style="margin-bottom:24px">Diniego, offerta di indennizzo, contestazione: aggiungila e Sherlock la confronta con la polizza.</div>
+      <div class="btn" style="background:transparent;color:var(--gold);border:3px solid var(--gold)">+ Aggiungi la lettera</div>
+    </div>
+    <div class="card">
+      <div class="check"><i>✓</i> Nessun account da creare</div>
+      <div class="check"><i>✓</i> Il documento non viene conservato</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Report -->
+<section class="frame" id="s3">
+  <div class="head">
+    <div class="kicker">Il report</div>
+    <h1>Le clausole che contano,<br><em>spiegate semplici.</em></h1>
+    <p class="sub">Coperture, esclusioni, franchigie e i termini da non perdere.</p>
+  </div>
+  <div class="phone">
+    <div class="bar"><span class="brand">SHERLOCK</span><span>Compagnia Esempio S.p.A.</span></div>
+    <div class="card verdict">
+      <span class="pill p-green">Margini per contestare</span>
+      <div class="big">Il diniego è contestabile</div>
+      <div class="small" style="font-size:27px">La clausola citata dalla compagnia riguarda il furto in area non custodita. Il tuo veicolo era nel box di casa, chiuso a chiave.</div>
+    </div>
+    <div class="card">
+      <span class="pill p-gold">Clausola chiave</span>
+      <div class="clause"><div class="t" style="font-size:30px">Art. 12 – Esclusioni furto</div><div class="small">Si applica solo ai veicoli lasciati in strada di notte.</div></div>
+    </div>
+    <div class="card">
+      <span class="pill p-red">Scadenza</span>
+      <div class="t" style="margin-top:16px;font-size:30px">Reclamo: la compagnia ha 45 giorni</div>
+      <div class="small">per rispondere. Conserva la ricevuta di invio.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Lettera -->
+<section class="frame" id="s4">
+  <div class="head">
+    <div class="kicker">La lettera</div>
+    <h1>Il reclamo è <em>già scritto</em>.<br>Tu lo rileggi e lo invii.</h1>
+    <p class="sub">Reclamo alla compagnia, reclamo all'IVASS o diffida, con la clausola del tuo caso.</p>
+  </div>
+  <div class="phone">
+    <div class="bar"><span class="brand">SHERLOCK</span><span>Bozza di reclamo</span></div>
+    <div class="paper">
+      <b>Spett.le Compagnia Esempio S.p.A.</b><br>Ufficio Reclami<br><br>
+      <b>Oggetto:</b> reclamo – polizza n. 000123, sinistro n. 4567<br><br>
+      con la presente chiedo il riesame del diniego del 3 novembre, motivato con l'<span class="hl">art. 12 delle Condizioni di Assicurazione</span>. La clausola si applica ai veicoli lasciati in strada, mentre il furto è avvenuto nel box di proprietà, come risulta dalla denuncia allegata.<br><br>
+      Chiedo pertanto di liquidare il sinistro e di ricevere risposta scritta entro <span class="hl">45 giorni</span>…
+    </div>
+    <div class="fade"></div>
+    <div class="btn" style="margin-top:20px">Copia o condividi la lettera</div>
+  </div>
+</section>
+
+<!-- 5 · Prezzo -->
+<section class="frame" id="s5">
+  <div class="head">
+    <div class="kicker">Prezzi chiari</div>
+    <h1>Analisi <em>gratis</em>.<br>Paghi solo se ti serve la lettera.</h1>
+    <p class="sub">Nessun abbonamento. Nessun rinnovo automatico.</p>
+  </div>
+  <div class="phone">
+    <div class="bar"><span class="brand">SHERLOCK</span><span>Prezzi</span></div>
+    <div class="card price"><div><div class="t">Prima analisi</div><div class="small">report completo della polizza</div></div><div class="v" style="color:var(--green)">Gratis</div></div>
+    <div class="card price" style="border-color:var(--gold)"><div><div class="t">Lettera per il tuo caso</div><div class="small">reclamo, reclamo IVASS o diffida</div></div><div class="v">4,99 €</div></div>
+    <div class="card price"><div><div class="t">Pass Pro a vita</div><div class="small">analisi e lettere senza limiti<br>posti limitati</div></div><div class="v">19,90 €</div></div>
+    <p class="small" style="text-align:center;margin-top:30px;font-size:27px">Pagamento una tantum tramite Google Play</p>
+  </div>
+</section>
+
+<!-- 6 · Fiducia -->
+<section class="frame" id="s6">
+  <div class="head">
+    <div class="kicker">Trasparenza</div>
+    <h1>I tuoi documenti<br><em>restano tuoi.</em></h1>
+    <p class="sub">Nato dal caso reale del fondatore, che ha dovuto contestare da solo un'assicurazione.</p>
+  </div>
+  <div class="phone">
+    <div class="bar"><span class="brand">SHERLOCK</span><span>Privacy</span></div>
+    <div class="card">
+      <div class="check"><i>✓</i> Letti solo per l'analisi, non conservati</div>
+      <div class="check"><i>✓</i> Mai usati per addestrare l'AI</div>
+      <div class="check"><i>✓</i> Trasmissione cifrata</div>
+      <div class="check"><i>✓</i> Nessun account obbligatorio</div>
+    </div>
+    <div class="card">
+      <div class="t">Cosa Sherlock non è</div>
+      <div class="small" style="font-size:27px">Non è un avvocato e non invia nulla per te. Le lettere sono bozze da rileggere. Per importi elevati rivolgiti a un professionista.</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="t">Guide gratuite</div>
+      <div class="small">sherlockpolizze.it</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
