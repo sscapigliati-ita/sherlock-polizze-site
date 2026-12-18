@@ -163,7 +163,7 @@ Puoi valutare queste opzioni in base al tuo obiettivo. Non sono passaggi obbliga
 
 ### Esposto IVASS
 
-Si invia con un semplice modulo online (o PEC) all'autorità di vigilanza. IVASS può chiedere chiarimenti per finalità di vigilanza, ma non decide il risarcimento. → [Guida completa all'esposto IVASS](/guide/esposto-ivass-modello)
+Si invia con un semplice modulo online (o PEC) all'autorità di vigilanza. IVASS può chiedere chiarimenti per finalità di vigilanza. Stabilire se un risarcimento è dovuto non rientra nelle sue funzioni. → [Guida completa all'esposto IVASS](/guide/esposto-ivass-modello)
 
 ### Diffida formale stragiudiziale
 
