@@ -1,0 +1,80 @@
+---
+interface Props { studio?: boolean }
+const { studio = false } = Astro.props;
+---
+<article class="dossier" aria-label="Fascicolo interattivo di esempio">
+  <header class="folio">
+    <span><span class="marker" aria-hidden="true"></span> Fascicolo 01</span>
+    <span>SIMULAZIONE</span>
+  </header>
+  <div class="opening">
+    <div><p>Infiltrazione in condominio</p><h2>Una cifra.<br />Una pagina da trovare.</h2></div>
+    <div class="offer"><span>Offerta</span><strong>240 €</strong><small>su 540 € indicati</small></div>
+  </div>
+  <details open>
+    <summary><span class="number">01</span><span>La frase della compagnia</span></summary>
+    <div class="evidence"><blockquote>«All’importo è stato applicato lo scoperto previsto dalla scheda di polizza.»</blockquote><small>Offerta di liquidazione, p. 1 · esempio inventato</small></div>
+  </details>
+  <details>
+    <summary><span class="number">02</span><span>Quale pagina manca?</span></summary>
+    <div class="evidence"><p>Le condizioni generali rinviano alla scheda personalizzata, ma la scheda non c’è. {studio ? 'Lo studio chiede solo la pagina con la riga «Danni da acqua» e la colonna «Scoperto / minimo».' : 'Cerca solo la pagina con la riga «Danni da acqua» e la colonna «Scoperto / minimo».'}</p><small>Senza questa fonte, non si può verificare il calcolo.</small></div>
+  </details>
+  <details data-demo-result>
+    <summary><span class="number">03</span><span>Apri la pagina e verifica il calcolo</span></summary>
+    <div class="evidence">
+      <blockquote>«Danni da acqua: scoperto 10%, minimo 100 €.»</blockquote><small>Scheda di polizza, p. 2 · esempio inventato</small>
+      <p class="equation">540 € − 100 € = <strong>440 €</strong></p>
+      <p>Il 10% di 540 € è 54 €: in questo esempio si applica il minimo di 100 €, salvo altre condizioni.</p>
+      <p><strong>Domanda alla compagnia:</strong> quali voci portano l’offerta a 240 € e in base a quali clausole?</p>
+      <small>I 200 € di differenza richiedono un chiarimento. Non sono un credito accertato.</small>
+    </div>
+  </details>
+  <footer>Documenti inventati · Nessun caricamento per provare</footer>
+</article>
+
+<script>
+  function trackDossier(name: string) {
+    try {
+      if (localStorage.getItem('sherlock_gtag_consent') !== 'granted') return;
+      const track = (window as Window & { sherlockTrack?: (event: string) => void }).sherlockTrack;
+      track?.(name);
+    } catch { /* Storage restrictions should never affect the demo. */ }
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-dossier-track]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (link.dataset.dossierTrack) trackDossier(link.dataset.dossierTrack);
+    });
+  });
+  document.querySelectorAll('details[data-demo-result]').forEach((detail) => {
+    detail.addEventListener('toggle', () => {
+      if (!(detail instanceof HTMLDetailsElement) || !detail.open || detail.dataset.tracked) return;
+      detail.dataset.tracked = 'true';
+      trackDossier('evidence_demo_result_opened');
+    });
+  });
+</script>
+
+<style>
+  .dossier{min-width:0;background:#FAF7EF;color:#122B25;border:1px solid #dfcfac;border-radius:1.55rem;padding:clamp(.95rem,3vw,1.55rem);box-shadow:0 24px 60px #0006,0 0 0 5px #f4c76715}
+  .folio{display:flex;justify-content:space-between;align-items:center;gap:.45rem;color:#31514b;font-weight:800;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #c9c6b6;padding:0 0 .75rem}
+  .marker{display:inline-block;width:.58rem;height:.58rem;background:#196b57;border-radius:50%;margin-right:.35rem}
+  .opening{display:flex;align-items:start;justify-content:space-between;gap:.6rem;padding:1.15rem 0}
+  .opening p{font-size:.77rem;font-weight:750;color:#31514b;margin:0 0 .3rem}
+  .opening h2{font-size:clamp(1.3rem,3vw,2.1rem);font-weight:850;line-height:1.05;letter-spacing:-.05em;margin:0}
+  .offer{background:#e5eee4;display:grid;align-content:center;border-radius:.9rem;padding:.65rem .75rem;min-width:5.5rem;color:#183a30}
+  .offer span,.offer small{font-size:.7rem;line-height:1.25}
+  .offer strong{font-size:clamp(1.15rem,3vw,1.75rem);letter-spacing:-.05em;white-space:nowrap;line-height:1.13}
+  details{background:#fffcf4;border:1px solid #d5cfbe;border-radius:.8rem;margin:.5rem 0;overflow:hidden}
+  summary{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:.65rem .7rem;cursor:pointer;font-size:.89rem;font-weight:750;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"";border-right:2px solid currentColor;border-bottom:2px solid currentColor;width:.43rem;height:.43rem;transform:rotate(45deg);margin:0 .2rem .15rem auto;flex:none}
+  details[open] summary:after{transform:rotate(225deg);margin-bottom:-.15rem}
+  summary:focus-visible{outline:2px solid #145d49;outline-offset:-3px}
+  .number{font-size:.73rem;color:#155a48;line-height:1.5;padding:.1rem .37rem;background:#e5eee4;border-radius:.32rem}
+  .evidence{padding:0 .9rem .9rem;font-size:.87rem;line-height:1.5;color:#264138}
+  .evidence p{margin:0 0 .5rem}
+  blockquote{margin:0 0 .25rem;border-inline-start:3px solid #B88442;padding-inline-start:.6rem;font-weight:650}
+  small,footer{font-size:.74rem;line-height:1.35;color:#3e5950}
+  .equation{background:#e5eee4;border-radius:.5rem;padding:.45rem;margin-top:.7rem!important}
+  footer{margin:.8rem 0 0}
+</style>

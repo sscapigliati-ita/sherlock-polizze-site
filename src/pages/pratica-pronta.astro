@@ -1,0 +1,24 @@
+---
+export const prerender = true;
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import EvidenceDossier from '../components/EvidenceDossier.astro';
+---
+<BaseLayout title="Pratica Pronta | Sherlock Polizze" description="Simulazione per studi di amministrazione condominiale: dal chiarimento della compagnia alla scheda con fonti, calcolo e documento mancante.">
+  <Header slot="header" />
+  <section class="px-5 py-10 lg:py-18 max-w-6xl mx-auto">
+    <a href="/" class="text-emerald-300 underline underline-offset-4">← Torna a Sherlock</a>
+    <div class="grid lg:grid-cols-2 gap-10 items-start mt-7">
+      <div>
+        <p class="font-bold uppercase tracking-widest text-gold-300 text-xs mb-3">Per studi condominiali · demo del progetto pilota</p>
+        <h1 class="text-4xl xl:text-6xl font-extrabold tracking-tight text-white mb-5">Pratica Pronta</h1>
+        <p class="text-lg text-navy-100 mb-5">Da un’offerta difficile da verificare a una scheda con pagina, clausola, calcolo e domanda per la compagnia.</p>
+        <p class="text-navy-200 mb-5">Se manca un documento, lo studio sa quale pagina chiedere. Il controllo finale resta allo studio.</p>
+        <p class="text-sm text-navy-300">Questa è una simulazione, non un nuovo servizio in vendita. Non inviare dati di clienti.</p>
+      </div>
+      <EvidenceDossier studio />
+    </div>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>

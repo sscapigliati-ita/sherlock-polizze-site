@@ -3,6 +3,7 @@ export const prerender = true;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import EvidenceDossier from '../components/EvidenceDossier.astro';
 
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=it.sherlock.polizze';
 
@@ -54,113 +55,32 @@ const jsonLd = [
 >
   <Header slot="header" />
 
-  <section id="hero-app" class="px-5 pt-14 pb-16 max-w-6xl mx-auto">
-    <div class="grid lg:grid-cols-[3fr_2fr] gap-10 items-start">
+  <section id="hero-app" class="px-5 pt-10 pb-14 max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-[1.05fr_1fr] gap-8 xl:gap-14 items-center">
       <div>
-        <a href="/esempio-report" data-track="hero_badge_esempio_click" class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/40 px-3 py-1 rounded-full text-xs text-emerald-300 font-semibold mb-3 hover:bg-emerald-500/20 transition">
-          <span class="bg-emerald-400 text-navy-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded">METODO</span>
-          Guarda una simulazione di analisi
-        </a>
-        <div class="inline-flex items-center gap-2 bg-gold-400/10 border border-gold-400/30 px-3 py-1 rounded-full text-xs text-gold-400 font-semibold mb-5 ml-0 sm:ml-2">
-          <span class="w-1.5 h-1.5 bg-gold-400 rounded-full animate-pulse"></span>
-          1ª analisi gratis · Nessuna carta richiesta
-        </div>
-        <h1 class="text-4xl lg:text-5xl xl:text-[3.6rem] font-extrabold text-white tracking-tight leading-[1.05] mb-5">
-          La compagnia ti ha detto no? Fai leggere la polizza a Sherlock.
+        <p class="text-xs uppercase tracking-widest font-extrabold text-gold-300 mb-4">Sherlock · Detective Polizze</p>
+        <h1 class="text-4xl sm:text-5xl xl:text-[3.6rem] font-extrabold text-white tracking-tight leading-[1.03] mb-4">
+          La compagnia ha risposto.<br /><span class="text-gold-300">Quale pagina lo spiega?</span>
         </h1>
-        <p class="text-lg text-navy-100 leading-relaxed mb-6">
-          Carica la polizza o la lettera di diniego: Sherlock ti dice
-          <strong class="text-white">cosa copre davvero, quali clausole puoi contestare</strong>
-          e prepara il reclamo da inviare via PEC.
+        <p class="text-lg text-navy-100 mb-5 leading-relaxed">
+          Hai ricevuto un diniego o un’offerta poco chiara? Sherlock ti aiuta a trovare la clausola da controllare e a capire cosa manca prima di rispondere.
         </p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a
-            href="/app/"
-            data-track="hero_cta_polizza_click"
-            class="bg-gold-400 text-navy-900 font-extrabold text-lg px-7 py-4 rounded-xl hover:bg-gold-300 transition shadow-lg shadow-gold-400/25 text-center"
-          >
-            Analizza la mia polizza gratis
-          </a>
-          <a
-            href="/esempio-report"
-            data-track="hero_cta_esempio_click"
-            class="border border-navy-600 text-navy-100 font-semibold text-base px-5 py-4 rounded-xl hover:bg-navy-800 transition text-center"
-          >
-            Guarda un report di esempio
-          </a>
-        </div>
-        <p class="text-sm text-navy-300 mt-3">
-          Prima analisi gratis, senza registrazione e senza carta. Se hai ragione, la lettera per il tuo caso costa 3,99&nbsp;€ una volta sola.
-        </p>
-        <p class="text-sm text-navy-400 mt-5 leading-relaxed">
-          Sherlock individua garanzie, esclusioni, franchigie e clausole contestabili.
-          Se serve, prepara una bozza di <strong class="text-white">reclamo PEC o esposto IVASS</strong>
-          con i riferimenti normativi giusti.
-        </p>
-        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-navy-400">
-          <span>Preferisci l'app nativa?</span>
-          <a
-            href={playStoreUrl}
-            target="_blank"
-            rel="noopener"
-            data-preserve-android="1"
-            data-track="hero_cta_playstore_click"
-            class="inline-flex items-center gap-1.5 text-emerald-300 hover:text-emerald-200 font-semibold underline underline-offset-4 decoration-emerald-400/40"
-          >
-            <span aria-hidden="true">▶</span>
-            Scarica l'app Android su Google Play
-          </a>
+        <a href="#fascicolo-demo" data-dossier-track="evidence_demo_opened" class="inline-flex items-center bg-gold-400 text-navy-900 font-extrabold px-6 min-h-12 rounded-xl hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300">
+          Apri il fascicolo di prova <span aria-hidden="true" class="ml-2">↘</span>
+        </a>
+        <p class="mt-3 text-sm text-navy-200">Caso inventato. Non servono documenti, account o carta.</p>
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm">
+          <a href="/app/" data-track="hero_cta_polizza_click" class="text-emerald-300 font-bold underline underline-offset-4">Analizza i miei documenti</a>
+          <a href={playStoreUrl} target="_blank" rel="noopener" data-preserve-android="1" data-track="hero_cta_playstore_click" class="text-navy-100 underline underline-offset-4">App Android</a>
         </div>
       </div>
-
-      <div class="flex flex-col gap-5 h-full">
-      <div class="bg-gradient-to-br from-navy-800 to-navy-900 border border-navy-700 rounded-2xl p-6 shadow-2xl">
-        <div class="text-xs uppercase tracking-widest text-navy-400 mb-3">Esempio di report Sherlock</div>
-        <div class="space-y-3 text-sm">
-          <div class="flex items-center justify-between p-3 rounded-lg bg-red-500/10 border border-red-500/30">
-            <span class="text-navy-200">Rischio complessivo</span>
-            <span class="font-bold text-red-300 uppercase tracking-wider">Alto</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
-            <span class="text-navy-200">Clausole critiche trovate</span>
-            <span class="font-bold text-amber-300">4</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
-            <span class="text-navy-200">Franchigie / scoperti</span>
-            <span class="font-bold text-amber-300">2</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-navy-950 border border-navy-700">
-            <span class="text-navy-200">Azione consigliata</span>
-            <span class="font-bold text-white">Reclamo</span>
-          </div>
-          <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-            <span class="text-navy-200">Lettera pronta</span>
-            <span class="font-bold text-emerald-300">Sì</span>
-          </div>
-        </div>
-        <div class="mt-5 pt-5 border-t border-navy-700">
-          <div class="text-xs uppercase tracking-widest text-navy-400 mb-2">Tipi di polizze analizzate</div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            {['RC auto','Casa','Vita','Salute','Infortuni','RC professionale','Viaggio','Multirischi'].map(t => (
-              <span class="bg-navy-800 text-navy-200 px-2.5 py-1 rounded">{t}</span>
-            ))}
-          </div>
-        </div>
-      </div>
+      <div id="fascicolo-demo" class="scroll-mt-24">
+        <EvidenceDossier />
       </div>
     </div>
-
-    <div class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <a
-        href="/esempio-report"
-        data-track="hero_cta_esempio_click"
-        class="text-sm text-navy-400 hover:text-gold-300 underline underline-offset-4 transition"
-      >
-        Scopri come viene costruito il report →
-      </a>
-      <p class="text-xs text-navy-500">
-        Disponibile su Web, Android e iPhone (installabile come app) · Pagamento PayPal · Nessun rinnovo automatico
-      </p>
+    <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+      <a href="/esempio-report" data-track="hero_cta_esempio_click" class="text-navy-200 underline underline-offset-4">Vedi il report completo di esempio</a>
+      <a href="/pratica-pronta" data-dossier-track="pratica_pronta_opened" class="text-emerald-300 font-semibold underline underline-offset-4">Gestisci condomìni? Guarda Pratica Pronta</a>
     </div>
   </section>
 
@@ -210,7 +130,7 @@ const jsonLd = [
           Vai alla guida al ricorso →
         </a>
         <a
-          href="#hero-app"
+          href="/app/"
           data-track="caso_studio_hero_skip_click"
           class="inline-flex items-center justify-center gap-2 border border-navy-600 text-navy-100 font-semibold text-base px-6 py-4 rounded-xl hover:bg-navy-800 transition"
         >
