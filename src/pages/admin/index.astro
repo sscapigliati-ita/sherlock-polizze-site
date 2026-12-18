@@ -49,16 +49,22 @@ const FUNNEL: Array<[string, string]> = [
 ];
 const GIORNI_FUNNEL = 90;
 
+// I fallback in memoria del server non sono una fonte commerciale persistente.
+const env = (name: string) => (import.meta.env as Record<string, string | undefined>)[name] ?? process.env[name];
+const archivioConfigurato = Boolean(
+  (env('UPSTASH_REDIS_REST_URL') ?? env('KV_REST_API_URL')) &&
+  (env('UPSTASH_REDIS_REST_TOKEN') ?? env('KV_REST_API_TOKEN')),
+);
 const [stats, abb, eventi, stabRes, ga4, usoApp, appLinks, founderVenduti, checkoutPP, funnel] = await Promise.all([
-  leggiStats(GIORNI),
-  leggiAbbonati(),
-  leggiUltimiEventi(20),
+  archivioConfigurato ? leggiStats(GIORNI).catch(() => null) : null,
+  archivioConfigurato ? leggiAbbonati().catch(() => null) : null,
+  archivioConfigurato ? leggiUltimiEventi(20).catch(() => []) : [],
   leggiStabilitaApp().catch(() => null),
   leggiAnalyticsProperty('GA4_PROPERTY_ID_ADS', GIORNI),
   leggiUsoApp(),
   verificaAppLinks().catch(() => ({ ok: false, problemi: ['verifica non riuscita'], fingerprintsCount: 0 })),
-  contaFounderVenduti().catch(() => 0),
-  contaCheckoutPayPal().catch(() => null),
+  archivioConfigurato ? contaFounderVenduti().catch(() => null) : null,
+  archivioConfigurato ? contaCheckoutPayPal().catch(() => null) : null,
   leggiFunnel(FUNNEL.map(([e]) => e), GIORNI_FUNNEL),
 ]);
 
@@ -79,9 +85,9 @@ const quando = (iso: string) => {
 };
 
 // ---- Backend AI ----
-const analisiPeriodo = stats.perGiorno.reduce((s, g) => s + g.analisi, 0);
-const letterePeriodo = stats.perGiorno.reduce((s, g) => s + g.lettere, 0);
-const erroriPeriodo = stats.perGiorno.reduce((s, g) => s + g.errori, 0);
+const analisiPeriodo = stats?.perGiorno.reduce((s, g) => s + g.analisi, 0) ?? 0;
+const letterePeriodo = stats?.perGiorno.reduce((s, g) => s + g.lettere, 0) ?? 0;
+const erroriPeriodo = stats?.perGiorno.reduce((s, g) => s + g.errori, 0) ?? 0;
 const ultimoOk = eventi.find((e) => e.esito === 'ok');
 
 // Chi ha fatto la richiesta: email dell'abbonato se l'app ha inviato il codice
@@ -112,8 +118,8 @@ const playVecchio = usoApp.giorniRitardo !== null && usoApp.giorniRitardo > 10;
 const stab = stabRes && stabRes.crashRate28gg !== null ? stabRes : null;
 
 // ---- Monetizzazione ----
-const abbonatiReali = abb.records.filter((r) => r.commercialStatus === 'reale');
-const altriRecord = abb.totali - abbonatiReali.length;
+const abbonatiReali = abb?.records.filter((r) => r.commercialStatus === 'reale') ?? [];
+const altriRecord = (abb?.totali ?? 0) - abbonatiReali.length;
 const ultimiReali = [...abbonatiReali].sort((a, b) => b.dataEmissione.localeCompare(a.dataEmissione)).slice(0, 5);
 const sezioniEventi = [
   { titolo: 'Scoperta', da: 0, fino: 4 },
@@ -130,7 +136,7 @@ const servizi: Array<{ nome: string; stato: Stato; testo: string; link?: string 
     stato: !ultimoEvento ? 'warn' : ultimoEvento.esito === 'errore' ? 'ko' : 'ok',
     testo: ultimoOk
       ? `ultima analisi riuscita ${quando(ultimoOk.ts)}${erroriPeriodo ? ` · ${erroriPeriodo} errori in ${GIORNI}gg` : ''}`
-      : 'nessuna richiesta registrata',
+      : stats ? 'nessuna richiesta registrata' : 'registro non disponibile',
   },
   {
     nome: 'Pagamenti PayPal',
@@ -204,12 +210,12 @@ const generata = new Date().toLocaleString('it-IT', {
       <div class="commerce-grid">
         <div class="commerce-card">
           <h3>Acquisti classificati reali</h3>
-          <strong data-kpi="real">{fmtNum(abb.reali)}</strong>
-          <p>Storico registrato · {fmtNum(abb.attiviReali)} accessi reali attivi. Esclusi test, amministratore e acquisti non validi.</p>
+          <strong data-kpi="real">{abb ? fmtNum(abb.reali) : '—'}</strong>
+          <p>{abb ? `Storico registrato · ${fmtNum(abb.attiviReali)} accessi reali attivi. Esclusi test, amministratore e acquisti non validi.` : 'Archivio non disponibile; nessun valore verificabile.'}</p>
         </div>
         <div class="commerce-card">
           <h3>Valore dei piani registrati</h3>
-          <strong>{fmtEuro(abb.ricavoEuroCent)}</strong>
+          <strong>{abb ? fmtEuro(abb.ricavoEuroCent) : '—'}</strong>
           <p>Somma dei prezzi a listino dei record reali. Non è il saldo né un incasso riconciliato.</p>
         </div>
         <div class="commerce-card">
@@ -225,7 +231,7 @@ const generata = new Date().toLocaleString('it-IT', {
         <div class="real-records"><h3>Ultimi acquisti reali registrati</h3><ul>
           {ultimiReali.map((r) => <li><span>{fmtGiorno(r.dataEmissione)} · {r.piano}</span><b>{r.fonte === 'play' ? 'Google Play' : 'PayPal'}</b></li>)}
         </ul></div>
-      ) : <p class="commerce-note"><b>Nessun acquisto classificato reale nel registro.</b></p>}
+      ) : <p class="commerce-note"><b>{abb ? 'Nessun acquisto classificato reale nel registro.' : 'Registro acquisti non disponibile.'}</b></p>}
     </section>
 
     {/* ===== STATO SERVIZI ===== */}
@@ -270,13 +276,13 @@ const generata = new Date().toLocaleString('it-IT', {
       </div>
       <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
         <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Richieste di analisi</div>
-        <div class="text-3xl font-extrabold text-white mt-1">{fmtNum(analisiPeriodo)}</div>
-        <div class="text-[11px] text-navy-400 mt-1">{GIORNI} giorni · {fmtNum(letterePeriodo)} richieste di lettera</div>
+        <div class="text-3xl font-extrabold text-white mt-1">{stats ? fmtNum(analisiPeriodo) : '—'}</div>
+        <div class="text-[11px] text-navy-400 mt-1">{stats ? `${GIORNI} giorni · ${fmtNum(letterePeriodo)} richieste di lettera` : 'Registro AI non disponibile'}</div>
       </div>
       <div class="rounded-xl border border-gold-400/40 bg-navy-900 p-4">
         <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Accessi reali attivi</div>
-        <div class="text-3xl font-extrabold text-gold-400 mt-1">{abb.attiviReali}</div>
-        <div class="text-[11px] text-navy-400 mt-1">Situazione attuale · founder {founderVenduti}/{FOUNDER_MAX}</div>
+        <div class="text-3xl font-extrabold text-gold-400 mt-1">{abb ? fmtNum(abb.attiviReali) : '—'}</div>
+        <div class="text-[11px] text-navy-400 mt-1">Situazione attuale · founder {founderVenduti ?? '—'}/{FOUNDER_MAX}</div>
       </div>
     </section>
 
@@ -284,8 +290,9 @@ const generata = new Date().toLocaleString('it-IT', {
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-6">
       <BarreGiornaliere
         titolo="Richieste AI giornaliere · 30 giorni"
-        totale={fmtNum(analisiPeriodo + letterePeriodo)}
-        serie={stats.perGiorno.map((g) => ({
+        totale={stats ? fmtNum(analisiPeriodo + letterePeriodo) : '—'}
+        vuoto="Registro AI non disponibile."
+        serie={(stats?.perGiorno ?? []).map((g) => ({
           giorno: g.giorno,
           valore: g.analisi + g.lettere,
           dettaglio: `${g.analisi} analisi, ${g.lettere} lettere${g.errori ? `, ${g.errori} errori` : ''}`,
@@ -380,7 +387,7 @@ const generata = new Date().toLocaleString('it-IT', {
     <h2 class="section-title" id="registri">Registri tecnici</h2>
     <section class="mb-6">
       <div class="flex items-baseline justify-between mb-2">
-        <div class="text-xs uppercase tracking-widest text-navy-400 font-bold">Abbonamenti ({abb.totali})</div>
+        <div class="text-xs uppercase tracking-widest text-navy-400 font-bold">Abbonamenti ({abb?.totali ?? '—'})</div>
         {altriRecord > 0 && <div class="text-[10px] text-navy-500">{altriRecord} non reali (test, rimborsi, incompleti o amministratore), esclusi dai KPI reali</div>}
       </div>
       <div class="rounded-xl border border-navy-700 bg-navy-900 overflow-x-auto" tabindex="0" role="region" aria-label="Tabella scorrevole">
@@ -396,8 +403,8 @@ const generata = new Date().toLocaleString('it-IT', {
             </tr>
           </thead>
           <tbody>
-            {abb.records.length === 0 ? (
-              <tr><td colspan="6" class="p-6 text-center text-navy-400">Nessun abbonamento.</td></tr>
+            {!abb?.records.length ? (
+              <tr><td colspan="6" class="p-6 text-center text-navy-400">{abb ? 'Nessun abbonamento.' : 'Registro abbonamenti non disponibile.'}</td></tr>
             ) : abb.records.map((r) => {
               const attivo = new Date(r.dataScadenza) > new Date();
               const reale = r.commercialStatus === 'reale';
@@ -426,7 +433,7 @@ const generata = new Date().toLocaleString('it-IT', {
       <div class="flex items-baseline justify-between mb-2">
         <div class="text-xs uppercase tracking-widest text-navy-400 font-bold">Ultime richieste AI</div>
         <div class="text-[10px] text-navy-500">
-          da sempre: {fmtNum(stats.analisiTotali)} analisi · {fmtNum(stats.lettereTotali)} lettere · {fmtNum(stats.erroriTotali)} errori · {fmtNum(stats.bloccatiTotali)} bloccate
+          {stats ? `Da sempre: ${fmtNum(stats.analisiTotali)} analisi · ${fmtNum(stats.lettereTotali)} lettere · ${fmtNum(stats.erroriTotali)} errori · ${fmtNum(stats.bloccatiTotali)} bloccate` : 'Registro AI non disponibile'}
         </div>
       </div>
       <div class="rounded-xl border border-navy-700 bg-navy-900 overflow-x-auto" tabindex="0" role="region" aria-label="Tabella scorrevole">
@@ -443,7 +450,7 @@ const generata = new Date().toLocaleString('it-IT', {
           </thead>
           <tbody>
             {eventi.length === 0 ? (
-              <tr><td colspan="6" class="p-6 text-center text-navy-400">Nessuna richiesta registrata.</td></tr>
+              <tr><td colspan="6" class="p-6 text-center text-navy-400">{stats ? 'Nessuna richiesta registrata.' : 'Registro non disponibile.'}</td></tr>
             ) : eventi.map((e) => {
               const colore = e.esito === 'ok'
                 ? 'bg-emerald-500/15 text-emerald-300'
