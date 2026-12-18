@@ -445,6 +445,22 @@ button.tab:focus-visible, button.set-row:focus-visible, button.btn-back:focus-vi
 .res-cta-top{display:flex;align-items:center;gap:12px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.4);border-radius:12px;padding:12px 14px;margin-bottom:12px;}
 .res-cta-top div{flex:1;font-size:.82rem;line-height:1.45;color:var(--text2);}
 .res-cta-top strong{color:var(--text);}
+#screen-onboard.case-screen{background:#102e27;color:#fff4dd}
+.case-scroll{padding:18px 20px max(22px,env(safe-area-inset-bottom));max-width:530px;width:100%;margin:0 auto}
+.case-brand{display:flex;align-items:center;gap:12px;font-size:.74rem;letter-spacing:.13em;font-weight:800;color:#f9dfae}
+.case-brand img{border-radius:50%;object-fit:cover}
+.case-tag{color:#e8d9bf;margin:14px 0 10px;font-size:.8rem}
+.case-sheet{padding:20px;border-radius:20px;background:#fff3dc;color:#172c24;border-top:4px solid #c79148;box-shadow:0 12px 35px #06191588}
+.case-step[hidden]{display:none}
+.case-step h1{font-family:Georgia,serif;font-size:clamp(1.7rem,7vw,2.4rem);line-height:1.04;margin:12px 0 16px}
+.case-step p{color:#263d33;line-height:1.48}
+.case-step .case-kicker,.case-step .case-source{font-size:.77rem;font-weight:800;color:#57492f}
+.case-source{border-inline-start:3px solid #835d27;margin-top:12px;padding-inline-start:10px}
+.case-caption{text-align:center;color:#e8d9bf;margin:12px 0;font-size:.77rem}
+.btn.case-next{background:#f0d299;color:#172c24;border:1px solid #f0d299;min-height:48px}
+.btn.case-skip{background:transparent;color:#fff4dd;min-height:44px}
+.btn.case-home{min-height:48px;background:#123d32;color:#fff3dc;border:1px solid #a87b41}
+.case-next:focus-visible,.case-skip:focus-visible,.case-home:focus-visible{outline:2px solid #fff4dd;outline-offset:3px}
 </style>
 <style>
 /* Remediation Google Play: controlli leggibili, tattili e sempre riconoscibili. */
@@ -512,37 +528,7 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
   </div>
 </div>
 
-<div id="screen-onboard" class="screen">
-  <div class="ob-vp">
-    <div id="ob-inner">
-      <div class="ob-slide">
-        <div class="ob-icon">&#128196;</div>
-        <div class="ob-title">Scopri cosa nasconde la tua polizza</div>
-        <div class="ob-desc">Le polizze sono piene di clausole che annullano la copertura quando ne hai piu bisogno. Sherlock le trova e ti spiega cosa rischi.</div>
-      </div>
-      <div class="ob-slide">
-        <div class="ob-icon">&#128269;</div>
-        <div class="ob-title">Risposta in 30 secondi</div>
-        <div class="ob-desc">Carica il PDF o scatta una foto. Sherlock trova esclusioni, clausole rischiose e scadenze da rispettare, e ti spiega cosa significano per te.</div>
-      </div>
-      <div class="ob-slide">
-        <img class="ob-dog" src="img/dog_medium.png" alt="Sherlock">
-        <div class="ob-title">La prima analisi completa è gratis</div>
-        <div class="ob-desc">Scopri cosa copre davvero la tua polizza. Se la compagnia ha torto, Sherlock ti prepara il reclamo, l'esposto IVASS o la diffida da inviare via PEC: 4,99 €, senza abbonamento.</div>
-        <button class="btn btn-outline btn-sm mt16" style="font-size:.82rem" onclick="S.onboardingDone=true;save();track('onboarding_completed',{via:'demo'});goDemoReport('onboarding');">&#128269; Guarda subito un esempio</button>
-      </div>
-    </div>
-  </div>
-  <div class="ob-dots" aria-hidden="true">
-    <div class="ob-dot active" id="dot0"></div>
-    <div class="ob-dot" id="dot1"></div>
-    <div class="ob-dot" id="dot2"></div>
-  </div>
-  <div class="ob-footer">
-    <button class="btn btn-outline btn-sm" id="btn-skip">Salta</button>
-    <button class="btn btn-gold btn-sm" id="btn-ob-next">Avanti</button>
-  </div>
-</div>
+<section id="screen-onboard" class="screen case-screen" aria-labelledby="case-label"><div class="scr-scroll case-scroll"><div class="case-brand"><img src="img/dog_icon.png" alt="" width="34" height="34"><span>SHERLOCK / FASCICOLO 01</span></div><p class="case-tag" id="case-label">Caso simulato · Infiltrazione in condominio</p><div class="case-sheet"><article class="case-step"><p class="case-kicker">01 / L’offerta</p><h1 tabindex="-1">540 € di danno.<br>240 € offerti.</h1><p>«All’importo è stato applicato lo scoperto previsto dalla scheda di polizza.»</p><p class="case-source">Offerta dimostrativa · pag. 1</p></article><article class="case-step" hidden><p class="case-kicker">02 / Il documento mancante</p><h1 tabindex="-1">Serve una pagina,<br>non tutto il fascicolo.</h1><p>Manca la scheda personalizzata. Cerca la riga <strong>Danni da acqua</strong>, colonna <strong>Scoperto / minimo</strong>. Senza quella pagina, lo scoperto non si può verificare.</p><p class="case-source">Nessuna stima senza la fonte</p></article><article class="case-step" hidden><p class="case-kicker">03 / Il confronto</p><h1 tabindex="-1">Il calcolo porta a 440 €.</h1><p>«Scoperto 10%, minimo 100 €» (scheda dimostrativa, pag. 2). Il 10% di 540 € è 54 €, quindi si applica il minimo: <strong>540 € − 100 € = 440 €</strong>, salvo altre voci.</p><p class="case-source">La differenza di 200 € è da chiarire, non è una somma dovuta.</p></article></div><p class="case-caption" id="case-progress" aria-live="polite">1 di 3 · Nessun file richiesto</p><button class="btn btn-full case-next" id="btn-ob-next" type="button">Trova la pagina mancante</button><button class="btn btn-full case-skip" id="btn-skip" type="button">Vai alla mia area</button></div></section>
 
 <div id="screen-home" class="screen">
   <div class="home-hdr">
@@ -559,9 +545,7 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
   </div>
   <div class="stats" id="home-stats"></div>
   <div id="home-sec" style="padding:0 18px 10px;flex-shrink:0;display:flex;flex-direction:column;gap:8px;">
-    <button class="btn btn-outline btn-full" onclick="goDemoReport('home')" data-i18n="home_demo_label">
-      &#128269; Guarda un esempio reale di analisi Sherlock
-    </button>
+    <button class="btn case-home btn-full" id="btn-case-home" type="button">Apri il fascicolo dimostrativo</button>
     <button class="btn btn-outline btn-full" onclick="goCompara()" data-i18n="home_compara_label">
       ⚖️ Confronta 2 polizze
     </button>
@@ -1771,7 +1755,9 @@ function renderSettings(){
   }
 }
 var slide=0;
-function setSlide(n){slide=n;document.getElementById("ob-inner").style.transform="translateX(-"+(n/3*100)+"%)";[].forEach.call(document.querySelectorAll(".ob-dot"),function(d,i){d.classList.toggle("active",i===n);});document.getElementById("btn-ob-next").textContent=n===2?"Analizza la mia polizza":"Avanti";}
+function setSlide(n, focus){slide=n;var cards=document.querySelectorAll(".case-step");[].forEach.call(cards,function(card,i){card.hidden=i!==n;});document.getElementById("btn-ob-next").textContent=["Trova la pagina mancante","Controlla il calcolo","Analizza la mia polizza"][n];document.getElementById("case-progress").textContent=(n+1)+" di 3 · Nessun file richiesto";if(focus){cards[n].querySelector("h1").focus();document.querySelector(".case-scroll").scrollTop=0;}}
+function openCase(from){setSlide(0,false);show("onboard",true);track("dossier_demo_opened",{from:from});}
+function finishCase(onScan){var first=!S.onboardingDone;S.onboardingDone=true;save();if(first)track("onboarding_completed",{via:onScan?"cta_scan":"skip"});goHome();if(onScan)goScanner();}
 function goLetter(type){if(!S.isPro){goPaywall();return;}S.curLType=type||"reclamo";[].forEach.call(document.querySelectorAll(".lt-btn"),function(b){b.classList.toggle("active",b.dataset.t===S.curLType);});document.getElementById("lt-out-wrap").classList.add("hide");document.getElementById("lt-extra").value="";show("letter",true);}
 function doAnalysis(b64,mime,sinistroTxt){
   var hdrs={"Content-Type":"application/json"};
@@ -2063,11 +2049,12 @@ function init(){
     track('app_open', { is_pro: S.isPro?1:0, free_used: S.freeUsed||0, build: APP_BUILD, lang: currentLang });
     // Avvio rapido (v4.6.21): prima 11s obbligatori, ora ~1,6s e tocco per saltare
     var started=false;
-    var startApp=function(){if(started)return;started=true;var intro=document.getElementById("screen-intro");if(intro)intro.classList.add("fade-out");setTimeout(function(){if(intro)intro.remove();},650);try{if(!S.onboardingDone){show("onboard",true);}else{goHome();show("home");}}catch(e){goHome();show("home");}};
+    var startApp=function(){if(started)return;started=true;var intro=document.getElementById("screen-intro");if(intro)intro.classList.add("fade-out");setTimeout(function(){if(intro)intro.remove();},650);try{if(!S.onboardingDone){openCase("onboarding");}else{goHome();show("home");}}catch(e){goHome();show("home");}};
     setTimeout(startApp,S.onboardingDone?900:1600);
     on("screen-intro","click",startApp);
-    on("btn-skip","click",function(){S.onboardingDone=true;save();track('onboarding_completed',{});goHome();show("home");});
-    on("btn-ob-next","click",function(){if(slide<2)setSlide(slide+1);else{S.onboardingDone=true;save();track('onboarding_completed',{via:'cta_scan'});goHome();goScanner();}});
+    on("btn-skip","click",function(){finishCase(false);});
+    on("btn-ob-next","click",function(){if(slide<2){setSlide(slide+1,true);if(slide===2)track("dossier_demo_completed",{});}else finishCase(true);});
+    on("btn-case-home","click",function(){openCase("home");});
     on("tab-home","click",function(){goHome();show("home");});
     on("tab-scan","click",goScanner);
     on("tab-set","click",goSettings);
