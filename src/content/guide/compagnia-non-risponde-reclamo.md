@@ -1,7 +1,7 @@
 ---
 title: "Compagnia non risponde al reclamo: cosa fare nel 2026"
 slug: compagnia-non-risponde-reclamo
-description: "Hai inviato un reclamo formale e la compagnia non risponde entro 45 giorni? Ecco i passi concreti per sbloccare la pratica: esposto IVASS, diffida, ricorso AAS. Con tempi, modelli e riferimenti normativi."
+description: "La compagnia non risponde al reclamo? Come documentare i 45 giorni e distinguere il reclamo all’IVASS dal ricorso all’Arbitro Assicurativo."
 author: Stefano Scapigliati
 date: 2026-06-30
 keywords: compagnia non risponde reclamo, assicurazione non risponde, reclamo assicurazione senza risposta, IVASS reclamo non risposto, silenzio compagnia assicurativa
@@ -9,115 +9,41 @@ keywords: compagnia non risponde reclamo, assicurazione non risponde, reclamo as
 
 # Compagnia non risponde al reclamo: cosa fare
 
-> **TL;DR:** Le imprese devono rispondere a un reclamo scritto entro **45 giorni**. Se non ricevi risposta entro tale termine o la risposta non è soddisfacente, puoi rivolgerti a IVASS e verificare se ricorrono i requisiti per l'Arbitro Assicurativo o altre procedure. Il silenzio non equivale automaticamente a una decisione sul merito.
+> **In breve:** Se l’impresa o l’intermediario non risponde entro **45 giorni** dal ricevimento del reclamo, o se la risposta non è soddisfacente, puoi valutare un reclamo all’IVASS o, se ne ricorrono i requisiti, un ricorso all’Arbitro Assicurativo. L’esposto all’IVASS non è un passaggio obbligatorio per ricorrere all’Arbitro.
 
-**Cosa imparerai:**
-- Come contare correttamente i 45 giorni
-- Cosa succede se la compagnia ti risponde con una "comunicazione interlocutoria"
-- L'ordine corretto: esposto IVASS → diffida → ricorso AAS (Arbitro Assicurativo)
-- Quando non devi più aspettare e puoi agire subito
-- I tre errori che azzerano la tua posizione
+## Quando decorrono i 45 giorni
 
----
+Il termine ordinario per rispondere decorre dalla **ricezione del reclamo**, non dal momento dell’invio. Usa i recapiti dell’Ufficio Reclami indicati dall’impresa o dall’intermediario. Conserva una copia del reclamo, degli allegati e della prova di ricezione, come la ricevuta di consegna PEC o l’avviso di ricevimento della raccomandata.
 
-## Quando scatta il termine dei 45 giorni
+Se ricevi soltanto una conferma di presa in carico, conservala: non è una risposta sul merito. Il silenzio non equivale all’accoglimento della richiesta. Se la risposta sul merito è già arrivata e non ti soddisfa, non devi attendere che trascorrano tutti i 45 giorni. Vedi la [guida IVASS sui reclami](https://www.ivass.it/consumatori/reclami/index.html).
 
-Il termine **non parte dal giorno in cui invii il reclamo**, ma dal giorno in cui la compagnia lo **riceve**. Per provarlo serve traccia:
+## Reclamo all’IVASS: una segnalazione all’autorità di vigilanza
 
-- **PEC**: la ricevuta di consegna fa fede
-- **Raccomandata A/R**: la cartolina di ritorno firmata
-- **Email semplice**: NON basta, è impugnabile
+Il reclamo all’IVASS è gratuito. Allega il reclamo già inviato, la prova di ricezione e l’eventuale risposta. IVASS può chiedere chiarimenti e intervenire per finalità di vigilanza, ma non decide chi ha diritto al risarcimento né ne stabilisce l’importo. Quando comunica l’esito dell’istruttoria, il termine ordinario è di 90 giorni da quando ha acquisito gli elementi necessari. Consulta la [guida ufficiale IVASS](https://www.ivass.it/consumatori/reclami/guida_reclami.pdf#page=4) e il [facsimile con le istruzioni](/guide/esposto-ivass-modello).
 
-Il termine include i giorni festivi (calcolo "civile", non lavorativo). Se la compagnia riceve il reclamo il 1° agosto, il 45° giorno è il **14 settembre**.
+## Ricorso all’Arbitro Assicurativo: quando puoi presentarlo
 
-Attenzione: il Regolamento IVASS distingue tra reclamo "completo" e "incompleto". Se mandi un reclamo senza dati essenziali (numero polizza, descrizione fatti, firma) la compagnia può chiederti integrazione **entro 5 giorni**, e il termine dei 45 si sospende fino a quando non rispondi.
+Prima di rivolgerti all’Arbitro (AAS), devi aver presentato un reclamo all’impresa o all’intermediario **sugli stessi fatti**. Puoi ricorrere se non hai ricevuto risposta entro 45 giorni oppure se la risposta non è soddisfacente. Non sono richiesti un esposto all’IVASS o una diffida separata come passaggi preliminari.
 
----
+Quando il ricorso chiede il pagamento di una somma, i limiti sono:
 
-## Cosa fa lo "scaduto silenzio"
+| Tipo di richiesta | Limite |
+|---|---:|
+| Polizze del ramo danni | 25.000 € |
+| Polizze vita con prestazione dovuta esclusivamente in caso di decesso | 300.000 € |
+| Altre polizze vita | 150.000 € |
+| Danneggiato con azione diretta contro l’impresa, ad esempio in casi di RC auto | 2.500 € |
 
-Trascorsi i 45 giorni senza risposta scritta, la compagnia è considerata **in mora reclamo**. Da questo momento:
+Se chiedi soltanto l’accertamento di un diritto, di un obbligo o di una facoltà legata a un contratto di assicurazione concluso, non si applica un limite d’importo. Restano gli altri requisiti di ammissibilità.
 
-1. **Puoi presentare esposto all'IVASS** — senza dover aspettare altro
-2. **Puoi presentare ricorso all'Arbitro Assicurativo (AAS)** — per controversie danni fino a 25.000 € e vita fino a 50.000 €, con esclusione della RC auto obbligatoria
-3. **Sei legittimato all'azione giudiziale** — il passaggio "reclamo preventivo" è stato esperito
+Il ricorso si presenta online. Il contributo è di **20 €**, restituito se il ricorso è accolto anche in parte. Di regola va presentato entro **12 mesi dall’invio del primo reclamo**; per il primo anno di operatività consulta la regola transitoria nelle [FAQ ufficiali dell’Arbitro, §§ 3.2 e 3.4–3.10](https://www.arbitroassicurativo.org/faq/index.html). L’Arbitro decide sulla documentazione: non dispone nuove perizie né ascolta testimoni.
 
-Importante: una **risposta interlocutoria** del tipo "stiamo valutando, le faremo sapere" NON interrompe il termine. Solo una risposta nel merito (anche se di rigetto) chiude la pratica di reclamo.
+## Quando valutare una diffida o un parere legale
 
----
-
-## Mossa 1 — Esposto IVASS (subito, gratuito)
-
-Lo strumento più potente in mano al consumatore. Si compila online o via PEC.
-
-**Come si fa:**
-
-- Modulo IVASS scaricabile da `ivass.it` (sezione "Consumatori → Reclami")
-- Allega: copia del reclamo inviato + ricevuta PEC/raccomandata + eventuale risposta interlocutoria
-- IVASS svolge una funzione di vigilanza sull'impresa: i tempi di risposta non sono fissati da un termine legale generale e variano caso per caso
-- **Costo: zero**
-
-L'effetto pratico: IVASS apre un fascicolo, scrive alla compagnia chiedendo conto. Nel 2025 **il 38% degli esposti** ha portato a una riapertura della pratica con esito favorevole (29,8% accolti + 8,2% conciliazione).
-
-Per il modello pratico → [esposto IVASS: modello e guida passo passo](/guide/esposto-ivass-modello).
-
----
-
-## Mossa 2 — Diffida formale (parallela all'esposto)
-
-Mentre IVASS lavora sulla sua tempistica, tu invii una **diffida** alla compagnia. Tre effetti che il reclamo non aveva:
-
-1. **Interrompe la prescrizione** del diritto (art. 2943 c.c.) — fondamentale se siamo vicini ai 2 anni dalla denuncia sinistro
-2. **Costituisce in mora** il debitore (art. 1219 c.c.) — fa decorrere gli interessi di mora
-3. **Minaccia esplicita di azione legale** — nel 30-40% dei casi sblocca la pratica
-
-Per il modello → [diffida alla compagnia assicurativa](/guide/diffida-compagnia-assicurativa).
-
-Il tono giusto: fermo, documentato, mai aggressivo. Niente "denuncerò ovunque": citi articoli, importi, scadenze.
-
----
-
-## Mossa 3 — Ricorso all'AAS (Arbitro Assicurativo) per controversie specifiche
-
-L'**Arbitro Assicurativo** (AAS), disciplinato dal D.M. 215/2024 e operativo per la presentazione dei ricorsi dal 15 gennaio 2026, tratta controversie assicurative nei limiti e alle condizioni previste dalla disciplina applicabile.
-- Polizze **danni** (kasko, casa, infortuni, RC professionale, ecc.): fino a **25.000 €**
-- Polizze **vita** e prodotti di investimento assicurativi: fino a **50.000 €**
-
-**Non** è competente per la **RC auto obbligatoria** — per cui resta la negoziazione assistita ex L. 162/2014 art. 3 — né per controversie che richiedono accertamenti tecnico-peritali complessi non documentabili.
-
-**Procedura**: procedimento **completamente documentale** (niente udienze, niente perizie d'ufficio, niente testimoni: tutto si gioca sui documenti prodotti). Contributo di **30 €** a carico del ricorrente, rimborsato in caso di accoglimento. Tempi medi 6-9 mesi.
-
-Attenzione: il ricorso AAS richiede che tu **abbia già presentato reclamo scritto alla compagnia** e atteso 45 giorni (condizione di procedibilità). Il ricorso deve inoltre avere sostanziale simmetria con quanto contestato nel reclamo (art. 8 c. 3 D.M. 215/2024).
-
-Per la guida operativa completa → [ricorso AAS: come prepararlo per vincere](/guide/ricorso-aas-arbitro-assicurativo-come-vincere).
-
----
-
-## Cosa NON fare (i tre errori che si vedono spesso)
-
-1. **Aspettare oltre il 45° giorno "per cortesia"**. Le compagnie contano sull'esitazione del consumatore. Il giorno 46 deve partire l'esposto IVASS.
-2. **Mandare email semplici**. Non hanno valore probatorio. PEC o raccomandata A/R, sempre.
-3. **Cambiare versione tra reclamo, diffida ed esposto**. La tua narrazione deve essere identica nei tre documenti. Una contraddizione minima viene usata per archiviare la pratica.
-
----
-
-## Quando ti serve un avvocato
-
-In tre casi:
-- **Importo contestato > 15.000 €**: il rapporto valore/costo legale conviene
-- **Sinistri con responsabilità da chiarire** (es. concorso di colpa, lesioni personali)
-- **Rivalsa della compagnia** verso di te (es. ubriachezza, conducente non autorizzato)
-
-Per alcune controversie può essere possibile procedere senza assistenza legale, ma scelta, ammissibilità e utilità delle diverse procedure dipendono dal caso concreto.
-
----
+Una [diffida](/guide/diffida-compagnia-assicurativa) può essere utile in alcuni casi, ma non è una tappa obbligatoria. I termini del reclamo sono distinti dai termini di prescrizione o decadenza: non presumere che il reclamo o la segnalazione all’IVASS li interrompano. Se una scadenza è vicina, oppure la controversia richiede perizie o riguarda responsabilità contestate, valuta tempestivamente un parere legale.
 
 ## Sherlock può aiutarti
 
-Prima di scrivere il reclamo, fai analizzare la polizza e la lettera di diniego dall'app Sherlock. L'AI individua automaticamente clausole contestabili, esclusioni nascoste e termini decadenziali invocati impropriamente — gli stessi punti che useresti tu nel reclamo, ma trovati in genere in meno di un minuto.
+[Guarda una simulazione di analisi Sherlock](/esempio-report) per vedere come organizzare clausole, documenti e punti da chiarire prima di scrivere.
 
-[Guarda una simulazione dimostrativa di analisi Sherlock](/esempio-report) prima di provare.
-
----
-
-*Questa guida è informativa e non sostituisce un parere legale. Per controversie con importi rilevanti o profili di responsabilità complessi, rivolgiti a un avvocato.*
+*Questa guida è informativa e non sostituisce un parere legale.*

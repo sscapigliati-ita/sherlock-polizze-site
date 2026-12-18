@@ -1,7 +1,7 @@
 ---
-title: "Come fare reclamo all'assicurazione auto: guida 2026 + modello"
+title: "Come fare reclamo all'assicurazione auto: guida 2026 + facsimile"
 slug: reclamo-assicurazione-auto
-description: "Reclamo all'assicurazione auto rifiutato? Ecco come scriverlo correttamente, a chi inviarlo e cosa fare se non risponde. Con modello PDF gratis."
+description: "Reclamo all'assicurazione auto rifiutato? Ecco come scriverlo correttamente, a chi inviarlo e cosa fare se non risponde. Con facsimile da copiare."
 author: Stefano Scapigliati
 date: 2026-06-13
 keywords: reclamo assicurazione auto, reclamo compagnia assicurativa, rimborso negato auto, PEC reclamo assicurazione
@@ -9,15 +9,15 @@ keywords: reclamo assicurazione auto, reclamo compagnia assicurativa, rimborso n
 
 # Come fare reclamo all'assicurazione auto nel 2026
 
-> **TL;DR:** Un reclamo chiaro e documentato consente alla compagnia di esaminare puntualmente la contestazione. In questa guida vediamo a chi inviarlo, cosa scrivere e come valutare i successivi strumenti di tutela. In fondo trovi un modello PDF gratuito e un'opzione per generare una bozza personalizzata.
+> **TL;DR:** Un reclamo chiaro e documentato consente alla compagnia di esaminare puntualmente la contestazione. In questa guida vediamo a chi inviarlo, cosa scrivere e come valutare i successivi strumenti di tutela. Trovi un facsimile da copiare e le fonti ufficiali da consultare.
 
 **Cosa imparerai:**
 - Quando puoi (e devi) fare reclamo all'assicurazione auto
-- I tre livelli a cui puoi rivolgerti, dalla compagnia all'Arbitro
+- La differenza tra reclamo alla compagnia, segnalazione a IVASS e ricorso all’Arbitro
 - Come scrivere il reclamo con i riferimenti normativi pertinenti
 - I tempi di legge che non puoi perdere
 - Cosa fare se la compagnia ignora il reclamo
-- Un modello PDF aggiornato 2026 da scaricare
+- Un facsimile da copiare
 
 ---
 
@@ -29,22 +29,22 @@ I casi più frequenti in cui ha senso fare reclamo:
 
 | Situazione | Norma di riferimento |
 |---|---|
-| Sinistro non liquidato entro 60 giorni dalla richiesta | art. 148 Codice delle Assicurazioni Private |
+| Offerta di risarcimento non formulata nei termini applicabili | art. 148 Codice delle Assicurazioni Private |
 | Risarcimento inferiore al danno effettivo subito | artt. 1882-1932 Codice Civile |
 | Diniego di copertura basato su clausola di decadenza | artt. 1341-1342 c.c. (clausole vessatorie) |
 | Mancata risposta a richieste documentali | art. 7 Reg. ISVAP 24/2008 |
 | Calcolo errato del bonus/malus o della classe CU | DPR 254/2006 |
 | Sospensione unilaterale della polizza | artt. 1898-1901 c.c. |
 
-> ⚠️ **Importante:** il reclamo è il **primo step obbligato**. Senza un reclamo formale alla compagnia, non puoi accedere agli step successivi (esposto IVASS, arbitrato).
+> **Importante:** invia prima il reclamo all’Ufficio Reclami dell’impresa o all’intermediario competente. L’esposto all’IVASS non è un requisito per il ricorso all’Arbitro.
 
 ---
 
-## A chi indirizzare il reclamo: i 3 livelli
+## Reclamo alla compagnia, IVASS o Arbitro: cosa cambia
 
-Esiste una scala progressiva di azioni, sempre più formali. La maggior parte dei casi si risolve al primo o al secondo livello.
+Il reclamo scritto viene per primo. Se non risolve il problema, IVASS e Arbitro svolgono funzioni diverse: la vigilanza non è un passaggio obbligatorio prima del ricorso.
 
-### Livello 1 — Ufficio Reclami della compagnia
+### Ufficio Reclami della compagnia
 
 È il **primo step obbligatorio**. Ogni compagnia assicurativa che opera in Italia ha per legge un Ufficio Reclami con propri tempi di gestione.
 
@@ -52,31 +52,30 @@ Esiste una scala progressiva di azioni, sempre più formali. La maggior parte de
 - **Costo:** zero
 - **Forma:** PEC (consigliata) o raccomandata A/R alla sede legale
 
-### Livello 2 — IVASS (Istituto per la Vigilanza sulle Assicurazioni)
+### IVASS (Istituto per la Vigilanza sulle Assicurazioni)
 
 Se la compagnia non risponde entro 45 giorni o la risposta non è soddisfacente, puoi rivolgerti all'IVASS, l'autorità pubblica che vigila sulle compagnie.
 
-- **Tempo di risposta:** 45 giorni di istruttoria
 - **Costo:** zero
 - **Forma:** PEC a `tutela.consumatore@pec.ivass.it`, email a `email@ivass.it`, posta (IVASS – Servizio Tutela del Consumatore, Via del Quirinale 21, 00187 Roma) o fax 06 42133206. Trovi il [fac simile di reclamo IVASS](/guide/esposto-ivass-modello) da copiare
 
-IVASS non può obbligare la compagnia a risarcirti, ma può aprire un procedimento sanzionatorio. Di norma l'IVASS inoltra il reclamo alla compagnia chiedendole chiarimenti, e comunica l'esito entro 90 giorni da quando ha gli elementi per valutare.
+IVASS non può obbligare la compagnia a risarcirti, ma può aprire un procedimento sanzionatorio. Quando IVASS comunica l’esito dell’istruttoria, il termine ordinario è di 90 giorni da quando ha acquisito gli elementi necessari. Vedi la [guida IVASS, p. 4](https://www.ivass.it/consumatori/reclami/guida_reclami.pdf#page=4).
 
-### Livello 3 — Arbitro Assicurativo
+### Arbitro Assicurativo
 
-Dal 15 gennaio 2026 è operativo l'**Arbitro Assicurativo (AAS)**, sistema stragiudiziale istituito presso IVASS. L'ammissibilità dipende da materia, valore e altri requisiti indicati nel portale ufficiale; prima del ricorso occorre avere presentato alla compagnia un reclamo sugli stessi fatti.
+Dal 15 gennaio 2026 è operativo l'**Arbitro Assicurativo (AAS)**, sistema stragiudiziale istituito presso IVASS. L'ammissibilità dipende da materia, valore e altri requisiti indicati nel portale ufficiale; prima del ricorso serve un reclamo sugli stessi fatti all’impresa o all’intermediario: puoi ricorrere se non ricevi risposta entro 45 giorni o la risposta non è soddisfacente. Un esposto IVASS non è richiesto. Per un danneggiato con azione diretta contro la compagnia, per esempio in RC auto, il limite è 2.500 €. Vedi le [FAQ ufficiali dell’Arbitro](https://www.arbitroassicurativo.org/faq/index.html).
 
-- **Termine ordinario:** 180 giorni, prorogabili una volta fino a 90 giorni nei casi complessi
+- **Decisione:** entro 180 giorni dalla presentazione del ricorso, con possibile proroga di altri 90 giorni nei casi complessi
 - **Costo:** 20€
 - **Forma:** ricorso online sul portale dell'Arbitro
 
-> 💡 **Con Sherlock genero automaticamente** lettere strutturate per tutti e tre i livelli, con i riferimenti normativi pertinenti, sulla base della tua polizza specifica. [Provala gratis →](https://play.google.com/store/apps/details?id=it.sherlock.polizze)
+> 💡 **Con Sherlock genero automaticamente** lettere strutturate per i diversi destinatari, con i riferimenti normativi pertinenti, sulla base della tua polizza specifica. [Provala gratis →](https://play.google.com/store/apps/details?id=it.sherlock.polizze)
 
 ---
 
 ## Come scrivere il reclamo: la struttura corretta
 
-Un reclamo che "funziona" (cioè che ottiene risposta in tempi rapidi o che apre la strada agli step successivi) ha sempre **9 sezioni** in quest'ordine:
+Un reclamo che "funziona" (cioè che ottiene risposta in tempi rapidi o che apre la strada agli step successivi) può essere organizzato in queste **9 sezioni**:
 
 ### 1. Intestazione e mittente
 ```
@@ -94,7 +93,7 @@ Telefono: [tel]
 ### 2. Oggetto
 Deve essere specifico e identificare immediatamente il caso:
 ```
-OGGETTO: RECLAMO formale ex art. 7 Reg. ISVAP 24/2008 –
+OGGETTO: Reclamo assicurativo –
 Polizza n. [numero] – Sinistro n. [numero] del [data]
 ```
 
@@ -119,15 +118,14 @@ Cosa chiedi esattamente. Esempi:
 - "Annullamento della clausola di decadenza per nullità ex art. 1341 c.c."
 - "Rimborso degli importi indebitamente trattenuti"
 
-### 8. Termine perentorio
+### 8. Richiesta di risposta
 ```
-Ai sensi dell'art. 7 del Regolamento ISVAP 24/2008, Vi assegno
-sessanta (60) giorni dalla ricezione della presente per
-fornire riscontro motivato e risolvere positivamente la
-controversia.
+Chiedo un riscontro motivato entro 45 giorni dalla ricezione
+del reclamo, secondo la disciplina sui reclami assicurativi.
 
-In difetto, mi riservo di adire l'IVASS, l'Arbitro
-Assicurativo e ogni altra sede competente.
+Se non riceverò risposta nel termine o se la risposta non sarà
+soddisfacente, mi riservo di valutare gli strumenti di tutela
+applicabili al mio caso.
 ```
 
 ### 9. Sottoscrizione e allegati
@@ -150,27 +148,26 @@ Le scadenze sono il modo più comune in cui si perdono diritti che sarebbero sta
 | Termine | Cosa decorre | Norma |
 |---|---|---|
 | **2 anni** dal sinistro | Prescrizione del diritto al risarcimento (RC auto) | art. 2947 c.c. |
-| **5 anni** | Prescrizione del diritto al risarcimento (polizze diverse da RC) | art. 2952 c.c. |
-| **60 giorni** dalla richiesta | Tempo per la liquidazione del sinistro RC auto | art. 148 Cod. Ass. Private |
+| **Variabile** | Termine per formulare l’offerta di risarcimento RC auto, distinto da quello per rispondere al reclamo | art. 148 Cod. Ass. Private |
 | **45 giorni** dalla ricezione | Tempo per la compagnia per rispondere al reclamo | Disciplina reclami IVASS |
-| **Tempi variabili** | Trattazione del reclamo da parte di IVASS | In base agli approfondimenti necessari |
+| **90 giorni** da quando IVASS dispone degli elementi necessari | Termine ordinario per la comunicazione dell’esito, quando prevista | Guida IVASS |
 | **180 giorni**, prorogabili fino a 90 | Termine ordinario della procedura AAS e possibile proroga nei casi complessi | Portale ufficiale AAS |
 
-> ⚠️ **La prescrizione si interrompe SOLO con atti formali**: PEC, raccomandata A/R o atto giudiziale. Un'email semplice o una telefonata **non interrompono nulla**.
+> I termini per il reclamo non sono termini di prescrizione. Non presumere che basti inviare un reclamo per interromperli: se una scadenza è vicina, chiedi una valutazione sul caso.
 
 ---
 
 ## Cosa fare se la compagnia non risponde (o respinge il reclamo)
 
-Hai tre strade, in ordine di costo/complessità crescente:
+Puoi valutare queste opzioni in base al tuo obiettivo. Non sono passaggi obbligatori in sequenza.
 
 ### Esposto IVASS
 
-Si invia con un semplice modulo online (o PEC) all'autorità di vigilanza. IVASS contatta la compagnia per chiederle chiarimenti. Spesso questo basta: la compagnia, sapendo di essere monitorata, riapre il caso. → [Guida completa all'esposto IVASS](/guide/esposto-ivass-modello)
+Si invia con un semplice modulo online (o PEC) all'autorità di vigilanza. IVASS può chiedere chiarimenti per finalità di vigilanza, ma non decide il risarcimento. → [Guida completa all'esposto IVASS](/guide/esposto-ivass-modello)
 
 ### Diffida formale stragiudiziale
 
-Una diffida è il passaggio "pre-causa": intimi formalmente alla compagnia di adempiere entro un termine (30 giorni), pena l'azione giudiziale. Interrompe la prescrizione e fa decorrere gli interessi moratori. → [Come scrivere una diffida](/guide/diffida-compagnia-assicurativa)
+Una diffida può essere utile, ma non è un passaggio obbligatorio per ricorrere all’AAS. I suoi effetti dipendono dalla richiesta, dal contenuto e dalla prova di ricezione. → [Come scrivere una diffida](/guide/diffida-compagnia-assicurativa)
 
 ### Arbitro Assicurativo o causa civile
 
@@ -178,11 +175,9 @@ Il ricorso AAS costa 20 euro e si svolge online su base documentale. Prima di sc
 
 ---
 
-## Modello reclamo assicurazione auto (PDF gratuito)
+## Facsimile di reclamo assicurazione auto
 
-Ti metto a disposizione un modello PDF aggiornato 2026 da personalizzare con i tuoi dati e i fatti specifici del tuo caso.
-
-> 📩 **[Scarica il modello in PDF →](#)** (lasciaci la tua email per riceverlo)
+Puoi copiare la struttura in nove punti sopra. Nella [guida IVASS sui reclami](https://www.ivass.it/consumatori/reclami/guida_reclami.pdf#page=7) trovi anche il rimando al facsimile ufficiale per il reclamo all’impresa.
 
 **Limiti del modello generico:** è un punto di partenza ragionevole, ma per essere efficace deve essere adattato:
 1. Alle **specifiche clausole** della tua polizza
@@ -201,7 +196,7 @@ Ti metto a disposizione un modello PDF aggiornato 2026 da personalizzare con i t
 
 ### Posso fare reclamo all'assicurazione via email normale?
 
-No. Per avere valore legale di "messa in mora" e interrompere la prescrizione, il reclamo deve essere inviato con **strumento che dia prova di ricezione**: PEC, raccomandata A/R, o portale ufficiale della compagnia con notifica di ricezione. Un'email semplice è valida come comunicazione ma non interrompe i termini di legge.
+Controlla quali canali accetta l’Ufficio Reclami. Se usi l’email ordinaria, conserva l’eventuale conferma di ricezione. PEC, raccomandata A/R o un portale che rilascia ricevuta rendono più semplice dimostrare la consegna.
 
 ### Quanto costa fare reclamo all'IVASS?
 
@@ -209,16 +204,11 @@ L'esposto IVASS è **completamente gratuito**. IVASS è finanziata dai contribut
 
 ### Devo avere un avvocato per scrivere il reclamo?
 
-No, il reclamo può essere scritto in proprio. Però è importante che contenga i riferimenti normativi pertinenti: senza, la compagnia può ignorarlo o trattarlo come "richiesta generica" senza far decorrere i termini. È esattamente per evitare questo problema che Sherlock genera il testo già con tutto al posto giusto.
+No. Indica con chiarezza chi presenta il reclamo, i riferimenti di polizza e sinistro, i fatti, la richiesta e i documenti a sostegno.
 
 ### Cosa succede se la compagnia non risponde entro 45 giorni?
 
-Dopo 45 giorni di silenzio puoi:
-1. Presentare esposto IVASS (gratis)
-2. Inviare diffida formale (costituzione in mora, interrompe la prescrizione)
-3. Promuovere ricorso all'Arbitro Assicurativo (20€)
-
-Il silenzio della compagnia **non equivale all'accoglimento** del reclamo, ma è un elemento favorevole nella valutazione successiva.
+Puoi presentare un reclamo gratuito all’IVASS o, se ne ricorrono i requisiti, un ricorso online all’Arbitro Assicurativo (20 €). Non serve fare prima l’esposto all’IVASS. Le stesse opzioni si possono valutare se ricevi una risposta non soddisfacente. Il silenzio non equivale all’accoglimento del reclamo.
 
 ### Posso fare reclamo se ho già firmato una proposta di liquidazione?
 
@@ -231,18 +221,18 @@ In questi casi è consigliato sentire un legale.
 
 ### Vale anche per polizze diverse da auto (casa, vita, salute)?
 
-Sì, la procedura di reclamo è la stessa per **tutte le tipologie di polizza** assicurativa. Cambiano alcune norme di riferimento e i termini di prescrizione (5 anni invece di 2 per le polizze non-RC auto).
+Il reclamo all’Ufficio Reclami è il primo passo anche per altre polizze. Le regole della controversia, compresi prescrizione e limiti per ricorrere all’Arbitro, possono cambiare.
 
 ---
 
 ## Conclusione
 
-Il reclamo all'assicurazione auto è uno strumento **gratuito** e **potente**, ma richiede precisione tecnica per essere efficace. La differenza tra ottenere il risarcimento e ricevere una nuova lettera di diniego è quasi sempre **come è scritto il reclamo**, non se ne hai diritto.
+Il reclamo all'assicurazione auto è uno strumento **gratuito** e **potente**, ma richiede precisione tecnica per essere efficace. Una cronologia chiara e una richiesta precisa aiutano l’impresa a valutare il caso, ma non garantiscono l’esito.
 
 I 3 elementi che fanno la differenza:
-1. Forma corretta (PEC + raccomandata)
+1. Un canale che consenta di conservare la prova di ricezione
 2. Riferimenti normativi puntuali
-3. Termine perentorio con riserva di azione successiva
+3. Una richiesta di risposta entro il termine previsto
 
 Se vuoi saltare la parte tecnica: [scarica Sherlock](https://play.google.com/store/apps/details?id=it.sherlock.polizze), carica la polizza, ricevi il reclamo già scritto.
 
@@ -253,7 +243,7 @@ Se vuoi saltare la parte tecnica: [scarica Sherlock](https://play.google.com/sto
 > - [Diffida alla compagnia assicurativa: modello e quando inviarla](/guide/diffida-compagnia-assicurativa)
 > - [Risarcimento auto negato: i 5 passi per ribaltare la decisione](/guide/risarcimento-auto-negato)
 
-> **Disclaimer:** Questo articolo fornisce informazioni a scopo informativo e non costituisce consulenza legale professionale. Per casi specifici, è sempre consigliato consultare un avvocato o un consulente del settore. Le norme citate sono aggiornate a giugno 2026.
+> **Disclaimer:** Questo articolo fornisce informazioni a scopo informativo e non costituisce consulenza legale professionale. Per casi specifici, è sempre consigliato consultare un avvocato o un consulente del settore. Fonti sui reclami e sull’Arbitro verificate a dicembre 2026.
 
 ---
 
