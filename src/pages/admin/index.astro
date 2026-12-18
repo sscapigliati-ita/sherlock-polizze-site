@@ -11,6 +11,8 @@ import { FOUNDER_MAX } from '../../lib/paypal';
 
 // Finestra unica della dashboard. Con il traffico attuale (poche analisi a
 // settimana) 7 giorni mostravano quasi sempre tutto a zero.
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+
 const GIORNI = 30;
 
 // /admin?refresh=1 forza il ricalcolo dei dati esterni in cache (Play 6h, GA4 1h).
@@ -27,9 +29,13 @@ if (refresh) {
 // fallback così un errore non rompe l'intera pagina.
 // Imbuto dall'apertura dell'app al pagamento (eventi app Android + web).
 const FUNNEL: Array<[string, string]> = [
+  ['evidence_demo_opened', 'Apertura demo web'],
+  ['evidence_demo_result_opened', 'Risultato demo web aperto'],
+  ['pratica_pronta_opened', 'Pagina Pratica Pronta aperta'],
   ['app_open', 'Apertura app'],
   ['document_upload_started', 'Caricamento polizza'],
   ['analysis_completed', 'Analisi completata'],
+  ['analysis_failed', 'Analisi non riuscita'],
   ['report_opened', 'Report aperto'],
   ['preview_report_viewed', 'Report in anteprima (gratis finito)'],
   ['paywall_viewed', 'Paywall visto'],
@@ -43,16 +49,22 @@ const FUNNEL: Array<[string, string]> = [
 ];
 const GIORNI_FUNNEL = 90;
 
+// I fallback in memoria del server non sono una fonte commerciale persistente.
+const env = (name: string) => (import.meta.env as Record<string, string | undefined>)[name] ?? process.env[name];
+const archivioConfigurato = Boolean(
+  (env('UPSTASH_REDIS_REST_URL') ?? env('KV_REST_API_URL')) &&
+  (env('UPSTASH_REDIS_REST_TOKEN') ?? env('KV_REST_API_TOKEN')),
+);
 const [stats, abb, eventi, stabRes, ga4, usoApp, appLinks, founderVenduti, checkoutPP, funnel] = await Promise.all([
-  leggiStats(GIORNI),
-  leggiAbbonati(),
-  leggiUltimiEventi(20),
+  archivioConfigurato ? leggiStats(GIORNI).catch(() => null) : null,
+  archivioConfigurato ? leggiAbbonati().catch(() => null) : null,
+  archivioConfigurato ? leggiUltimiEventi(20).catch(() => []) : [],
   leggiStabilitaApp().catch(() => null),
   leggiAnalyticsProperty('GA4_PROPERTY_ID_ADS', GIORNI),
   leggiUsoApp(),
   verificaAppLinks().catch(() => ({ ok: false, problemi: ['verifica non riuscita'], fingerprintsCount: 0 })),
-  contaFounderVenduti().catch(() => 0),
-  contaCheckoutPayPal().catch(() => null),
+  archivioConfigurato ? contaFounderVenduti().catch(() => null) : null,
+  archivioConfigurato ? contaCheckoutPayPal().catch(() => null) : null,
   leggiFunnel(FUNNEL.map(([e]) => e), GIORNI_FUNNEL),
 ]);
 
@@ -73,9 +85,9 @@ const quando = (iso: string) => {
 };
 
 // ---- Backend AI ----
-const analisiPeriodo = stats.perGiorno.reduce((s, g) => s + g.analisi, 0);
-const letterePeriodo = stats.perGiorno.reduce((s, g) => s + g.lettere, 0);
-const erroriPeriodo = stats.perGiorno.reduce((s, g) => s + g.errori, 0);
+const analisiPeriodo = stats?.perGiorno.reduce((s, g) => s + g.analisi, 0) ?? 0;
+const letterePeriodo = stats?.perGiorno.reduce((s, g) => s + g.lettere, 0) ?? 0;
+const erroriPeriodo = stats?.perGiorno.reduce((s, g) => s + g.errori, 0) ?? 0;
 const ultimoOk = eventi.find((e) => e.esito === 'ok');
 
 // Chi ha fatto la richiesta: email dell'abbonato se l'app ha inviato il codice
@@ -99,14 +111,22 @@ const gaErr = 'errore' in ga4 ? ga4.errore : null;
 
 // ---- Play ----
 const installs = usoApp.installazioniPerGiorno;
+const datiPlayPresenti = !usoApp.errore && installs.length > 0;
 const nuove28 = installs.reduce((s, r) => s + r.nuove, 0);
 const disinstall28 = installs.reduce((s, r) => s + r.disinstall, 0);
 const playVecchio = usoApp.giorniRitardo !== null && usoApp.giorniRitardo > 10;
 const stab = stabRes && stabRes.crashRate28gg !== null ? stabRes : null;
 
 // ---- Monetizzazione ----
-const abbonatiReali = abb.records.filter((r) => r.commercialStatus === 'reale');
-const altriRecord = abb.totali - abbonatiReali.length;
+const abbonatiReali = abb?.records.filter((r) => r.commercialStatus === 'reale') ?? [];
+const altriRecord = (abb?.totali ?? 0) - abbonatiReali.length;
+const ultimiReali = [...abbonatiReali].sort((a, b) => b.dataEmissione.localeCompare(a.dataEmissione)).slice(0, 5);
+const sezioniEventi = [
+  { titolo: 'Scoperta', da: 0, fino: 4 },
+  { titolo: 'Uso del prodotto', da: 4, fino: 9 },
+  { titolo: 'Prezzi e accesso', da: 9, fino: 11 },
+  { titolo: 'Google Play e attivazione', da: 11, fino: FUNNEL.length },
+];
 
 // ---- Stato servizi (solo segnali azionabili) ----
 type Stato = 'ok' | 'warn' | 'ko';
@@ -116,7 +136,7 @@ const servizi: Array<{ nome: string; stato: Stato; testo: string; link?: string 
     stato: !ultimoEvento ? 'warn' : ultimoEvento.esito === 'errore' ? 'ko' : 'ok',
     testo: ultimoOk
       ? `ultima analisi riuscita ${quando(ultimoOk.ts)}${erroriPeriodo ? ` · ${erroriPeriodo} errori in ${GIORNI}gg` : ''}`
-      : 'nessuna richiesta registrata',
+      : stats ? 'nessuna richiesta registrata' : 'registro non disponibile',
   },
   {
     nome: 'Pagamenti PayPal',
@@ -124,8 +144,8 @@ const servizi: Array<{ nome: string; stato: Stato; testo: string; link?: string 
     testo: !checkoutPP
       ? 'stato checkout non leggibile'
       : checkoutPP.nonCompletati > 0
-        ? `${checkoutPP.nonCompletati} checkout mai completati`
-        : `${checkoutPP.avviati} checkout in 45gg, nessuno bloccato`,
+        ? `${checkoutPP.nonCompletati} ordini scaduti senza completamento registrato`
+        : `${checkoutPP.avviati} ordini registrati · nessuno scaduto senza completamento`,
     link: '/admin/diag',
   },
   {
@@ -136,7 +156,7 @@ const servizi: Array<{ nome: string; stato: Stato; testo: string; link?: string 
   },
   {
     nome: 'Dati Play',
-    stato: usoApp.errore ? 'ko' : playVecchio ? 'warn' : 'ok',
+    stato: usoApp.errore ? 'ko' : !datiPlayPresenti || playVecchio ? 'warn' : 'ok',
     testo: usoApp.errore
       ? 'bucket non leggibile'
       : usoApp.ultimoGiorno
@@ -162,33 +182,68 @@ const generata = new Date().toLocaleString('it-IT', {
   timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit',
 });
 ---
-<BaseLayout title="Dashboard Admin — Sherlock" description="Statistiche d'uso e abbonamenti">
-  <main class="notranslate px-5 py-10 max-w-6xl mx-auto" translate="no">
-    <header class="flex flex-wrap items-end justify-between gap-3 mb-6">
+<BaseLayout title="Dashboard Admin — Sherlock" description="Statistiche d'uso e abbonamenti" noindex>
+  <div class="workspace notranslate px-5 py-8 max-w-6xl mx-auto" translate="no">
+    <header class="command">
       <div>
-        <h1 class="text-3xl font-extrabold text-white">Dashboard <span class="text-gold-400">Sherlock</span></h1>
-        <p class="text-navy-400 text-xs mt-1">
-          {adminEmail} · generata {generata} · ultimi {GIORNI} giorni
-        </p>
+        <span class="overline">Sherlock · Area amministrativa</span>
+        <h1>Quadro di controllo</h1>
+        <p>Generato {generata} · ora di Roma{adminEmail && ` · ${adminEmail}`}</p>
       </div>
-      <nav class="text-xs text-navy-300 flex gap-3">
-        <a href="/admin?refresh=1" class="underline hover:text-gold-300">aggiorna dati esterni</a>
-        <a href="/admin/diag" class="underline hover:text-gold-300">diag</a>
-        <a href="/admin/play-diag" class="underline hover:text-gold-300">play diag</a>
-        <a href="/api/auth/logout" class="underline hover:text-gold-300">esci</a>
+      <nav aria-label="Strumenti amministrativi">
+        <a href="/admin?refresh=1" class="refresh">Aggiorna dati esterni</a>
+        <a href="/admin/diag">Diagnostica</a>
+        <a href="/admin/play-diag">Google Play</a>
+        <a href="/api/auth/logout">Esci</a>
       </nav>
     </header>
 
+    <nav class="jump" aria-label="Sezioni della dashboard">
+      <a href="#ricavi">Pagamenti</a><a href="#attivita">Attività</a><a href="#percorso">Percorso</a><a href="#registri">Registri tecnici</a>
+    </nav>
+
+    <section class="commerce" id="ricavi" aria-labelledby="ricavi-title">
+      <div class="commerce-head">
+        <div><p class="overline">Priorità · Monetizzazione</p><h2 id="ricavi-title">Pagamenti e ricavi</h2></div>
+        <a href="/admin/diag">Apri diagnostica pagamenti →</a>
+      </div>
+      <div class="commerce-grid">
+        <div class="commerce-card">
+          <h3>Acquisti classificati reali</h3>
+          <strong data-kpi="real">{abb ? fmtNum(abb.reali) : '—'}</strong>
+          <p>{abb ? `Storico registrato · ${fmtNum(abb.attiviReali)} accessi reali attivi. Esclusi test, amministratore e acquisti non validi.` : 'Archivio non disponibile; nessun valore verificabile.'}</p>
+        </div>
+        <div class="commerce-card">
+          <h3>Valore dei piani registrati</h3>
+          <strong>{abb ? fmtEuro(abb.ricavoEuroCent) : '—'}</strong>
+          <p>Somma dei prezzi a listino dei record reali. Non è il saldo né un incasso riconciliato.</p>
+        </div>
+        <div class="commerce-card">
+          <h3>Ordini PayPal scaduti</h3>
+          <strong data-kpi="paypal-expired">{checkoutPP ? fmtNum(checkoutPP.nonCompletati) : '—'}</strong>
+          <p>{checkoutPP ? 'Non completati nel registro. Un ordine scaduto non prova un rifiuto o un addebito.' : 'Fonte non disponibile; nessun valore verificabile.'}</p>
+        </div>
+      </div>
+      {checkoutPP && (
+        <p class="commerce-note">PayPal · registri conservati fino a 45 giorni: <b>{fmtNum(checkoutPP.avviati)}</b> avviati · <b>{fmtNum(checkoutPP.completati)}</b> completati · <b>{fmtNum(checkoutPP.inCorso)}</b> in corso. Controlla il rendiconto del gestore prima di trarre conclusioni.</p>
+      )}
+      {ultimiReali.length > 0 ? (
+        <div class="real-records"><h3>Ultimi acquisti reali registrati</h3><ul>
+          {ultimiReali.map((r) => <li><span>{fmtGiorno(r.dataEmissione)} · {r.piano}</span><b>{r.fonte === 'play' ? 'Google Play' : 'PayPal'}</b></li>)}
+        </ul></div>
+      ) : <p class="commerce-note"><b>{abb ? 'Nessun acquisto classificato reale nel registro.' : 'Registro acquisti non disponibile.'}</b></p>}
+    </section>
+
     {/* ===== STATO SERVIZI ===== */}
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 mb-6">
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 mb-6" aria-label="Stato dei servizi">
       {servizi.map((s) => {
         const corpo = (
           <>
             <div class="flex items-center gap-2">
               <span class={`w-2 h-2 rounded-full ${statoDot[s.stato]}`}></span>
-              <span class="text-xs font-bold text-white">{s.nome}</span>
+              <span class="text-sm font-bold text-white">{s.nome}</span>
             </div>
-            <div class="text-[11px] text-navy-300 mt-1 leading-snug">{s.testo}</div>
+            <div class="text-xs text-navy-200 mt-1 leading-snug"><span class="sr-only">{s.stato === 'ok' ? 'Regolare: ' : s.stato === 'warn' ? 'Da verificare: ' : 'Attenzione: '}</span>{s.testo}</div>
           </>
         );
         return s.link
@@ -201,57 +256,58 @@ const generata = new Date().toLocaleString('it-IT', {
       <div class="mb-6 rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-200">
         ⚠️ Ultimo checkout non completato: piano <span class="font-mono">{checkoutPP.ultimoNonCompletato.piano}</span>,
         ordine <span class="font-mono">{checkoutPP.ultimoNonCompletato.orderId}</span>, {fmtData(checkoutPP.ultimoNonCompletato.createdAt)}.
-        Verifica su PayPal se il cliente ha pagato: in quel caso contattalo.
+        Verifica lo stato nel conto PayPal: il registro interno non prova un addebito.
       </div>
     )}
 
-    {/* ===== KPI ===== */}
+    <h2 class="section-title" id="attivita">Attività del prodotto</h2>
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
       <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
-        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Visitatori</div>
+        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Utenti rilevati da GA4</div>
         <div class="text-3xl font-extrabold text-white mt-1">{ga ? fmtNum(ga.utentiPeriodo) : '—'}</div>
-        <div class="text-[11px] text-navy-400 mt-1">{ga ? `${fmtNum(ga.utentiOggi)} oggi · ${fmtNum(ga.sessioniPeriodo)} sessioni` : 'GA4 non disponibile'}</div>
+        <div class="text-[11px] text-navy-400 mt-1">{ga ? `Da ${GIORNI} giorni fa a oggi · ${fmtNum(ga.sessioniPeriodo)} sessioni` : 'GA4 non disponibile'}</div>
       </div>
       <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
         <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Installazioni app</div>
-        <div class="text-3xl font-extrabold text-white mt-1">{usoApp.errore ? '—' : `+${fmtNum(nuove28)}`}</div>
+        <div class="text-3xl font-extrabold text-white mt-1">{!datiPlayPresenti ? '—' : `+${fmtNum(nuove28)}`}</div>
         <div class="text-[11px] text-navy-400 mt-1">
-          {usoApp.errore ? 'dati Play non leggibili' : `${fmtNum(disinstall28)} disinstallazioni · 28gg Play`}
+          {!datiPlayPresenti ? 'Nessun dato Play leggibile' : `${fmtNum(disinstall28)} disinstallazioni · ${installs.length} giorni rilevati`}
         </div>
       </div>
       <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
-        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Analisi polizze</div>
-        <div class="text-3xl font-extrabold text-white mt-1">{fmtNum(analisiPeriodo)}</div>
-        <div class="text-[11px] text-navy-400 mt-1">{fmtNum(letterePeriodo)} lettere · {fmtNum(stats.analisiTotali)} analisi da sempre</div>
+        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Richieste di analisi</div>
+        <div class="text-3xl font-extrabold text-white mt-1">{stats ? fmtNum(analisiPeriodo) : '—'}</div>
+        <div class="text-[11px] text-navy-400 mt-1">{stats ? `${GIORNI} giorni · ${fmtNum(letterePeriodo)} richieste di lettera` : 'Registro AI non disponibile'}</div>
       </div>
       <div class="rounded-xl border border-gold-400/40 bg-navy-900 p-4">
-        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Abbonati paganti</div>
-        <div class="text-3xl font-extrabold text-gold-400 mt-1">{abb.attiviReali}</div>
-        <div class="text-[11px] text-navy-400 mt-1">ricavo totale {fmtEuro(abb.ricavoEuroCent)} · founder {founderVenduti}/{FOUNDER_MAX}</div>
+        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Accessi reali attivi</div>
+        <div class="text-3xl font-extrabold text-gold-400 mt-1">{abb ? fmtNum(abb.attiviReali) : '—'}</div>
+        <div class="text-[11px] text-navy-400 mt-1">Situazione attuale · founder {founderVenduti ?? '—'}/{FOUNDER_MAX}</div>
       </div>
     </section>
 
     {/* ===== ANDAMENTO ===== */}
     <section class="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-6">
       <BarreGiornaliere
-        titolo="Analisi + lettere al giorno"
-        totale={fmtNum(analisiPeriodo + letterePeriodo)}
-        serie={stats.perGiorno.map((g) => ({
+        titolo="Richieste AI giornaliere · 30 giorni"
+        totale={stats ? fmtNum(analisiPeriodo + letterePeriodo) : '—'}
+        vuoto="Registro AI non disponibile."
+        serie={(stats?.perGiorno ?? []).map((g) => ({
           giorno: g.giorno,
           valore: g.analisi + g.lettere,
           dettaglio: `${g.analisi} analisi, ${g.lettere} lettere${g.errori ? `, ${g.errori} errori` : ''}`,
         }))}
       />
       <BarreGiornaliere
-        titolo="Visitatori al giorno (GA4)"
+        titolo="Utenti GA4 al giorno"
         totale={ga ? fmtNum(ga.utentiPeriodo) : '—'}
         colore="from-sky-500 to-sky-300"
         serie={ga ? ga.serieUtenti.map((g) => ({ giorno: g.giorno, valore: g.utenti, dettaglio: `${g.utenti} utenti, ${g.pageviews} pagine` })) : []}
         vuoto={gaErr ?? 'Nessun dato.'}
       />
       <BarreGiornaliere
-        titolo="Nuove installazioni al giorno (Play)"
-        totale={usoApp.errore ? '—' : `+${fmtNum(nuove28)}`}
+        titolo="Installazioni Play al giorno"
+        totale={!datiPlayPresenti ? '—' : `+${fmtNum(nuove28)}`}
         colore="from-emerald-500 to-emerald-300"
         serie={installs.map((r) => ({ giorno: r.giorno, valore: r.nuove, dettaglio: `+${r.nuove} / −${r.disinstall}` }))}
         vuoto={usoApp.errore ?? 'Nessun CSV Play disponibile.'}
@@ -297,52 +353,44 @@ const generata = new Date().toLocaleString('it-IT', {
           </div>
         ) : (
           <div class="text-[11px] text-navy-400 leading-relaxed">
-            Play non pubblica crash/ANR: gli utenti attivi sono sotto la soglia minima di Google.
-            Non è un errore; i dati compariranno da soli quando l'uso crescerà.
+            Metriche non disponibili nel report: la fonte può non fornire dati sufficienti. Non equivale a zero crash.
           </div>
         )}
       </div>
     </section>
 
-    {/* ===== FUNNEL ===== */}
-    <section class="mb-6">
-      <div class="text-xs uppercase tracking-widest text-navy-400 font-bold mb-2">Imbuto verso l'acquisto ({GIORNI_FUNNEL} giorni, GA4)</div>
-      <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
-        {'errore' in funnel ? (
-          <div class="text-[11px] text-amber-200">{funnel.errore}</div>
-        ) : (() => {
-          const base = Math.max(1, funnel.passi[0]?.utenti ?? 1);
-          return (
-            <>
-              <div class="space-y-1.5">
-                {funnel.passi.map((p, i) => (
-                  <div class="grid grid-cols-[minmax(0,14rem)_1fr_5rem] gap-3 items-center text-xs">
-                    <span class="text-navy-200 truncate">{FUNNEL[i][1]}</span>
-                    <div class="h-2 bg-navy-800 rounded-full overflow-hidden">
-                      <div class="h-full bg-gradient-to-r from-gold-500 to-gold-300" style={`width:${Math.min(100, (p.utenti / base) * 100)}%`}></div>
-                    </div>
-                    <span class="text-right font-mono text-white">{fmtNum(p.utenti)} <span class="text-navy-500">ut.</span></span>
-                  </div>
-                ))}
-              </div>
-              {funnel.dettaglioErrori.length > 0 && (
-                <div class="mt-3 text-[11px] text-navy-400">
-                  Motivi errore: {funnel.dettaglioErrori.map((d) => `${d.evento}=${d.motivo || 'n/d'} (${d.eventi})`).join(' · ')}
-                </div>
-              )}
-            </>
-          );
-        })()}
-      </div>
+    <section id="percorso" class="mb-8" aria-labelledby="percorso-title">
+      <h2 class="section-title" id="percorso-title">Percorso osservato</h2>
+      <p class="section-note">GA4 · da {GIORNI_FUNNEL} giorni fa a oggi. Utenti distinti per singolo evento, non una coorte: non sommare i valori o interpretarli come tassi di conversione.</p>
+      {'errore' in funnel ? (
+        <p class="funnel-group">Dati GA4 non disponibili per questo periodo.</p>
+      ) : (
+        <div class="funnel-grid">
+          {sezioniEventi.map((gruppo) => (
+            <section class="funnel-group">
+              <h3>{gruppo.titolo}</h3>
+              <dl>{FUNNEL.slice(gruppo.da, gruppo.fino).map(([nome, etichetta]) => {
+                const passo = funnel.passi.find(p => p.evento === nome);
+                const misurato = Boolean(passo && passo.eventi > 0);
+                return <div><dt>{etichetta}</dt><dd>{misurato && passo ? <><b>{fmtNum(passo.utenti)}</b> utenti <small>· {fmtNum(passo.eventi)} eventi</small></> : '— Nessun evento osservato'}</dd></div>;
+              })}</dl>
+            </section>
+          ))}
+        </div>
+      )}
+      {!('errore' in funnel) && <p class="section-note">Un trattino indica che GA4 non ha restituito eventi. Può dipendere da assenza di attività, eventi non ancora raccolti o consenso; non è uno zero verificato.</p>}
+      {!('errore' in funnel) && funnel.dettaglioErrori.length > 0 && (
+        <details class="funnel-group"><summary>Motivi degli errori registrati</summary><ul class="reasons">{funnel.dettaglioErrori.map((d) => <li>{FUNNEL.find(([e]) => e === d.evento)?.[1] ?? d.evento}: {d.motivo || 'n/d'} · {d.eventi}</li>)}</ul></details>
+      )}
     </section>
 
-    {/* ===== ABBONATI ===== */}
+    <h2 class="section-title" id="registri">Registri tecnici</h2>
     <section class="mb-6">
       <div class="flex items-baseline justify-between mb-2">
-        <div class="text-xs uppercase tracking-widest text-navy-400 font-bold">Abbonamenti ({abb.totali})</div>
-        {altriRecord > 0 && <div class="text-[10px] text-navy-500">{altriRecord} di test / amministratore, esclusi da ricavi e conteggi</div>}
+        <div class="text-xs uppercase tracking-widest text-navy-400 font-bold">Abbonamenti ({abb?.totali ?? '—'})</div>
+        {altriRecord > 0 && <div class="text-[10px] text-navy-500">{altriRecord} non reali (test, rimborsi, incompleti o amministratore), esclusi dai KPI reali</div>}
       </div>
-      <div class="rounded-xl border border-navy-700 bg-navy-900 overflow-x-auto">
+      <div class="rounded-xl border border-navy-700 bg-navy-900 overflow-x-auto" tabindex="0" role="region" aria-label="Tabella scorrevole">
         <table class="w-full text-xs">
           <thead>
             <tr class="text-navy-400 uppercase tracking-widest text-[10px] border-b border-navy-800">
@@ -355,8 +403,8 @@ const generata = new Date().toLocaleString('it-IT', {
             </tr>
           </thead>
           <tbody>
-            {abb.records.length === 0 ? (
-              <tr><td colspan="6" class="p-6 text-center text-navy-400">Nessun abbonamento.</td></tr>
+            {!abb?.records.length ? (
+              <tr><td colspan="6" class="p-6 text-center text-navy-400">{abb ? 'Nessun abbonamento.' : 'Registro abbonamenti non disponibile.'}</td></tr>
             ) : abb.records.map((r) => {
               const attivo = new Date(r.dataScadenza) > new Date();
               const reale = r.commercialStatus === 'reale';
@@ -385,10 +433,10 @@ const generata = new Date().toLocaleString('it-IT', {
       <div class="flex items-baseline justify-between mb-2">
         <div class="text-xs uppercase tracking-widest text-navy-400 font-bold">Ultime richieste AI</div>
         <div class="text-[10px] text-navy-500">
-          da sempre: {fmtNum(stats.analisiTotali)} analisi · {fmtNum(stats.lettereTotali)} lettere · {fmtNum(stats.erroriTotali)} errori · {fmtNum(stats.bloccatiTotali)} bloccate
+          {stats ? `Da sempre: ${fmtNum(stats.analisiTotali)} analisi · ${fmtNum(stats.lettereTotali)} lettere · ${fmtNum(stats.erroriTotali)} errori · ${fmtNum(stats.bloccatiTotali)} bloccate` : 'Registro AI non disponibile'}
         </div>
       </div>
-      <div class="rounded-xl border border-navy-700 bg-navy-900 overflow-x-auto">
+      <div class="rounded-xl border border-navy-700 bg-navy-900 overflow-x-auto" tabindex="0" role="region" aria-label="Tabella scorrevole">
         <table class="w-full text-xs">
           <thead>
             <tr class="text-navy-400 uppercase tracking-widest text-[10px] border-b border-navy-800">
@@ -402,7 +450,7 @@ const generata = new Date().toLocaleString('it-IT', {
           </thead>
           <tbody>
             {eventi.length === 0 ? (
-              <tr><td colspan="6" class="p-6 text-center text-navy-400">Nessuna richiesta registrata.</td></tr>
+              <tr><td colspan="6" class="p-6 text-center text-navy-400">{stats ? 'Nessuna richiesta registrata.' : 'Registro non disponibile.'}</td></tr>
             ) : eventi.map((e) => {
               const colore = e.esito === 'ok'
                 ? 'bg-emerald-500/15 text-emerald-300'
@@ -423,5 +471,46 @@ const generata = new Date().toLocaleString('it-IT', {
         </table>
       </div>
     </section>
-  </main>
+  </div>
 </BaseLayout>
+
+<style>
+.workspace{--forest:#122b25;--green:#1f5147;--paper:#faf7ef;--brass:#b88442}
+.command{padding:clamp(1.05rem,3vw,2rem);background:var(--forest);border:1px solid #477469;border-radius:1.15rem;display:flex;justify-content:space-between;align-items:end;gap:1.2rem;flex-wrap:wrap}
+.overline{display:block;color:#e4bd7a;font-size:.73rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:0 0 .45rem}
+.command h1{font-size:clamp(2rem,4vw,3.35rem);font-weight:850;letter-spacing:-.05em;line-height:1.05;color:#fff;margin:0}
+.command p{margin:.65rem 0 0;color:#d4e5db;font-size:.875rem;overflow-wrap:anywhere}
+.command nav,.jump{display:flex;gap:.45rem;flex-wrap:wrap}
+.command a,.jump a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .8rem;border:1px solid #477469;border-radius:.65rem;color:#e8f4eb;font-size:.87rem;font-weight:650}
+.command a.refresh{background:#e8c486;border-color:#e8c486;color:var(--forest)}
+.jump{margin:.7rem 0 1.1rem}
+.jump a{background:#122b25}
+.workspace :is(a,summary,[tabindex]):focus-visible{outline:2px solid #f1c47b;outline-offset:3px}
+.workspace [id]{scroll-margin-top:1rem}
+.commerce{padding:clamp(1rem,3vw,1.35rem);background:var(--paper);border:1px solid var(--brass);color:var(--forest);border-radius:1.15rem;margin-bottom:1.3rem}
+.commerce .overline{color:#754918}
+.commerce-head{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:end;margin-bottom:.8rem}
+.commerce-head h2,.section-title{font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0}
+.commerce-head a{color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+.commerce a:focus-visible{outline-color:var(--green)}
+.commerce-grid,.funnel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}
+.commerce-card{padding:.75rem;border-radius:.65rem;border:1px solid #ccc9b8;background:#fffdf7}
+.commerce-card h3,.real-records h3{margin:0;font-size:.95rem;font-weight:800}
+.commerce-card strong{display:block;font-size:clamp(1.5rem,3vw,2.4rem);font-variant-numeric:tabular-nums;line-height:1.16;margin:.3rem 0}
+.commerce-card p,.commerce-note{font-size:.87rem;color:#294a41;line-height:1.45;margin:0}
+.commerce-note{margin-top:.65rem}
+.real-records{margin-top:.8rem;padding-top:.7rem;border-top:1px solid #ccc9b8}
+.real-records ul,.reasons{list-style:none;padding:0;margin:.35rem 0 0}
+.real-records li{display:flex;justify-content:space-between;gap:.5rem;font-size:.87rem;padding:.2rem 0}
+.section-title{color:#fff;margin-bottom:.7rem}
+.section-note{font-size:.9rem;color:#d4e5db;margin:.55rem 0 .75rem;line-height:1.5}
+.funnel-group{background:var(--forest);border:1px solid #477469;border-radius:.85rem;padding:.85rem;color:#f4f8f4;min-width:0}
+.funnel-group h3{font-size:1rem;color:#eed19c;margin:0 0 .4rem;font-weight:800}
+.funnel-group dl{margin:0}
+.funnel-group dl div{border-top:1px solid #385d53;padding:.45rem 0;font-size:.875rem;line-height:1.45}
+.funnel-group dt{font-weight:700}
+.funnel-group dd{margin:0;color:#d4e5db}
+.funnel-group small{font-size:.82rem}
+.funnel-group summary{cursor:pointer;min-height:36px;font-weight:780}
+.funnel-group .reasons{font-size:.86rem;overflow-wrap:anywhere}
+</style>
