@@ -425,7 +425,10 @@ const jsonLd = [
       });
       const data = await r.json();
       if (!r.ok || !data.approveUrl) throw new Error(data.error ?? 'Errore inatteso');
-      sessionStorage.setItem('sherlock_pending', JSON.stringify({ piano, email, orderId: data.orderId }));
+      // Storage is best-effort; the return URL carries the order token.
+      // A browser privacy policy must not prevent the PayPal redirect.
+      try { sessionStorage.setItem('sherlock_pending', JSON.stringify({ piano, email, orderId: data.orderId })); }
+      catch { /* Continue without session storage. */ }
       window.location.href = data.approveUrl;
     } catch (e: any) {
       err.textContent = e?.message ?? 'Errore';
