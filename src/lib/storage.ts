@@ -326,6 +326,10 @@ export type PayPalProcessingStats = {
   completed: number;
   failed: number;
   withCaptureId: number;
+  completedWithCaptureId: number;
+  completedWithoutCode: number;
+  completedWithoutEmail: number;
+  captureIdWithoutCode: number;
   stuckProcessing: number; // record processing con updatedAt > 10 min fa
   ultimoAggiornamento?: string; // ISO più recente tra tutti i record
   falliti: Array<{ orderId: string; errorReason?: string; plan?: string; updatedAt: string }>;
@@ -338,6 +342,10 @@ export async function contaPayPalProcessing(): Promise<PayPalProcessingStats> {
     completed: 0,
     failed: 0,
     withCaptureId: 0,
+    completedWithCaptureId: 0,
+    completedWithoutCode: 0,
+    completedWithoutEmail: 0,
+    captureIdWithoutCode: 0,
     stuckProcessing: 0,
     falliti: [],
   };
@@ -354,6 +362,12 @@ export async function contaPayPalProcessing(): Promise<PayPalProcessingStats> {
         stats.falliti.push({ orderId: rec.orderId, errorReason: rec.errorReason, plan: rec.plan, updatedAt: rec.updatedAt });
       }
       if (rec.captureId) stats.withCaptureId++;
+      if (rec.status === 'completed') {
+        if (rec.captureId) stats.completedWithCaptureId++;
+        if (!rec.codeSaved || !rec.code) stats.completedWithoutCode++;
+        if (!rec.emailSent) stats.completedWithoutEmail++;
+      }
+      if (rec.captureId && (!rec.codeSaved || !rec.code)) stats.captureIdWithoutCode++;
       if (rec.status === 'processing' && new Date(rec.updatedAt).getTime() < dieciMinFa) {
         stats.stuckProcessing++;
       }
@@ -394,6 +408,12 @@ export async function contaPayPalProcessing(): Promise<PayPalProcessingStats> {
         stats.falliti.push({ orderId: rec.orderId, errorReason: rec.errorReason, plan: rec.plan, updatedAt: rec.updatedAt });
       }
       if (rec.captureId) stats.withCaptureId++;
+      if (rec.status === 'completed') {
+        if (rec.captureId) stats.completedWithCaptureId++;
+        if (!rec.codeSaved || !rec.code) stats.completedWithoutCode++;
+        if (!rec.emailSent) stats.completedWithoutEmail++;
+      }
+      if (rec.captureId && (!rec.codeSaved || !rec.code)) stats.captureIdWithoutCode++;
       if (rec.status === 'processing' && new Date(rec.updatedAt).getTime() < dieciMinFa) {
         stats.stuckProcessing++;
       }
@@ -621,3 +641,4 @@ export async function leggiAbbonati(): Promise<SintesiAbbonati> {
     perStato,
   };
 }
+

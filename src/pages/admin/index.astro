@@ -8,6 +8,7 @@ import { leggiStabilitaApp, leggiUsoApp, invalidaCachePlay } from '../../lib/pla
 import { leggiAnalyticsProperty, leggiFunnel, invalidaCacheGa4 } from '../../lib/ga4-data';
 import { verificaAppLinks } from '../../lib/app-links-check';
 import { FOUNDER_MAX } from '../../lib/paypal';
+import { commercialChannels, observedEvent, summarizePlay } from '../../lib/admin-growth';
 
 // Finestra unica della dashboard. Con il traffico attuale (poche analisi a
 // settimana) 7 giorni mostravano quasi sempre tutto a zero.
@@ -45,7 +46,8 @@ const FUNNEL: Array<[string, string]> = [
   ['play_billing_user_dismissed', 'Pagamento annullato'],
   ['play_billing_error_ui', 'Errore pagamento'],
   ['play_billing_unavailable', 'Play Billing non disponibile'],
-  ['pro_activated', 'Pro attivato'],
+  ['play_billing_verified', 'Verifica Play osservata (GA4)'],
+  ['pro_activated', 'Pro attivato (canale non attribuito)'],
 ];
 const GIORNI_FUNNEL = 90;
 
@@ -61,7 +63,7 @@ const [stats, abb, eventi, stabRes, ga4, usoApp, appLinks, founderVenduti, check
   archivioConfigurato ? leggiUltimiEventi(20).catch(() => []) : [],
   leggiStabilitaApp().catch(() => null),
   leggiAnalyticsProperty('GA4_PROPERTY_ID_ADS', GIORNI),
-  leggiUsoApp(),
+  leggiUsoApp().catch(() => ({ installazioniPerGiorno: [], mau: null, acquisizioni28gg: 0, primeAperture28gg: null, ultimoGiorno: null, giorniRitardo: null, errore: 'report Play non disponibile' })),
   verificaAppLinks().catch(() => ({ ok: false, problemi: ['verifica non riuscita'], fingerprintsCount: 0 })),
   archivioConfigurato ? contaFounderVenduti().catch(() => null) : null,
   archivioConfigurato ? contaCheckoutPayPal().catch(() => null) : null,
@@ -111,9 +113,10 @@ const gaErr = 'errore' in ga4 ? ga4.errore : null;
 
 // ---- Play ----
 const installs = usoApp.installazioniPerGiorno;
-const datiPlayPresenti = !usoApp.errore && installs.length > 0;
-const nuove28 = installs.reduce((s, r) => s + r.nuove, 0);
-const disinstall28 = installs.reduce((s, r) => s + r.disinstall, 0);
+const playSummary = summarizePlay(installs, Boolean(usoApp.errore));
+const datiPlayPresenti = playSummary !== null;
+const nuove28 = playSummary?.installs ?? 0;
+const disinstall28 = playSummary?.removals ?? 0;
 const playVecchio = usoApp.giorniRitardo !== null && usoApp.giorniRitardo > 10;
 const stab = stabRes && stabRes.crashRate28gg !== null ? stabRes : null;
 
@@ -121,6 +124,45 @@ const stab = stabRes && stabRes.crashRate28gg !== null ? stabRes : null;
 const abbonatiReali = abb?.records.filter((r) => r.commercialStatus === 'reale') ?? [];
 const altriRecord = (abb?.totali ?? 0) - abbonatiReali.length;
 const ultimiReali = [...abbonatiReali].sort((a, b) => b.dataEmissione.localeCompare(a.dataEmissione)).slice(0, 5);
+// I record di commercio non provano il saldo del gestore né l'attivazione effettiva.
+const nowMs = Date.now();
+const channels = commercialChannels(abb?.records ?? null, nowMs);
+const observed = (name: string) => observedEvent('errore' in funnel ? null : funnel.passi, name);
+const billingEvents = [
+  { key: 'play_billing_initiated', title: 'Checkout Play avviato' },
+  { key: 'play_billing_email_required', title: 'Email richiesta al pagamento' },
+  { key: 'play_billing_user_dismissed', title: 'Pagamento annullato' },
+  { key: 'play_billing_error_ui', title: 'Errore Billing' },
+  { key: 'play_billing_unavailable', title: 'Billing non disponibile' },
+  { key: 'play_billing_verified', title: 'Verifica Play osservata' },
+].map(({ key, title }) => ({ key, title, observed: observed(key) }));
+const verifiedPlay = channels?.play;
+const nextAction = !playSummary || playVecchio
+  ? {title: 'Verifica la misura Play', text: 'Prima di valutare acquisizione, verifica disponibilità e aggiornamento dei report.'}
+  : observed('play_billing_error_ui') || observed('play_billing_unavailable') || observed('play_billing_email_required')
+    ? {title: 'Collega gli errori alla schermata di pagamento', text: 'Controlla i motivi registrati e riproduci il percorso Billing con un test autorizzato; non effettuare acquisti reali.'}
+    : !verifiedPlay
+      ? {title: 'Verifica l’archivio commerciale', text: 'La fonte dei codici non è disponibile; non concludere che le vendite siano zero.'}
+      : verifiedPlay.last30Days > 0
+        ? {title: 'Riconcilia acquisto e utilizzo', text: 'Confronta i record Play con il rendiconto del gestore e verifica l’uso effettivo del codice; i record non equivalgono a incassi.'}
+        : {title: 'Testa la prima analisi e la scelta Pro', text: 'Verifica che i nuovi utenti trovino il risultato, il valore di Pro e il percorso Play Billing. I dati osservati non dimostrano la causa delle disinstallazioni.'};
+const snapshot = {
+  schema: 'sherlock-admin-aggregates-v1',
+  generatedAt: new Date(nowMs).toISOString(),
+  product: 'Android app (it.sherlock.polizze), web/PWA separately',
+  play: playSummary,
+  playDataLagDays: usoApp.giorniRitardo,
+  ga4Mixed30DaysAgoToToday: ga ? { users: ga.utentiPeriodo, sessions: ga.sessioniPeriodo } : null,
+  observedBilling90DaysAgoToToday: Object.fromEntries(billingEvents.map(e => [e.key, e.observed])),
+  observedActivationAllChannels90DaysAgoToToday: observed('pro_activated'),
+  commerceRecords: channels,
+  commercialRecordsListValueEuroCents: abb?.ricavoEuroCent ?? null,
+  paypalCheckoutRegistered45Days: checkoutPP ? { started: checkoutPP.avviati, completed: checkoutPP.completati, pending: checkoutPP.inCorso, expired: checkoutPP.nonCompletati } : null,
+  providerReconciledRevenueEuroCents: null,
+  backendRequests30Days: stats ? { analyses: analisiPeriodo, letters: letterePeriodo, errors: erroriPeriodo } : null,
+  notes: 'null = non disponibile o evento non osservato; dati GA4 indipendenti, non coorte; record non equivalgono a incassi o utilizzi.',
+};
+const snapshotHref = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(snapshot, null, 2));
 const sezioniEventi = [
   { titolo: 'Scoperta', da: 0, fino: 4 },
   { titolo: 'Uso del prodotto', da: 4, fino: 9 },
@@ -192,6 +234,7 @@ const generata = new Date().toLocaleString('it-IT', {
       </div>
       <nav aria-label="Strumenti amministrativi">
         <a href="/admin?refresh=1" class="refresh">Aggiorna dati esterni</a>
+        <a href={snapshotHref} download={`sherlock-indicatori-${new Date(nowMs).toISOString().slice(0,10)}.json`}>Esporta indicatori anonimi</a>
         <a href="/admin/diag">Diagnostica</a>
         <a href="/admin/play-diag">Google Play</a>
         <a href="/api/auth/logout">Esci</a>
@@ -199,8 +242,26 @@ const generata = new Date().toLocaleString('it-IT', {
     </header>
 
     <nav class="jump" aria-label="Sezioni della dashboard">
-      <a href="#ricavi">Pagamenti</a><a href="#attivita">Attività</a><a href="#percorso">Percorso</a><a href="#registri">Registri tecnici</a>
+      <a href="#android">Android</a><a href="#ricavi">Pagamenti</a><a href="#attivita">Attività</a><a href="#percorso">Percorso</a><a href="#registri">Registri tecnici</a>
     </nav>
+
+    <section id="android" class="android-panel" aria-labelledby="android-title">
+      <div class="commerce-head">
+        <div><p class="overline">Prodotto principale · Android</p><h2 id="android-title">Da installazione ad acquisto</h2></div>
+        <a href="/admin/play-diag">Report Google Play →</a>
+      </div>
+      <p class="section-note">{playSummary ? `Play · ${fmtGiorno(playSummary.firstDay)}–${fmtGiorno(playSummary.lastDay)} · ${playSummary.daysReported} date rilevate${usoApp.giorniRitardo !== null ? ` · ritardo ${usoApp.giorniRitardo} gg` : ''}` : 'Report installazioni non disponibile.'}</p>
+      <div class="android-kpis">
+        <div><span>Nuove installazioni Play</span><strong>{playSummary ? fmtNum(playSummary.installs) : 'ND'}</strong></div>
+        <div><span>Disinstallazioni Play</span><strong>{playSummary ? fmtNum(playSummary.removals) : 'ND'}</strong></div>
+        <div><span>Differenza installazioni − disinstallazioni</span><strong class={playSummary && playSummary.difference < 0 ? 'negative' : ''}>{playSummary ? `${playSummary.difference > 0 ? '+' : ''}${fmtNum(playSummary.difference)}` : 'ND'}</strong><small>Non è la retention di una coorte.</small></div>
+        <div><span>Record reali Play · ultimi 30 giorni</span><strong>{verifiedPlay ? fmtNum(verifiedPlay.last30Days) : 'ND'}</strong><small>Registro interno, non incasso.</small></div>
+      </div>
+      <div class="android-decision"><div><h3>Prossima azione</h3><strong>{nextAction.title}</strong><p>{nextAction.text}</p></div><a href="/admin/diag">Diagnostica tecnica →</a></div>
+      <h3 class="android-subtitle">Segnali Billing · GA4 da 90 giorni fa a oggi</h3>
+      <dl class="billing-signals">{billingEvents.map((e) => <div><dt>{e.title}</dt><dd>{e.observed ? <><b>{fmtNum(e.observed.users)}</b> utenti <small>· {fmtNum(e.observed.events)} eventi</small></> : 'ND · non osservato'}</dd></div>)}</dl>
+      <p class="section-note">Eventi indipendenti, non una coorte; consenso e copertura possono limitare le misure. Pro attivato (tutti i canali, origine non separata): {observed('pro_activated') ? fmtNum(observed('pro_activated')!.users) + ' utenti osservati' : 'ND'}. La retention e gli incassi riconciliati non sono disponibili qui.</p>
+    </section>
 
     <section class="commerce" id="ricavi" aria-labelledby="ricavi-title">
       <div class="commerce-head">
@@ -224,12 +285,23 @@ const generata = new Date().toLocaleString('it-IT', {
           <p>{checkoutPP ? 'Non completati nel registro. Un ordine scaduto non prova un rifiuto o un addebito.' : 'Fonte non disponibile; nessun valore verificabile.'}</p>
         </div>
       </div>
+      <h3 class="channel-title">Record commerciali reali per canale</h3>
+      {channels ? (
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Record commerciali per canale">
+          <table class="channel-table"><thead><tr><th>Canale</th><th>Storico</th><th>Ultimi 30 gg</th><th>Non scaduti / non consumati</th></tr></thead><tbody>
+            {([['play', 'Google Play · Android'], ['paypal', 'PayPal · web / cross-platform'], ['unknown', 'Origine non attestata']] as const).map(([k, label]) => (
+              <tr><th scope="row">{label}</th><td>{fmtNum(channels[k].records)}</td><td>{fmtNum(channels[k].last30Days)}</td><td>{fmtNum(channels[k].usableByRecord)}</td></tr>
+            ))}
+          </tbody></table>
+        </div>
+      ) : <p class="commerce-note">ND · registro commerciale non disponibile.</p>}
+      <p class="commerce-note">I conteggi sono record classificati reali, non ordini deduplicati, saldo o attivazioni. I valori economici di Play e PayPal richiedono riconciliazione con i rispettivi gestori.</p>
       {checkoutPP && (
         <p class="commerce-note">PayPal · registri conservati fino a 45 giorni: <b>{fmtNum(checkoutPP.avviati)}</b> avviati · <b>{fmtNum(checkoutPP.completati)}</b> completati · <b>{fmtNum(checkoutPP.inCorso)}</b> in corso. Controlla il rendiconto del gestore prima di trarre conclusioni.</p>
       )}
       {ultimiReali.length > 0 ? (
         <div class="real-records"><h3>Ultimi acquisti reali registrati</h3><ul>
-          {ultimiReali.map((r) => <li><span>{fmtGiorno(r.dataEmissione)} · {r.piano}</span><b>{r.fonte === 'play' ? 'Google Play' : 'PayPal'}</b></li>)}
+          {ultimiReali.map((r) => <li><span>{fmtGiorno(r.dataEmissione)} · {r.piano}</span><b>{r.fonte === 'play' ? 'Google Play' : r.fonte === 'paypal' || r.paypalOrderId ? 'PayPal' : 'Origine ND'}</b></li>)}
         </ul></div>
       ) : <p class="commerce-note"><b>{abb ? 'Nessun acquisto classificato reale nel registro.' : 'Registro acquisti non disponibile.'}</b></p>}
     </section>
@@ -263,7 +335,7 @@ const generata = new Date().toLocaleString('it-IT', {
     <h2 class="section-title" id="attivita">Attività del prodotto</h2>
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
       <div class="rounded-xl border border-navy-700 bg-navy-900 p-4">
-        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Utenti rilevati da GA4</div>
+        <div class="text-[10px] uppercase tracking-widest text-navy-400 font-bold">Utenti GA4 · tutti i canali</div>
         <div class="text-3xl font-extrabold text-white mt-1">{ga ? fmtNum(ga.utentiPeriodo) : '—'}</div>
         <div class="text-[11px] text-navy-400 mt-1">{ga ? `Da ${GIORNI} giorni fa a oggi · ${fmtNum(ga.sessioniPeriodo)} sessioni` : 'GA4 non disponibile'}</div>
       </div>
@@ -324,7 +396,7 @@ const generata = new Date().toLocaleString('it-IT', {
           <ul class="space-y-1 text-xs font-mono">
             {ga.topPagine.map((p) => (
               <li class="flex justify-between gap-3">
-                <span class="text-navy-200 truncate">{p.path === '(not set)' ? '(app Android)' : p.path || '/'}</span>
+                <span class="text-navy-200 truncate">{p.path === '(not set)' ? '(percorso ND)' : p.path || '/'}</span>
                 <span class="text-white">{fmtNum(p.views)}</span>
               </li>
             ))}
@@ -385,6 +457,7 @@ const generata = new Date().toLocaleString('it-IT', {
     </section>
 
     <h2 class="section-title" id="registri">Registri tecnici</h2>
+    <details class="record-details"><summary>Apri registri nominativi riservati</summary>
     <section class="mb-6">
       <div class="flex items-baseline justify-between mb-2">
         <div class="text-xs uppercase tracking-widest text-navy-400 font-bold">Abbonamenti ({abb?.totali ?? '—'})</div>
@@ -419,7 +492,7 @@ const generata = new Date().toLocaleString('it-IT', {
                   <td class={`p-3 ${attivo ? 'text-navy-300' : 'text-red-300'}`}>
                     {r.dataScadenza.startsWith('2099') || r.dataScadenza.startsWith('2100') ? 'a vita' : fmtGiorno(r.dataScadenza)}{!attivo && ' (scaduto)'}
                   </td>
-                  <td class="p-3 text-[10px] font-bold uppercase text-navy-300">{r.fonte === 'play' ? 'Play' : 'PayPal'}</td>
+                  <td class="p-3 text-[10px] font-bold uppercase text-navy-300">{r.fonte === 'play' ? 'Play' : r.fonte === 'paypal' || r.paypalOrderId ? 'PayPal' : 'ND'}</td>
                 </tr>
               );
             })}
@@ -471,6 +544,7 @@ const generata = new Date().toLocaleString('it-IT', {
         </table>
       </div>
     </section>
+    </details>
   </div>
 </BaseLayout>
 
@@ -513,4 +587,24 @@ const generata = new Date().toLocaleString('it-IT', {
 .funnel-group small{font-size:.82rem}
 .funnel-group summary{cursor:pointer;min-height:36px;font-weight:780}
 .funnel-group .reasons{font-size:.86rem;overflow-wrap:anywhere}
+
+.android-panel{border:1px solid #477469;background:#122b25;color:#f4f8f4;border-radius:1.15rem;padding:clamp(1rem,3vw,1.5rem);margin-bottom:1.3rem}
+.android-panel .commerce-head a,.android-panel .android-decision a{color:#eed19c}
+.android-panel .commerce-head h2{color:#fff}
+.android-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}
+.android-kpis>div{border:1px solid #477469;background:#1a3b31;border-radius:.75rem;padding:.8rem;min-width:0}
+.android-kpis span,.android-kpis small{display:block;color:#d4e5db;font-size:.81rem;line-height:1.4}
+.android-kpis strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:.35rem 0;color:#f5e1b5}
+.android-kpis strong.negative{color:#ffc7ad}
+.android-decision{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #b88442;border-radius:.8rem;padding:.9rem;margin:1rem 0;background:#203e34}
+.android-decision h3,.android-subtitle{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;color:#eed19c;font-weight:800;margin:0 0 .45rem}
+.android-decision strong{font-size:1.13rem}.android-decision p{font-size:.88rem;color:#d4e5db;margin:.25rem 0 0}
+.android-decision a{font-size:.88rem;font-weight:750;text-decoration:underline}
+.billing-signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:7px;margin:0}
+.billing-signals div{border-top:1px solid #477469;padding:.55rem .1rem}.billing-signals dt{font-size:.86rem;font-weight:700}
+.billing-signals dd{font-size:.85rem;color:#d4e5db;margin:.2rem 0 0}
+.channel-title{font-size:1rem;font-weight:800;margin:.9rem 0 .4rem}.table-scroll{overflow-x:auto;border:1px solid #ccc9b8;border-radius:.65rem;background:#fffdf7}
+.channel-table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:31rem}.channel-table th,.channel-table td{padding:.65rem;text-align:right;border-bottom:1px solid #e1ddd2}.channel-table th:first-child{text-align:left}.channel-table td{font-variant-numeric:tabular-nums}
+.record-details{border:1px solid #477469;border-radius:.8rem;padding:.8rem}.record-details summary{cursor:pointer;color:#eed19c;font-weight:700}.record-details[open] summary{margin-bottom:1.2rem}
 </style>
+
