@@ -5,7 +5,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import EvidenceDossier from '../components/EvidenceDossier.astro';
 
-const playStoreUrl = 'https://play.google.com/store/apps/details?id=it.sherlock.polizze';
 
 const jsonLd = [
   {
@@ -60,18 +59,18 @@ const jsonLd = [
       <div>
         <p class="text-xs uppercase tracking-widest font-extrabold text-gold-300 mb-4">Sherlock · Detective Polizze</p>
         <h1 class="text-4xl sm:text-5xl xl:text-[3.6rem] font-extrabold text-white tracking-tight leading-[1.03] mb-4">
-          La compagnia ha risposto.<br /><span class="text-gold-300">Quale pagina lo spiega?</span>
+          Prima di rispondere,<br /><span class="text-gold-300">trova la pagina che conta.</span>
         </h1>
         <p class="text-lg text-navy-100 mb-5 leading-relaxed">
-          Hai ricevuto un diniego o un’offerta poco chiara? Sherlock ti aiuta a trovare la clausola da controllare e a capire cosa manca prima di rispondere.
+          Hai ricevuto un diniego o un’offerta poco chiara? Organizza il tuo fascicolo e i riferimenti da verificare direttamente sul sito, senza installare nulla.
         </p>
-        <a href="#fascicolo-demo" data-dossier-track="evidence_demo_opened" class="inline-flex items-center bg-gold-400 text-navy-900 font-extrabold px-6 min-h-12 rounded-xl hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300">
-          Apri il fascicolo di prova <span aria-hidden="true" class="ml-2">↘</span>
+        <a href="/area-lavoro/" class="inline-flex items-center bg-gold-400 text-navy-900 font-extrabold px-6 min-h-12 rounded-xl hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300">
+          Apri l’area di lavoro gratuita <span aria-hidden="true" class="ml-2">→</span>
         </a>
-        <p class="mt-3 text-sm text-navy-200">Caso inventato. Non servono documenti, account o carta.</p>
+        <p class="mt-3 text-sm text-navy-200">Beta manuale: organizza appunti e riferimenti, senza caricare documenti, creare un account o pagare.</p>
         <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm">
-          <a href="/app/" data-track="hero_cta_polizza_click" class="text-emerald-300 font-bold underline underline-offset-4">Analizza i miei documenti</a>
-          <a href={playStoreUrl} target="_blank" rel="noopener" data-preserve-android="1" data-track="hero_cta_playstore_click" class="text-navy-100 underline underline-offset-4">App Android</a>
+          <a href="/app/" data-track="hero_cta_polizza_click" class="text-emerald-300 font-bold underline underline-offset-4">Analisi AI: prima analisi gratuita</a>
+          <a href="#fascicolo-demo" data-dossier-track="evidence_demo_opened" class="text-navy-100 underline underline-offset-4">Fascicolo di prova (inventato)</a>
         </div>
       </div>
       <div id="fascicolo-demo" class="scroll-mt-24">
@@ -208,16 +207,41 @@ const jsonLd = [
           Porta Sherlock con te
         </div>
         <h2 id="scarica-sherlock-title" class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
-          Scarica, installa o apri Sherlock — <span class="text-gold-400">come preferisci</span>
+          Usa Sherlock dal sito — <span class="text-gold-400">senza installazione</span>
         </h2>
         <p class="text-navy-200 leading-relaxed">
-          La <strong class="text-white">prima analisi è gratis</strong>, senza carta.
+          L’area di lavoro manuale è gratuita. Nel servizio AI esistente la <strong class="text-white">prima analisi è gratis</strong>, senza carta.
           Poi paghi <strong class="text-white">3,99&nbsp;€</strong> per la lettera singola o
           scegli un <strong class="text-white">Pass Pro da 2,99&nbsp;€/mese</strong> se hai più pratiche.
         </p>
       </div>
 
       <div class="relative grid md:grid-cols-3 gap-4 lg:gap-5">
+        {/* Web / desktop */}
+        <a
+          href="/area-lavoro/"
+          
+          class="group relative flex flex-col bg-navy-950 border-2 border-gold-400 rounded-2xl p-6 transition shadow-xl shadow-gold-400/10"
+        >
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">Prova subito</span>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-300 text-xl flex items-center justify-center font-bold" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Nessuna installazione</div>
+              <div class="font-bold text-white text-lg">Apri nel browser</div>
+            </div>
+          </div>
+          <p class="text-navy-300 text-sm leading-relaxed mb-4 flex-1">
+            Organizza il fascicolo e scarica gli appunti dal browser. La beta manuale è gratuita. L’analisi AI resta disponibile separatamente.
+          </p>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-gold-400 font-bold group-hover:text-gold-300">Apri area gratuita →</span>
+            <span class="text-navy-500 text-xs">Chrome / Safari / Firefox</span>
+          </div>
+        </a>
+
         {/* Android nativo — link intenzionale a Play Store: data-preserve-android
             impedisce al rewrite iOS/desktop di sostituirlo con /app/. */}
         <a
@@ -238,7 +262,7 @@ const jsonLd = [
             </div>
           </div>
           <p class="text-navy-300 text-sm leading-relaxed mb-4 flex-1">
-            L'esperienza migliore per chi ha un telefono Android: apertura più rapida,
+            Se preferisci l’app per Android, trovi anche
             fotocamera integrata per acquisire polizza e diniego, notifiche di aggiornamento
             e integrazione col sistema di condivisione.
           </p>
@@ -249,32 +273,6 @@ const jsonLd = [
           <div class="mt-3 text-[11px] text-navy-500 leading-relaxed">
             Da PC o iPhone? Puoi comunque aprire la scheda e installarla in un secondo
             momento sul tuo telefono Android.
-          </div>
-        </a>
-
-        {/* Web / desktop */}
-        <a
-          href="/app/"
-          data-track="install_cta_web_click"
-          class="group relative flex flex-col bg-navy-950 border-2 border-gold-400 rounded-2xl p-6 transition shadow-xl shadow-gold-400/10"
-        >
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">Prova subito</span>
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-300 text-xl flex items-center justify-center font-bold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Nessuna installazione</div>
-              <div class="font-bold text-white text-lg">Apri nel browser</div>
-            </div>
-          </div>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4 flex-1">
-            Stessa app, stesso backend. Sul PC o Mac carichi anche PDF grandi
-            senza passare dal telefono. Prima analisi gratuita, subito.
-          </p>
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-gold-400 font-bold group-hover:text-gold-300">Prova ora →</span>
-            <span class="text-navy-500 text-xs">Chrome / Safari / Firefox</span>
           </div>
         </a>
 
