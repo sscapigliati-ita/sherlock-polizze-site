@@ -5,7 +5,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import EvidenceDossier from '../components/EvidenceDossier.astro';
 
-const playStoreUrl = 'https://play.google.com/store/apps/details?id=it.sherlock.polizze';
 
 const jsonLd = [
   {
@@ -33,13 +32,6 @@ const jsonLd = [
       { '@type': 'Offer', price: '3.99', priceCurrency: 'EUR', description: 'Lettera singola di reclamo PEC/IVASS' },
       { '@type': 'Offer', price: '2.99', priceCurrency: 'EUR', description: 'Pass Pro mensile' },
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      ratingCount: '18',
-      bestRating: '5',
-      worstRating: '1',
-    },
     author: { '@type': 'Organization', name: 'Sherlock' },
     publisher: { '@type': 'Organization', name: 'Sherlock' },
     inLanguage: 'it-IT',
@@ -49,587 +41,84 @@ const jsonLd = [
 ];
 ---
 <BaseLayout
-  title="Sinistro respinto o polizza poco chiara? Sherlock controlla e prepara il reclamo"
-  description="Carica polizza e lettera di diniego. Sherlock individua clausole, esclusioni e basi di reclamo PEC o IVASS. 1ª analisi gratis, nessuna carta richiesta."
+  title="Capisci la tua assicurazione — Sherlock Polizze"
+  description="Leggi la tua polizza con l'aiuto di Sherlock: cosa copre, cosa non copre e quali punti chiedere alla compagnia di chiarire. Prima analisi gratuita, anche dal browser."
   jsonLd={jsonLd}
 >
   <Header slot="header" />
 
-  <section id="hero-app" class="px-5 pt-10 pb-14 max-w-6xl mx-auto">
-    <div class="grid lg:grid-cols-[1.05fr_1fr] gap-8 xl:gap-14 items-center">
+  <section id="hero-app" class="px-5 pt-10 pb-12 max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-[1.15fr_.85fr] items-center gap-8">
       <div>
-        <p class="text-xs uppercase tracking-widest font-extrabold text-gold-300 mb-4">Sherlock · Detective Polizze</p>
-        <h1 class="text-4xl sm:text-5xl xl:text-[3.6rem] font-extrabold text-white tracking-tight leading-[1.03] mb-4">
-          La compagnia ha risposto.<br /><span class="text-gold-300">Quale pagina lo spiega?</span>
+        <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-5">
+          Non capisci la tua assicurazione?<br /><span class="text-gold-300">Sherlock ti aiuta a capirla.</span>
         </h1>
-        <p class="text-lg text-navy-100 mb-5 leading-relaxed">
-          Hai ricevuto un diniego o un’offerta poco chiara? Sherlock ti aiuta a trovare la clausola da controllare e a capire cosa manca prima di rispondere.
-        </p>
-        <a href="#fascicolo-demo" data-dossier-track="evidence_demo_opened" class="inline-flex items-center bg-gold-400 text-navy-900 font-extrabold px-6 min-h-12 rounded-xl hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300">
-          Apri il fascicolo di prova <span aria-hidden="true" class="ml-2">↘</span>
-        </a>
-        <p class="mt-3 text-sm text-navy-200">Caso inventato. Non servono documenti, account o carta.</p>
-        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm">
-          <a href="/app/" data-track="hero_cta_polizza_click" class="text-emerald-300 font-bold underline underline-offset-4">Analizza i miei documenti</a>
-          <a href={playStoreUrl} target="_blank" rel="noopener" data-preserve-android="1" data-track="hero_cta_playstore_click" class="text-navy-100 underline underline-offset-4">App Android</a>
-        </div>
+        <p class="text-lg text-navy-100 leading-relaxed mb-5">Prima di firmare una polizza, o quando l'assicurazione rifiuta di pagare, è difficile orientarsi tra tutte quelle pagine. Sherlock ti aiuta a capire che cosa è coperto, quali sono i limiti e cosa chiedere alla compagnia.</p>
+        <a href="/app/" data-track="hero_cta_polizza_click" class="inline-flex items-center justify-center bg-gold-400 text-navy-900 font-extrabold px-6 py-3.5 min-h-12 rounded-xl hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-300">Analizza la tua polizza online →</a>
+        <p class="mt-3 text-sm text-navy-100">Prima analisi AI gratuita. Non devi installare l'app o inserire una carta per provarla.</p>
+        <p class="mt-5 text-sm"><a href="#fascicolo-demo" data-dossier-track="evidence_demo_opened" class="text-gold-200 font-semibold underline underline-offset-4">Non hai il documento? Guarda un esempio inventato.</a></p>
       </div>
-      <div id="fascicolo-demo" class="scroll-mt-24">
-        <EvidenceDossier />
-      </div>
-    </div>
-    <div class="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-      <a href="/esempio-report" data-track="hero_cta_esempio_click" class="text-navy-200 underline underline-offset-4">Vedi il report completo di esempio</a>
-      <a href="/pratica-pronta" data-dossier-track="pratica_pronta_opened" class="text-emerald-300 font-semibold underline underline-offset-4">Gestisci condomìni? Guarda Pratica Pronta</a>
-    </div>
-  </section>
-
-  <section
-    aria-labelledby="caso-studio-hero"
-    class="relative overflow-hidden border-b border-gold-400/40 bg-gradient-to-br from-navy-900 via-navy-950 to-navy-900"
-  >
-    <div aria-hidden="true" class="absolute inset-0 pointer-events-none">
-      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-gold-400/10 blur-3xl"></div>
-      <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-red-500/10 blur-3xl"></div>
-    </div>
-    <div class="relative max-w-5xl mx-auto px-5 py-12 lg:py-16">
-      <div class="inline-flex items-center gap-2 bg-gold-400/15 border border-gold-400/60 px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.18em] text-gold-300 font-extrabold mb-5 shadow-lg shadow-gold-400/10">
-        <span class="w-1.5 h-1.5 bg-gold-400 rounded-full animate-pulse"></span>
-        🔎 Caso studio · vita vissuta
-      </div>
-      <h2 id="caso-studio-hero" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.08] tracking-tight mb-5">
-        Ho fatto ricorso all'<span class="text-gold-400">Arbitro Assicurativo</span>.<br class="hidden sm:block" />
-        Il dispositivo dice <span class="text-red-400">«non accoglie»</span>.
-        <span class="text-white">Le motivazioni dicono altro.</span>
-      </h2>
-      <p class="text-lg lg:text-xl text-navy-100 leading-relaxed max-w-3xl mb-4">
-        Polizza infortuni, contestazione personale. Nel dispositivo: <em>respinto</em>.
-        Nelle motivazioni: la compagnia aveva torto su quasi tutto — tranne un punto
-        tecnico evitabile. <strong class="text-white">Da quel ricorso è nata Sherlock</strong>:
-        perché capire cosa firmiamo non può essere un privilegio di chi ha uno studio
-        legale alle spalle.
-      </p>
-      <p class="text-sm text-navy-400 leading-relaxed max-w-3xl mb-7">
-        Una storia vera, documentata, con copia dell'atto dell'Arbitro.
-        Nessun caso ipotetico, nessuno screenshot di marketing: l'evento concreto
-        che ha generato questo progetto.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a
-          href="/storia-sherlock"
-          data-track="caso_studio_hero_cta_click"
-          class="inline-flex items-center justify-center gap-2 bg-gold-400 text-navy-900 font-extrabold text-base px-6 py-4 rounded-xl hover:bg-gold-300 transition shadow-xl shadow-gold-400/30"
-        >
-          Leggi la storia completa →
-        </a>
-        <a
-          href="/arbitro-assicurativo"
-          data-track="caso_studio_hero_guida_click"
-          class="inline-flex items-center justify-center gap-2 border border-gold-400/60 text-gold-200 font-semibold text-base px-6 py-4 rounded-xl hover:bg-gold-400/10 transition"
-        >
-          Vai alla guida al ricorso →
-        </a>
-        <a
-          href="/app/"
-          data-track="caso_studio_hero_skip_click"
-          class="inline-flex items-center justify-center gap-2 border border-navy-600 text-navy-100 font-semibold text-base px-6 py-4 rounded-xl hover:bg-navy-800 transition"
-        >
-          Vai direttamente all'app
-        </a>
+      <div id="come-funziona" class="scroll-mt-24 bg-navy-900 border border-navy-700 rounded-3xl p-6 sm:p-8 shadow-xl">
+        <h2 class="text-2xl font-extrabold text-white mb-5">Come funziona, in 3 passi</h2>
+        <ol class="space-y-5">
+          {[
+            ['Inserisci la polizza', 'Apri il servizio online e scegli il PDF o una foto. Se hai ricevuto un rifiuto, descrivi brevemente cosa è successo prima di caricare.'],
+            ['Leggi il risultato', 'Ottieni un riepilogo delle coperture, delle esclusioni e dei punti da controllare nel documento originale.'],
+            ['Decidi cosa fare', 'Chiedi chiarimenti alla compagnia, oppure valuta una bozza di reclamo da rivedere. Le funzioni avanzate possono essere a pagamento.'],
+          ].map(([title, detail], i) => <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-gold-400 text-navy-950 flex items-center justify-center text-lg font-extrabold">{i+1}</span><div><h3 class="font-bold text-white text-lg">{title}</h3><p class="text-navy-200 text-sm leading-relaxed mt-1">{detail}</p></div></li>)}
+        </ol>
+        <p class="text-sm text-navy-300 mt-6 border-t border-navy-700 pt-4">Sherlock è un aiuto alla lettura, non un avvocato. Non garantisce che l'assicurazione paghi e non spedisce reclami al posto tuo.</p>
       </div>
     </div>
   </section>
 
+  <section class="px-5 py-10 max-w-6xl mx-auto border-t border-navy-800">
+    <h2 class="text-2xl sm:text-3xl text-white font-extrabold mb-5">Qual è il tuo problema?</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <a href="/app/" data-track="path_card_capisci_click" class="block border border-navy-700 bg-navy-900 rounded-2xl p-6 hover:border-gold-400"><h3 class="text-xl text-white font-bold">Voglio capire che cosa ho firmato</h3><p class="mt-2 text-navy-200">Controlla cosa copre la polizza, quando può non pagare e quali importi restano a tuo carico.</p><span class="block mt-4 text-gold-300 font-bold">Leggi la polizza con Sherlock →</span></a>
+      <a href="/sinistro-respinto" data-track="path_card_sinistro_click" class="block border border-navy-700 bg-navy-900 rounded-2xl p-6 hover:border-gold-400"><h3 class="text-xl text-white font-bold">L'assicurazione non vuole pagare</h3><p class="mt-2 text-navy-200">Scopri quali documenti e passaggi controllare prima di rispondere o contestare il rifiuto.</p><span class="block mt-4 text-gold-300 font-bold">Capisci il rifiuto →</span></a>
+    </div>
+    <div class="mt-4 rounded-2xl border border-navy-700 bg-navy-900 p-6">
+      <h3 class="text-xl text-white font-bold">Vuoi solo preparare i tuoi appunti?</h3>
+      <p class="mt-2 text-navy-200">L'area di lavoro gratuita ti guida nel raccogliere le informazioni, segnare le pagine importanti e scrivere una richiesta di chiarimento. È manuale: non analizza automaticamente i documenti.</p>
+      <a href="/area-lavoro/" class="inline-block mt-4 text-gold-300 font-bold underline underline-offset-4">Prepara i tuoi appunti gratis →</a>
+    </div>
+  </section>
 
-  <section class="bg-navy-900 border-y border-navy-800 px-5 py-16">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl lg:text-4xl font-extrabold text-white text-center mb-3">Cosa vuoi fare oggi?</h2>
-      <p class="text-center text-navy-400 mb-12">Scegli il caso più vicino al tuo. Sherlock parte da lì.</p>
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-        <a href="/sinistro-respinto" data-track="path_card_sinistro_click" class="block bg-navy-950 border border-navy-800 rounded-xl p-6 hover:border-gold-400/40 hover:shadow-xl transition group">
-          <div class="text-3xl mb-3">📄</div>
-          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-gold-300 transition">Mi hanno respinto un sinistro</h3>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4">
-            Carica diniego e polizza. Sherlock cerca clausole contestabili e prepara il reclamo.
-          </p>
-          <span class="inline-block text-sm font-bold text-gold-400 group-hover:text-gold-300">Inizia gratis →</span>
-        </a>
-        <a href="/app/" data-track="path_card_capisci_click" class="block bg-navy-950 border border-navy-800 rounded-xl p-6 hover:border-gold-400/40 hover:shadow-xl transition group">
-          <div class="text-3xl mb-3">🔍</div>
-          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-gold-300 transition">Voglio capire una polizza prima di firmare</h3>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4">
-            Sherlock evidenzia garanzie, esclusioni, franchigie e scoperti in linguaggio chiaro.
-          </p>
-          <span class="inline-block text-sm font-bold text-gold-400 group-hover:text-gold-300">Inizia gratis →</span>
-        </a>
-        <a href="/esempio-report" data-track="path_card_esempio_click" class="relative block bg-navy-950 border border-emerald-500/40 rounded-xl p-6 hover:border-emerald-400 hover:shadow-xl transition group">
-          <span class="absolute top-3 right-3 bg-emerald-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">Demo</span>
-          <div class="text-3xl mb-3">📋</div>
-          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-emerald-300 transition">Voglio vedere il metodo prima di iniziare</h3>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4">
-            Esplora una simulazione con clausole rilevanti, informazioni mancanti e punti da verificare.
-          </p>
-          <span class="inline-block text-sm font-bold text-emerald-400 group-hover:text-emerald-300">Guarda la simulazione →</span>
-        </a>
-        <a href="/reclamo-ivass" data-track="path_card_ivass_click" class="block bg-navy-950 border border-navy-800 rounded-xl p-6 hover:border-gold-400/40 hover:shadow-xl transition group">
-          <div class="text-3xl mb-3">⚖️</div>
-          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-gold-300 transition">Devo scrivere a compagnia o IVASS</h3>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4">
-            Genera una bozza strutturata di PEC, reclamo formale o esposto IVASS.
-          </p>
-          <span class="inline-block text-sm font-bold text-gold-400 group-hover:text-gold-300">Inizia gratis →</span>
-        </a>
+  <section id="fascicolo-demo" class="scroll-mt-24 px-5 py-10 max-w-6xl mx-auto border-t border-navy-800">
+    <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-7 items-start">
+      <div><h2 class="text-2xl sm:text-3xl text-white font-extrabold mb-4">Ecco un esempio, senza documenti veri.</h2><p class="text-navy-200 leading-relaxed mb-4">In questo caso inventato, l'assicurazione offre meno della somma richiesta. Sherlock mostra quali informazioni mancano e quale pagina controllare per capire il calcolo. Non è una promessa di risarcimento.</p>
+      <p class="text-sm text-navy-100"><a href="/esempio-report" data-track="hero_cta_esempio_click" class="text-gold-300 underline underline-offset-4">Vedi anche un esempio di report</a> · <a href="/esempio-lettera" class="text-gold-300 underline underline-offset-4">Esempio di lettera</a></p></div>
+      <EvidenceDossier />
+    </div>
+  </section>
+
+  <section id="scarica-sherlock" aria-labelledby="scarica-sherlock-title" class="scroll-mt-24 px-5 py-10 max-w-6xl mx-auto border-t border-navy-800">
+    <h2 id="scarica-sherlock-title" class="text-2xl sm:text-3xl text-white font-extrabold mb-2">Usa il sito o scarica l'app: scegli tu</h2>
+    <p class="text-navy-200 mb-5">Il sito è il modo più semplice per iniziare. L'app Android è comoda se preferisci usare spesso Sherlock dal telefono.</p>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="p-6 rounded-2xl bg-navy-900 border border-gold-400/50">
+        <h3 class="text-white text-xl font-bold">Sul sito, da PC o telefono</h3><p class="text-navy-200 mt-2">Apri il browser, scegli il documento e leggi l'analisi. Nessuna installazione.</p><a href="/app/" class="inline-block mt-4 bg-gold-400 text-navy-900 font-bold px-5 py-3 rounded-xl">Apri Sherlock online →</a>
+        <p class="text-sm mt-4 text-navy-200">iPhone? <a href="/ios" data-track="install_cta_ios_click" class="text-gold-300 underline">Aggiungilo alla schermata Home.</a></p>
       </div>
-
-      <div class="mt-8 bg-navy-950 border border-navy-800 rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-2 text-sm">
-        <div class="text-xs uppercase tracking-widest text-navy-500 font-bold flex-shrink-0">
-          Il percorso completo
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-navy-200">
-          <a href="/sinistro-respinto" class="hover:text-gold-300 font-semibold">Sinistro respinto</a>
-          <span class="text-navy-600">→</span>
-          <a href="/reclamo-ivass" class="hover:text-gold-300 font-semibold">Reclamo &amp; IVASS</a>
-          <span class="text-navy-600">→</span>
-          <a href="/arbitro-assicurativo" class="hover:text-gold-300 font-semibold">Ricorso all'Arbitro</a>
-        </div>
+      <div class="p-6 rounded-2xl bg-navy-900 border border-navy-700">
+        <h3 class="text-white text-xl font-bold">App Android</h3><p class="text-navy-200 mt-2">Apri Sherlock con un tocco, fotografa la polizza e ritrova le tue analisi dal telefono.</p>
+        <a href="https://play.google.com/store/apps/details?id=it.sherlock.polizze" target="_blank" rel="noopener" data-preserve-android="1" data-track="install_cta_android_click" class="inline-block mt-4 border border-gold-400 text-gold-300 font-bold px-5 py-3 rounded-xl">Scarica da Google Play →</a>
       </div>
     </div>
   </section>
 
-  {/* Invito installazione — tre percorsi di accesso all'app + prezzi essenziali */}
-  <section id="scarica-sherlock" aria-labelledby="scarica-sherlock-title" class="px-5 py-16 max-w-6xl mx-auto">
-    <div class="relative overflow-hidden rounded-3xl border border-gold-400/30 bg-gradient-to-br from-navy-900 via-navy-950 to-navy-900 shadow-2xl shadow-black/40 p-7 lg:p-12">
-      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold-400/10 blur-3xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-400/5 blur-3xl"></div>
-
-      <div class="relative text-center max-w-3xl mx-auto mb-10">
-        <div class="inline-flex items-center gap-2 bg-gold-400/15 border border-gold-400/50 px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.18em] text-gold-300 font-extrabold mb-5">
-          <span aria-hidden="true">📥</span>
-          Porta Sherlock con te
-        </div>
-        <h2 id="scarica-sherlock-title" class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
-          Scarica, installa o apri Sherlock — <span class="text-gold-400">come preferisci</span>
-        </h2>
-        <p class="text-navy-200 leading-relaxed">
-          La <strong class="text-white">prima analisi è gratis</strong>, senza carta.
-          Poi paghi <strong class="text-white">3,99&nbsp;€</strong> per la lettera singola o
-          scegli un <strong class="text-white">Pass Pro da 2,99&nbsp;€/mese</strong> se hai più pratiche.
-        </p>
-      </div>
-
-      <div class="relative grid md:grid-cols-3 gap-4 lg:gap-5">
-        {/* Android nativo — link intenzionale a Play Store: data-preserve-android
-            impedisce al rewrite iOS/desktop di sostituirlo con /app/. */}
-        <a
-          href="https://play.google.com/store/apps/details?id=it.sherlock.polizze"
-          target="_blank"
-          rel="noopener"
-          data-preserve-android="1"
-          data-track="install_cta_android_click"
-          class="group relative flex flex-col bg-navy-950 border border-navy-700 hover:border-emerald-400/60 rounded-2xl p-6 transition shadow-lg hover:shadow-emerald-400/10"
-        >
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-300 text-xl flex items-center justify-center font-bold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M17.523 15.34l1.474-2.554a.36.36 0 10-.624-.36l-1.494 2.588a9.15 9.15 0 00-3.883-.85 9.15 9.15 0 00-3.882.85L7.62 12.426a.36.36 0 10-.624.36l1.474 2.554C5.85 16.76 3.7 19.14 3.4 22h17.2c-.3-2.86-2.45-5.24-5.077-6.66zM8.482 19.9a.72.72 0 110-1.44.72.72 0 010 1.44zm6.996 0a.72.72 0 110-1.44.72.72 0 010 1.44z"/></svg>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-widest text-emerald-300 font-bold">App Android nativa</div>
-              <div class="font-bold text-white text-lg">Scarica su Google Play</div>
-            </div>
-          </div>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4 flex-1">
-            L'esperienza migliore per chi ha un telefono Android: apertura più rapida,
-            fotocamera integrata per acquisire polizza e diniego, notifiche di aggiornamento
-            e integrazione col sistema di condivisione.
-          </p>
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-emerald-300 font-bold group-hover:text-emerald-200">Apri Google Play →</span>
-            <span class="text-navy-500 text-xs">Android 6.0+</span>
-          </div>
-          <div class="mt-3 text-[11px] text-navy-500 leading-relaxed">
-            Da PC o iPhone? Puoi comunque aprire la scheda e installarla in un secondo
-            momento sul tuo telefono Android.
-          </div>
-        </a>
-
-        {/* Web / desktop */}
-        <a
-          href="/app/"
-          data-track="install_cta_web_click"
-          class="group relative flex flex-col bg-navy-950 border-2 border-gold-400 rounded-2xl p-6 transition shadow-xl shadow-gold-400/10"
-        >
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">Prova subito</span>
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-gold-300 text-xl flex items-center justify-center font-bold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-widest text-gold-400 font-bold">Nessuna installazione</div>
-              <div class="font-bold text-white text-lg">Apri nel browser</div>
-            </div>
-          </div>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4 flex-1">
-            Stessa app, stesso backend. Sul PC o Mac carichi anche PDF grandi
-            senza passare dal telefono. Prima analisi gratuita, subito.
-          </p>
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-gold-400 font-bold group-hover:text-gold-300">Prova ora →</span>
-            <span class="text-navy-500 text-xs">Chrome / Safari / Firefox</span>
-          </div>
-        </a>
-
-        {/* iPhone / PWA */}
-        <a
-          href="/ios"
-          data-track="install_cta_ios_click"
-          class="group relative flex flex-col bg-navy-950 border border-navy-700 hover:border-gold-400/60 rounded-2xl p-6 transition shadow-lg hover:shadow-gold-400/10"
-        >
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-xl bg-navy-800 text-white text-xl flex items-center justify-center font-bold" aria-hidden="true">
-              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M17.05 12.536c-.032-3.176 2.593-4.706 2.713-4.778-1.478-2.163-3.775-2.459-4.593-2.494-1.955-.198-3.813 1.15-4.803 1.15-.99 0-2.518-1.121-4.14-1.09-2.13.031-4.093 1.24-5.187 3.147-2.211 3.827-.566 9.492 1.594 12.593 1.055 1.516 2.317 3.223 3.968 3.16 1.593-.063 2.194-1.031 4.116-1.031 1.922 0 2.462 1.031 4.14 1 1.71-.031 2.79-1.547 3.836-3.067 1.21-1.762 1.712-3.469 1.744-3.557-.037-.017-3.353-1.29-3.388-5.033zM14.108 3.31c.876-1.066 1.469-2.548 1.306-4.025-1.263.053-2.797.842-3.706 1.907-.814.945-1.53 2.457-1.339 3.906 1.412.11 2.86-.72 3.739-1.788z"/></svg>
-            </div>
-            <div>
-              <div class="text-[10px] uppercase tracking-widest text-navy-300 font-bold">iPhone / iPad</div>
-              <div class="font-bold text-white text-lg">Installala come app</div>
-            </div>
-          </div>
-          <p class="text-navy-300 text-sm leading-relaxed mb-4 flex-1">
-            Su iPhone Sherlock si aggiunge alla schermata Home come una vera app
-            (PWA). Nessun App Store, nessun account — bastano 3 tap in Safari.
-          </p>
-          <div class="flex items-center justify-between text-sm">
-            <span class="text-gold-400 font-bold group-hover:text-gold-300">Istruzioni iPhone →</span>
-            <span class="text-navy-500 text-xs">iOS 14+</span>
-          </div>
-        </a>
-      </div>
-
-      {/* Riquadro prezzi / rassicurazioni */}
-      <div class="relative mt-8 rounded-2xl border border-navy-700 bg-navy-950/60 px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-        <div class="flex-1 grid sm:grid-cols-3 gap-4 text-sm">
-          <div class="flex items-start gap-2">
-            <span class="text-emerald-400 mt-0.5" aria-hidden="true">✓</span>
-            <div><div class="text-white font-bold">1ª analisi gratis</div><div class="text-navy-400 text-xs">Nessuna carta richiesta</div></div>
-          </div>
-          <div class="flex items-start gap-2">
-            <span class="text-gold-400 mt-0.5" aria-hidden="true">✉</span>
-            <div><div class="text-white font-bold">Lettera singola 3,99&nbsp;€</div><div class="text-navy-400 text-xs">Una tantum · nessun abbonamento</div></div>
-          </div>
-          <div class="flex items-start gap-2">
-            <span class="text-gold-400 mt-0.5" aria-hidden="true">★</span>
-            <div><div class="text-white font-bold">Pass Pro da 2,99&nbsp;€/mese</div><div class="text-navy-400 text-xs">Da 1,25&nbsp;€/mese sul piano annuale</div></div>
-          </div>
-        </div>
-        <div class="flex flex-col sm:flex-row lg:flex-col gap-2 lg:min-w-[200px]">
-          <a
-            href="/reclamo-singolo"
-            data-track="install_cta_singola_click"
-            class="inline-flex items-center justify-center bg-gold-400 text-navy-900 font-bold text-sm px-4 py-2.5 rounded-lg hover:bg-gold-300 transition"
-          >
-            Sblocca la lettera →
-          </a>
-          <a
-            href="/abbonati"
-            data-track="install_cta_pro_click"
-            class="inline-flex items-center justify-center border border-gold-400/50 text-gold-200 font-semibold text-sm px-4 py-2.5 rounded-lg hover:bg-gold-400/10 transition"
-          >
-            Vedi i piani Pro
-          </a>
-        </div>
-      </div>
+  <section class="px-5 py-10 max-w-6xl mx-auto border-t border-navy-800">
+    <h2 class="text-2xl sm:text-3xl text-white font-extrabold mb-5">Domande frequenti</h2>
+    <div class="space-y-3">
+      <details class="rounded-xl bg-navy-900 border border-navy-700 p-5"><summary class="cursor-pointer font-bold text-white">Quanto costa?</summary><p class="text-navy-200 mt-3">L'area di appunti manuale è gratuita. La prima analisi AI è gratuita. Per ulteriori analisi e le bozze avanzate consulta i prezzi e le condizioni del canale che usi, prima di scegliere. Non serve comprare nulla per vedere gli esempi.</p><p class="text-sm mt-3"><a href="/reclamo-singolo" data-track="install_cta_singola_click" class="text-gold-300 underline">Lettera singola</a> · <a href="/abbonati" data-track="install_cta_pro_click" class="text-gold-300 underline">Pass Pro</a></p></details>
+      <details class="rounded-xl bg-navy-900 border border-navy-700 p-5"><summary class="cursor-pointer font-bold text-white">Sherlock decide se devo essere risarcito?</summary><p class="text-navy-200 mt-3">No. Aiuta a trovare e comprendere i passaggi da verificare. Controlla sempre il testo originale; per decisioni importanti confrontati con un professionista.</p></details>
+      <details class="rounded-xl bg-navy-900 border border-navy-700 p-5"><summary class="cursor-pointer font-bold text-white">Che cosa succede ai documenti?</summary><p class="text-navy-200 mt-3">Prima di usare l'analisi AI, leggi <a href="/privacy" class="text-gold-300 underline">l'informativa privacy</a>. Se non vuoi caricare documenti, puoi usare l'esempio inventato o l'area di appunti manuale senza dati personali.</p></details>
+      <details class="rounded-xl bg-navy-900 border border-navy-700 p-5"><summary class="cursor-pointer font-bold text-white">Dove trovo le guide e gli approfondimenti?</summary><ul class="mt-3 space-y-3 text-gold-300 underline underline-offset-4"><li><a href="/guide">Guide per capire le polizze</a></li><li><a href="/reclamo-ivass" data-track="path_card_ivass_click">Reclami e IVASS</a></li><li><a href="/arbitro-assicurativo">Arbitro assicurativo</a></li><li><a href="/pratica-pronta" data-dossier-track="pratica_pronta_opened">Pratica Pronta per amministratori di condominio</a></li><li><a href="/storia-sherlock">Perché è nato Sherlock: la storia del fondatore</a></li><li><a href="/trasparenza">Trasparenza del servizio</a></li></ul></details>
     </div>
   </section>
-
-  <section id="come-funziona" class="px-5 py-16 max-w-6xl mx-auto">
-    <h2 class="text-3xl lg:text-4xl font-extrabold text-white text-center mb-3">Come funziona</h2>
-    <p class="text-center text-navy-400 mb-12">Tre passi. Nessuna competenza tecnica richiesta.</p>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-navy-900 border border-navy-800 rounded-xl p-6">
-        <div class="w-10 h-10 rounded-lg bg-gold-400/15 text-gold-400 font-extrabold text-xl flex items-center justify-center mb-4">1</div>
-        <h3 class="text-xl font-bold text-white mb-2">Carica polizza (e diniego)</h3>
-        <p class="text-navy-300 text-sm leading-relaxed">
-          Fotografa il documento o carica il PDF dal browser, da Android o dalla PWA su iPhone.
-          Se hai ricevuto una lettera di diniego, caricala anche.
-        </p>
-      </div>
-      <div class="bg-navy-900 border border-navy-800 rounded-xl p-6">
-        <div class="w-10 h-10 rounded-lg bg-gold-400/15 text-gold-400 font-extrabold text-xl flex items-center justify-center mb-4">2</div>
-        <h3 class="text-xl font-bold text-white mb-2">Sherlock analizza</h3>
-        <p class="text-navy-300 text-sm leading-relaxed">
-          Estrae garanzie, esclusioni, franchigie, scoperti, termini di decadenza e clausole
-          contestabili. In pochi secondi.
-        </p>
-      </div>
-      <div class="bg-navy-900 border border-navy-800 rounded-xl p-6">
-        <div class="w-10 h-10 rounded-lg bg-gold-400/15 text-gold-400 font-extrabold text-xl flex items-center justify-center mb-4">3</div>
-        <h3 class="text-xl font-bold text-white mb-2">Agisci con consapevolezza</h3>
-        <p class="text-navy-300 text-sm leading-relaxed">
-          Ricevi un report dettagliato e, se serve, una bozza di reclamo PEC, esposto IVASS o
-          diffida — con riferimenti normativi pertinenti, da rivedere prima dell'invio.
-        </p>
-      </div>
-    </div>
-    <div class="text-center mt-10">
-      <div class="text-sm text-navy-400 mb-3">Vuoi vedere cosa produce Sherlock prima di provarlo?</div>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="/esempio-report" class="inline-block border border-navy-700 text-navy-100 font-semibold px-5 py-2.5 rounded-lg hover:bg-navy-900 transition">
-          Vedi esempio report
-        </a>
-        <a href="/esempio-lettera" class="inline-block border border-navy-700 text-navy-100 font-semibold px-5 py-2.5 rounded-lg hover:bg-navy-900 transition">
-          Vedi esempio reclamo IVASS
-        </a>
-      </div>
-    </div>
+  <section class="px-5 py-10 max-w-6xl mx-auto text-center">
+    <a href="/app/" data-track="bottom_cta_analizza_click" class="inline-block bg-gold-400 text-navy-900 font-extrabold px-6 py-3.5 rounded-xl">Inizia la tua analisi online →</a>
   </section>
-
-  {/* Riquadro storia — origine del nome Sherlock */}
-  <section class="px-5 py-16 max-w-6xl mx-auto">
-    <div class="relative overflow-hidden rounded-3xl border border-gold-400/30 bg-gradient-to-br from-navy-900 via-navy-950 to-navy-900 shadow-2xl shadow-black/40">
-      {/* Glow decorativo di sfondo */}
-      <div aria-hidden="true" class="pointer-events-none absolute -top-32 -right-32 w-96 h-96 rounded-full bg-gold-400/10 blur-3xl"></div>
-      <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-emerald-400/5 blur-3xl"></div>
-
-      <div class="relative grid md:grid-cols-5 gap-0 items-stretch">
-        {/* Foto */}
-        <div class="md:col-span-2 relative min-h-[280px] md:min-h-[420px]">
-          <img
-            src="/sherlock-cane.jpg"
-            alt="Sherlock, il nostro cane trovato in una scatola davanti al cancello"
-            width="1200"
-            height="800"
-            fetchpriority="low"
-            decoding="async"
-            class="absolute inset-0 w-full h-full object-cover"
-          />
-          {/* Sfumatura verso destra per fondersi con il testo su desktop */}
-          <div aria-hidden="true" class="hidden md:block absolute inset-y-0 right-0 w-24 bg-gradient-to-r from-transparent to-navy-900/95"></div>
-          {/* Sfumatura verso il basso su mobile */}
-          <div aria-hidden="true" class="md:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-navy-900"></div>
-        </div>
-
-        {/* Storia */}
-        <div class="md:col-span-3 p-7 md:p-10 flex flex-col justify-center">
-          <div class="inline-flex items-center gap-2 self-start bg-gold-400/10 border border-gold-400/40 px-3 py-1 rounded-full text-xs text-gold-300 font-semibold mb-5">
-            <span aria-hidden="true">🐾</span>
-            La storia dietro il nome
-          </div>
-
-          <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            Sherlock non è solo un detective.<br />
-            <span class="text-gold-400">È anche il nostro cane.</span>
-          </h2>
-
-          <div class="space-y-3 text-navy-200 leading-relaxed">
-            <p>
-              Una mattina l'abbiamo trovato in una scatola di cartone, fuori dal cancello.
-              Piccolo, spaventato, con quegli occhi che chiedevano solo una cosa: fidati di me,
-              io mi fiderò di te. L'abbiamo chiamato <strong class="text-white">Sherlock</strong>
-              — come il detective — perché aveva subito quello sguardo che <em>vede tutto</em>.
-            </p>
-            <p>
-              Da allora non ci ha più lasciati soli. È stato con noi <strong class="text-white">nei momenti difficili</strong>,
-              nelle notti storte, nei giorni in cui non c'era niente da dire. Non ha mai chiesto niente
-              in cambio — solo di esserci. È il suo modo di amare: <strong class="text-white">viscerale, totale,
-              senza calcoli</strong>. Sta lì, ti guarda, e tu sai che <em>non sei solo</em>.
-            </p>
-            <p>
-              E poi c'è il suo talento: Sherlock è un <strong class="text-white">cercatore di tartufi</strong>.
-              Naso a terra, passo dopo passo, tira fuori dai boschi quello che nessuno vedrebbe — cose preziose,
-              sepolte sotto la terra, coperte di foglie. Non le trova per fortuna. Le <em>fiuta</em>.
-            </p>
-            <p class="text-navy-100">
-              Abbiamo dato il suo nome a questa app per quello: un'app che scava nei
-              <strong class="text-gold-300">meandri della polizza</strong>, fiuta i cavilli e le clausole
-              che le compagnie nascondono ad arte tra le righe, e riporta alla luce
-              <strong class="text-white">quello che loro sperano tu non veda mai</strong>. Come Sherlock col tartufo:
-              ti sta accanto, cerca, e non molla finché non trova.
-            </p>
-          </div>
-
-          <div class="mt-7 flex flex-col sm:flex-row gap-3">
-            <a
-              href="/app/"
-              data-track="storia_cane_cta_prova_click"
-              class="inline-flex items-center justify-center gap-2 bg-gold-400 text-navy-900 font-bold px-6 py-3 rounded-lg hover:bg-gold-300 transition shadow-lg shadow-gold-400/20"
-            >
-              Prova Sherlock gratis
-              <span aria-hidden="true">→</span>
-            </a>
-            <a
-              href="/storia-sherlock"
-              data-track="storia_cane_cta_leggi_click"
-              class="inline-flex items-center justify-center gap-2 border border-navy-600 text-navy-100 font-semibold px-6 py-3 rounded-lg hover:bg-navy-800 transition"
-            >
-              Leggi la storia completa
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-navy-900 border-y border-navy-800 px-5 py-16">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl lg:text-4xl font-extrabold text-white text-center mb-3">5 frasi della polizza da controllare subito</h2>
-      <p class="text-center text-navy-400 mb-12">Le formule che le compagnie usano per limitare i rimborsi. Spesso si nascondono nella pagina 12.</p>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {[
-          { f: 'salvo quanto previsto dalle esclusioni', r: 'rimanda a un elenco di casi non coperti — spesso più lungo delle garanzie.' },
-          { f: 'entro e non oltre', r: 'fissa un termine perentorio: superato, perdi il diritto.' },
-          { f: 'a pena di decadenza', r: 'se non rispetti la procedura, il diritto al rimborso si estingue.' },
-          { f: 'scoperto minimo', r: 'una quota di danno resta sempre a tuo carico, anche con polizza attiva.' },
-          { f: 'massimale aggregato', r: 'la somma assicurata vale per tutti i sinistri dell\'anno, non per ognuno.' },
-          { f: 'condizioni particolari prevalenti', r: 'le clausole speciali battono quelle generali — spesso a tuo sfavore.' },
-        ].map(item => (
-          <div class="bg-navy-950 border border-navy-800 rounded-xl p-5">
-            <div class="font-mono text-sm text-gold-300 mb-2">"{item.f}"</div>
-            <div class="text-navy-300 text-sm leading-relaxed">{item.r}</div>
-          </div>
-        ))}
-      </div>
-      <div class="text-center mt-10">
-        <a href="/app/" data-track="frasi_polizza_cta_click" class="inline-block bg-gold-400 text-navy-900 font-bold px-6 py-3 rounded-lg hover:bg-gold-300 transition shadow-lg shadow-gold-400/20">
-          Controlla queste frasi nella tua polizza →
-        </a>
-        <div class="text-xs text-navy-400 mt-3">
-          o se vuoi solo capire quanto ne sai:
-          <a href="/test-polizza" data-track="frasi_polizza_test_link" class="text-gold-400 hover:text-gold-300 underline underline-offset-2">
-            fai il test gratuito
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="px-5 py-16 max-w-6xl mx-auto">
-    <h2 class="text-3xl lg:text-4xl font-extrabold text-white text-center mb-3">Tutto quello che fa Sherlock</h2>
-    <p class="text-center text-navy-400 mb-12">Capisci cosa firmi. Contesta ciò che non torna.</p>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {[
-        { title: 'Analisi delle polizze', body: 'Auto, casa, vita, salute, RC professionale: Sherlock le legge in pochi secondi e ti spiega cosa c\'è scritto davvero, senza tecnicismi.', nuovo: false },
-        { title: 'Confronto tra due polizze omologhe', body: 'Carica Polizza A e Polizza B: Sherlock le mette a confronto su coperture, esclusioni, massimali e franchigie. Tabella sintetica, differenze chiave per impatto e un confronto motivato con i casi in cui una polizza può essere preferibile all\'altra.', nuovo: true },
-        { title: 'Valutazione del rischio', body: 'Ogni polizza riceve un giudizio strutturato: rischio critico, alto, medio o basso. Sai esattamente come sei coperto.', nuovo: false },
-        { title: 'Lettere legali pronte', body: 'Bozze di reclamo formale, esposto IVASS e diffida stragiudiziale. Strutturate con i riferimenti normativi, pronte da rivedere e inviare via PEC.', nuovo: false },
-        { title: 'Clausole contestabili', body: 'Sherlock segnala le clausole potenzialmente vessatorie o contestabili che le compagnie usano per limitare i rimborsi: decadenze, esclusioni nascoste, condizioni capestro.', nuovo: false },
-        { title: 'Web, Android e iPhone', body: 'Usa Sherlock dal browser, dall\'app Android nativa o installalo come PWA su iPhone (Aggiungi a Home). Stesso backend, stessa esperienza.', nuovo: false },
-        { title: 'Documenti non conservati', body: 'I PDF analizzati non vengono archiviati. Trasmissione HTTPS, lettura una sola volta, report sul tuo dispositivo. Dettagli nella pagina Trasparenza.', nuovo: false },
-      ].map(f => (
-        <div class={`relative bg-navy-900 rounded-xl p-6 transition ${f.nuovo ? 'border border-emerald-500/40 hover:border-emerald-400' : 'border border-navy-800 hover:border-gold-400/40'}`}>
-          {f.nuovo && (
-            <span class="absolute top-3 right-3 bg-emerald-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">Nuovo</span>
-          )}
-          <h3 class="text-lg font-bold text-white mb-2">{f.title}</h3>
-          <p class="text-navy-300 text-sm leading-relaxed">{f.body}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="bg-navy-900 border-y border-navy-800 px-5 py-16">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl lg:text-4xl font-extrabold text-white text-center mb-12">Sherlock è (e non è)</h2>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-navy-950 border border-emerald-500/30 rounded-xl p-6">
-          <div class="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-4">Sherlock è utile se</div>
-          <ul class="space-y-2 text-navy-200 text-sm">
-            <li class="flex gap-2"><span class="text-emerald-400">✓</span> hai ricevuto un diniego dalla compagnia</li>
-            <li class="flex gap-2"><span class="text-emerald-400">✓</span> non capisci franchigie, scoperti o esclusioni</li>
-            <li class="flex gap-2"><span class="text-emerald-400">✓</span> vuoi controllare una polizza prima di rinnovarla</li>
-            <li class="flex gap-2"><span class="text-emerald-400">✓</span> devi scrivere un reclamo formale</li>
-            <li class="flex gap-2"><span class="text-emerald-400">✓</span> vuoi una prima lettura prima di rivolgerti a un avvocato</li>
-          </ul>
-        </div>
-        <div class="bg-navy-950 border border-red-500/30 rounded-xl p-6">
-          <div class="text-xs uppercase tracking-widest text-red-400 font-bold mb-4">Sherlock non è</div>
-          <ul class="space-y-2 text-navy-200 text-sm">
-            <li class="flex gap-2"><span class="text-red-400">✗</span> un avvocato o un consulente assicurativo</li>
-            <li class="flex gap-2"><span class="text-red-400">✗</span> una garanzia di rimborso</li>
-            <li class="flex gap-2"><span class="text-red-400">✗</span> un servizio di rappresentanza legale</li>
-            <li class="flex gap-2"><span class="text-red-400">✗</span> uno strumento per inviare automaticamente atti senza revisione</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="px-5 py-16 max-w-5xl mx-auto">
-    <h2 class="text-3xl lg:text-4xl font-extrabold text-white text-center mb-3">Cosa succede al tuo PDF?</h2>
-    <p class="text-center text-navy-400 mb-12">Documenti sensibili: ecco esattamente come li trattiamo.</p>
-    <ol class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {[
-        { n: 1, t: 'Caricamento', b: 'Il PDF parte dal tuo browser o dall\'app via HTTPS verso il nostro backend in Europa.' },
-        { n: 2, t: 'Lettura una sola volta', b: 'Il documento viene letto in memoria volatile dall\'AI per generare il report.' },
-        { n: 3, t: 'Nessuna archiviazione', b: 'Il PDF non viene salvato su disco né usato per training. Resta solo il tempo della richiesta.' },
-        { n: 4, t: 'Report sul tuo dispositivo', b: 'Il risultato viene mostrato sul tuo browser/app. Non lo conserviamo.' },
-        { n: 5, t: 'Solo metadati tecnici', b: 'Salviamo metadati pseudonimi (timestamp, esito, tempo di risposta, IP, identificativo di installazione) — mai il contenuto del documento. Dettagli nella Privacy Policy.' },
-        { n: 6, t: 'Conformità GDPR', b: 'Per dettagli, base giuridica e diritti vedi la pagina Trasparenza dati.' },
-      ].map(item => (
-        <li class="bg-navy-900 border border-navy-800 rounded-xl p-5 list-none">
-          <div class="flex items-center gap-3 mb-2">
-            <div class="w-7 h-7 rounded-full bg-gold-400/15 text-gold-400 font-bold flex items-center justify-center text-sm">{item.n}</div>
-            <div class="font-bold text-white">{item.t}</div>
-          </div>
-          <p class="text-navy-300 text-sm leading-relaxed">{item.b}</p>
-        </li>
-      ))}
-    </ol>
-    <div class="text-center mt-8">
-      <a href="/trasparenza" class="inline-block border border-navy-700 text-navy-100 font-semibold px-5 py-2.5 rounded-lg hover:bg-navy-900 transition">
-        Leggi la trasparenza dati →
-      </a>
-    </div>
-  </section>
-
-  <section class="bg-navy-900 border-y border-navy-800 px-5 py-16">
-    <div class="max-w-3xl mx-auto">
-      <div class="text-xs uppercase tracking-widest text-gold-400 mb-3">La storia del fondatore</div>
-      <h2 class="text-3xl lg:text-4xl font-extrabold text-white mb-5">
-        Perché ho fatto Sherlock
-      </h2>
-      <div class="space-y-4 text-navy-200 leading-relaxed">
-        <p>
-          Mi chiamo <strong>Stefano</strong>. Sherlock è nato da una mia esperienza
-          personale: una compagnia mi negò un risarcimento citando una clausola in
-          piccolo che non avevo mai letto. Da lì ho iniziato a studiare le polizze.
-        </p>
-        <p>
-          Sherlock è quello che avrei voluto avere allora. L'ho fatto perché chi firma
-          una polizza dovrebbe capire cosa sta firmando, senza dover diventare esperto
-          di diritto assicurativo.
-        </p>
-      </div>
-    </div>
-  </section>
-
-
-
-  <section class="bg-gradient-to-br from-navy-900 to-navy-950 border-b border-navy-800 px-5 py-16">
-    <div class="max-w-3xl mx-auto text-center">
-      <h2 class="text-3xl lg:text-4xl font-extrabold text-white mb-4">Pronto a capire cosa hai firmato?</h2>
-      <p class="text-navy-300 mb-8">
-        Inizia dal triage gratuito oppure guarda prima una simulazione trasparente del metodo.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a
-          href="/app/"
-          data-track="bottom_cta_analizza_click"
-          class="inline-block bg-gold-400 text-navy-900 font-bold px-7 py-4 rounded-lg hover:bg-gold-300 transition shadow-xl shadow-gold-400/20"
-        >
-          Analizza gratis ora
-        </a>
-        <a
-          href="/esempio-report"
-          data-track="bottom_cta_esempio_click"
-          class="inline-block border border-navy-600 text-navy-100 font-semibold px-7 py-4 rounded-lg hover:bg-navy-800 transition"
-        >
-          Guarda la simulazione
-        </a>
-      </div>
-      <div class="mt-5 text-xs text-navy-500">
-        Nessuna carta richiesta per il triage · Limiti dell'analisi dichiarati
-      </div>
-    </div>
-  </section>
-
   <Footer slot="footer" />
 </BaseLayout>
