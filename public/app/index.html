@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="theme-color" content="#070b18">
+<meta name="theme-color" content="#101926">
 <title>Sherlock</title>
 <!-- PWA manifest + Apple Web App meta (per "Aggiungi a Home" iOS) -->
 <link rel="manifest" href="/manifest.webmanifest" />
@@ -435,6 +435,18 @@ body{
 .fascicolo-preview:focus-visible,.fascicolo-demo-link:focus-visible{outline:2px solid #fbbf24;outline-offset:3px}
 .ob-footer{gap:7px;flex-wrap:wrap}
 @media (prefers-reduced-motion: reduce){.screen.active{animation:none}}
+
+/* Percorso semplice: stessa gerarchia in app e browser. */
+.simple-home{margin-top:0}.simple-home .hc-title{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.13}
+.simple-steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:7px}
+.simple-steps li{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg2, transparent);color:var(--text);font-size:.88rem;line-height:1.4}
+.simple-steps li:before{display:none!important}.simple-steps li b{display:block;color:var(--gold2);margin-bottom:3px}.simple-steps li span{display:block;color:var(--text2)}
+.simple-more{display:grid;gap:8px;margin:12px 0}.simple-more a{text-decoration:none;text-align:center;min-height:44px;display:grid;place-items:center}
+.simple-history{padding:10px 0 6px;font-weight:700;color:var(--text2);font-size:.9rem}
+.simple-guidance{margin:0 0 14px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;color:var(--text);line-height:1.5}
+.simple-guidance strong{display:block;color:var(--gold2);font-size:.95rem}.simple-guidance p{font-size:.86rem;color:var(--text2);margin:5px 0 0}
+#upload-zone{font:inherit;width:100%;display:block}
+
 </style>
 <style>
 /* Remediation Google Play: controlli leggibili, tattili e sempre riconoscibili. */
@@ -446,6 +458,64 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
 .card,.card2{box-shadow:0 12px 34px rgba(2,6,23,.16)}
 @media (max-width:360px){.scr-scroll{padding-left:14px;padding-right:14px}.btn{padding-left:16px;padding-right:16px}.sp-title{font-size:2.45rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* Release 4.6.23: calm, high-contrast, touch-first reading. Brand stays navy/gold. */
+:root{
+ --bg:#101926;--bg2:#172436;--bg3:#121e2c;
+ --surf:#1a293b;--surf2:#213348;--surf3:#273b50;
+ --border:#34475d;--border2:#52677d;
+ --amber:#f7d58a;--amber2:#edbf6d;--amber3:#ffe8b6;
+ --text:#f7f9fc;--text2:#c3d0db;--text3:#a6b8c9;
+ --r:18px;--r2:12px;--r3:22px;
+}
+#app{background:var(--bg)}
+.lang-bar{background:var(--bg);border-bottom-color:var(--border);gap:4px;padding-block:4px}
+.lang-btn{min-width:40px;min-height:44px}
+.home-hdr,.scr-hdr{background:var(--bg);padding:12px 18px;gap:12px}
+.scr-hdr::after{display:none}
+.logo{font-size:clamp(.95rem,4vw,1.25rem);letter-spacing:.045em;font-weight:800}
+.dog-mini{box-shadow:none;border-color:var(--border2)}
+.btn-gear,.btn-back{width:48px;height:48px;background:var(--surf);border-color:var(--border);color:var(--text)}
+.free-banner{background:#1d2c3c;border:0;border-bottom:1px solid var(--border);padding:9px 18px}
+.free-label{font-size:.84rem;color:var(--text2)}
+.free-dot{box-shadow:none}
+.scr-scroll{padding:14px 18px 24px;min-height:0}
+#home-list{padding-top:12px}
+.simple-home{background:linear-gradient(145deg,#283f53,#192b3d 72%);border:1px solid #536a7d;border-radius:22px;padding:clamp(16px,5vw,25px);margin:0 0 16px}
+.simple-home .hc-title{font-family:Inter,system-ui,sans-serif;font-size:clamp(1.70rem,6.1vw,2.4rem);line-height:1.13;letter-spacing:-.04em;margin:0 0 10px;font-weight:800;max-width:22ch}
+.simple-home .hc-sub{font-size:.97rem;line-height:1.58;margin:0 0 18px;color:var(--text2);max-width:50ch}
+.btn{min-height:48px;font-weight:700;line-height:1.3;letter-spacing:0;border-radius:13px;white-space:normal;text-align:center}
+.btn-gold{background:#f7d58a;color:#202b36;box-shadow:none}
+.btn-outline{border-color:var(--border2);background:var(--surf);color:var(--text)}
+.hc-cta{font-size:1.02rem;min-height:54px;padding-inline:12px}
+.hc-trust{color:var(--text2);font-size:.83rem;margin-top:9px;line-height:1.45}
+.simple-steps{border:0;gap:0;counter-reset:none;background:var(--surf);border:1px solid var(--border);border-radius:18px;margin:0 0 16px;overflow:hidden}
+.simple-steps li{padding:12px 15px;display:block;position:relative;background:transparent;border:0;border-radius:0;font-size:.91rem;line-height:1.5}
+.simple-steps li+li{border-top:1px solid var(--border)}
+.simple-steps li b{font-size:.98rem;color:var(--amber3);margin-bottom:3px}
+.simple-more{margin:0 0 14px;gap:4px}
+.simple-more .hc-link{min-height:48px;text-decoration:none;color:var(--amber3);font-size:.93rem}
+.simple-more .hc-link:hover{text-decoration:underline}
+.simple-guidance{background:var(--surf);border:1px solid var(--border);border-left:4px solid var(--amber);border-radius:14px;padding:13px 15px}
+.simple-guidance strong{font-size:1rem}
+.simple-guidance p{font-size:.92rem;line-height:1.54}
+#upload-zone{border-color:var(--amber);background:#24374a;color:var(--text);min-height:140px;padding:24px 12px}
+.input{font-size:1rem}
+.card,.card2,.ac{box-shadow:none}
+.card::before{display:none}
+#bnav{background:var(--bg2);border-top:1px solid var(--border);padding:7px 8px max(8px,env(safe-area-inset-bottom));display:flex;align-items:stretch;gap:4px}
+#bnav::before,#bnav .tab-mid::before{display:none}
+#bnav .tab{flex:1;min-width:0;min-height:56px;gap:4px;border:1px solid transparent;color:var(--text2);background:transparent;border-radius:12px;margin:0;padding:7px 3px;box-shadow:none}
+#bnav .tab .ti{opacity:1;font-size:1.22rem;line-height:1.2;transform:none;filter:none}
+#bnav .tab .tl{display:block;color:inherit;font-weight:650;font-size:.76rem;letter-spacing:0;line-height:1.2;text-transform:none;text-align:center;overflow-wrap:anywhere}
+#bnav .tab-mid{width:auto;height:auto;position:relative;flex:1}
+#bnav .tab-mid .ti{color:inherit}
+#bnav .tab.active{background:#293e51;border-color:#536b80;color:var(--amber3)}
+#bnav .tab.active .tl{color:var(--amber3)}
+#bnav .tab:focus-visible,.btn:focus-visible{outline:3px solid var(--amber3);outline-offset:2px}
+@media(min-width:650px){#home-list{width:100%;max-width:740px;margin-inline:auto}}
+@media(max-width:360px){.home-hdr,.scr-hdr{padding-inline:12px}.scr-scroll{padding-inline:12px}.logo-row{gap:7px}.lang-btn{min-width:38px}.simple-home{padding:16px}}
 </style>
 </head>
 <body>
@@ -557,18 +627,19 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
     <span id="scan-count-badge" style="font-size:.72rem;color:var(--text3)"></span>
   </div>
   <div class="scr-scroll">
+    <div class="simple-guidance"><strong>1 di 3 · Scegli il documento</strong><p>Se l’assicurazione ha rifiutato o offerto meno del previsto, descrivi prima il problema. Quando scegli PDF o foto parte l’analisi. Poi leggi il risultato.</p></div>
     <div class="step-block">
-      <div class="step-head"><span class="step-num">1</span><span class="step-tt">Hai un sinistro da verificare?</span><span class="step-opt">facoltativo</span></div>
+      <div class="step-head"><span class="step-num">1</span><span class="step-tt">La compagnia ha rifiutato? Descrivi cosa è successo</span><span class="step-opt">facoltativo</span></div>
       <textarea class="input" id="sinistro-input" rows="4" maxlength="3000" placeholder="Descrivi cosa è successo: data, fatti, danni, eventuali risposte della compagnia. Il risultato è un aiuto alla verifica, non un verdetto." data-i18n-attr="placeholder:placeholder_sinistro"></textarea>
       <div class="step-hint">Esempio: "Furto auto 12/06 davanti casa, denuncia ai Carabinieri il giorno stesso. La compagnia rifiuta perché non avevo l'antifurto attivo."</div>
     </div>
     <div class="step-block">
-      <div class="step-head"><span class="step-num">2</span><span class="step-tt">Carica la polizza</span></div>
-      <div id="upload-zone">
+      <div class="step-head"><span class="step-num">2</span><span class="step-tt">Scegli il PDF o la foto</span></div>
+      <button id="upload-zone" type="button" aria-label="Scegli il documento da analizzare">
         <div style="font-size:2.6rem;margin-bottom:10px;color:var(--gold3)">&#128194;</div>
         <div style="font-size:.98rem;color:var(--text);margin-bottom:5px">Tocca per selezionare il documento</div>
         <div style="font-size:.76rem;color:var(--text3)">PDF o foto della polizza - max 3 MB (le foto vengono ottimizzate)</div>
-      </div>
+      </button>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
         <button class="btn btn-outline btn-full" id="btn-pdf" data-i18n="btn_upload">&#128196; Carica PDF</button>
         <button class="btn btn-outline btn-full" id="btn-photo" data-i18n="btn_camera">&#128247; Scatta foto</button>
@@ -576,7 +647,7 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
     </div>
     <div id="scan-free-info" class="card2 hide">
       <div style="font-size:.82rem;color:var(--text2);margin-bottom:5px">&#128273; Piano gratuito</div>
-      <div style="font-size:.76rem;color:var(--text3);line-height:1.6">Stai usando la tua <strong style="color:var(--gold)" id="scans-left-text">1</strong> analisi di prova completa. Report incluso. Per una seconda analisi o per generare la lettera pronta serve Sherlock Pro, Lettera Singola o Pass Founder.</div>
+      <div style="font-size:.76rem;color:var(--text3);line-height:1.6">Analisi complete gratuite rimaste: <strong style="color:var(--gold)" id="scans-left-text">1</strong>. La lettura del risultato è inclusa. Per ulteriori analisi e bozze avanzate, consulta le opzioni e i prezzi prima di scegliere.</div>
     </div>
     <div style="font-size:.74rem;color:var(--text3);text-align:center;padding:10px 0;border-top:1px solid var(--border)">Includi frontespizio e condizioni generali per massima accuratezza</div>
   </div>
@@ -585,7 +656,7 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
 
 <div id="screen-analyzing" class="screen">
   <div class="an-glass">&#128269;</div>
-  <div class="an-title">Sherlock sta indagando</div>
+  <div class="an-title">Sherlock sta leggendo la polizza</div>
   <div class="an-step" id="an-step">Lettura documento in corso</div>
   <div class="an-bar"><div class="an-fill" id="an-fill"></div></div>
   <img class="an-dog" src="/app/img/dog_icon.png" alt="">
@@ -608,9 +679,10 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
 <div id="screen-letter" class="screen">
   <div class="scr-hdr">
     <div class="btn-back" id="btn-letter-back">&#8249;</div>
-    <h2>Genera Documento</h2>
+    <h2>Prepara una bozza</h2>
   </div>
   <div class="scr-scroll">
+    <div class="simple-guidance"><strong>3 di 3 · Prepara la risposta</strong><p>Scegli il tipo di lettera. Controlla testo e riferimenti prima di decidere se inviarla. Sherlock non invia nulla automaticamente.</p></div>
     <div class="lt-type">
       <div class="lt-btn active" data-t="reclamo">&#128233; Reclamo</div>
       <div class="lt-btn" data-t="ivass">&#127963; IVASS</div>
@@ -849,10 +921,10 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
   </div>
 </div>
 
-<nav id="bnav">
-  <div class="tab active" id="tab-home"><span class="ti">&#127968;</span><span class="tl" data-i18n="nav_home">HOME</span></div>
-  <div class="tab tab-mid" id="tab-scan"><span class="ti">&#128269;</span></div>
-  <div class="tab" id="tab-set"><span class="ti">&#9881;</span><span class="tl" data-i18n="nav_settings">INFO</span></div>
+<nav id="bnav" aria-label="Navigazione principale">
+  <button class="tab active" id="tab-home" type="button"><span class="ti" aria-hidden="true">&#127968;</span><span class="tl" data-i18n="nav_home">Home</span></button>
+  <button class="tab tab-mid" id="tab-scan" type="button"><span class="ti" aria-hidden="true">&#128269;</span><span class="tl" data-i18n="nav_scan">Analizza</span></button>
+  <button class="tab" id="tab-set" type="button"><span class="ti" aria-hidden="true">&#9881;</span><span class="tl" data-i18n="nav_settings">Impostazioni</span></button>
 </nav>
 </div>
 
@@ -900,7 +972,7 @@ var I18N = {
     btn_camera: 'Scatta foto',
     btn_analyze: 'Avvia analisi',
     btn_generate_letter: 'Genera lettera di reclamo',
-    placeholder_sinistro: 'Descrivi il sinistro (opzionale)...',
+    placeholder_sinistro: 'Descrivi cosa è successo o perché la compagnia ha rifiutato…',
     placeholder_email: 'tua@email.it',
     placeholder_code: 'SHK-XXXX-XXXX',
     title_analysis: 'Analisi della polizza',
@@ -1133,12 +1205,16 @@ function renderHome(){
     '<div class="stat"><div class="stat-n">'+S.analyses.length+'</div><div class="stat-l">ANALISI SALVATE</div></div>';
   var list=document.getElementById("home-list");
   var h="";
-  if(!S.analyses.length){
-    h='<section class="hc fascicolo-start"><div class="fascicolo-kicker">IL TUO FASCICOLO</div><h1 class="hc-title">Dal diniego alla clausola.</h1><p class="hc-sub">Sherlock mette in evidenza i passaggi della polizza da controllare e ti aiuta a capire che cosa chiedere alla compagnia.</p><button type="button" class="btn btn-gold btn-full hc-cta" id="btn-es">Inizia la prima analisi gratuita</button><div class="hc-trust">PDF o foto. Non serve una carta per iniziare.</div></section><a class="fascicolo-preview" href="/#fascicolo-demo"><span class="fascicolo-kicker">CASO SIMULATO</span><strong>Quella pagina cambia il calcolo.</strong><span>Segui un caso di infiltrazione senza caricare nulla.</span><span class="fascicolo-preview-cta">Guarda la demo <span aria-hidden="true">→</span></span></a>';
-  }else{
-    h+='<div style="padding:8px 0 4px;font-size:.7rem;color:var(--text3);letter-spacing:.1em;margin-bottom:6px">ANALISI RECENTI</div>';
+  var canStart=canScan();
+  var hasFree=!S.isPro && freeLeft()>0;
+  var cta=S.isPro?"Analizza una polizza":hasFree?"Inizia la prima analisi gratuita":canStart?"Analizza in anteprima":"Vedi le opzioni per un’altra analisi";
+  var note=S.isPro?"Usa le funzioni del tuo piano.":hasFree?"Non serve pagare per la prima analisi.":canStart?"La prima analisi gratuita è già stata usata. Questa analisi è un’anteprima.":"Hai già usato la prima analisi gratuita. Vedi condizioni e prezzi prima di scegliere.";
+  h='<section class="hc simple-home"><h1 class="hc-title">Capisci la tua assicurazione.</h1><p class="hc-sub">Vuoi sapere che cosa copre la polizza o perché la compagnia non vuole pagare? Sherlock ti aiuta a trovare i punti da controllare.</p><button type="button" class="btn btn-gold btn-full hc-cta" id="btn-es">'+cta+'</button><p class="hc-trust">'+note+'</p></section>'+
+    '<ol class="hc-steps simple-steps"><li><b>1. Scegli il documento</b><span>PDF o foto della polizza. Se c’è un rifiuto, descrivi prima cosa è successo.</span></li><li><b>2. Leggi il risultato</b><span>Capisci cosa è coperto, cosa può essere escluso e quali pagine rileggere.</span></li><li><b>3. Decidi come rispondere</b><span>Puoi chiedere chiarimenti. Le bozze avanzate possono essere a pagamento; nessun invio automatico.</span></li></ol>'+
+    '<div class="hc-more simple-more"><a class="btn btn-outline btn-full" href="/#fascicolo-demo">Prova un caso inventato (senza documenti)</a><a class="hc-link" href="/area-lavoro/">Prepara appunti gratis, senza analisi AI</a></div>';
+  if(S.analyses.length){
+    h+='<div class="simple-history">Le tue analisi precedenti</div>';
     S.analyses.forEach(function(a){h+=cardHtml(a);});
-    if(!S.isPro&&freeLeft()===0){h+='<div class="upgrade-bar mt8"><div class="upgrade-text"><div class="upgrade-title">Analisi gratuite esaurite</div><div class="upgrade-sub">Passa a Pro per continuare con analisi e bozze personalizzabili</div></div><button class="btn btn-gold btn-sm" id="btn-upgrade-home">Pro &#8250;</button></div>';}
   }
   list.innerHTML=h;
   var es=document.getElementById("btn-es");if(es)es.addEventListener("click",goScanner);
@@ -1156,7 +1232,7 @@ function viewA(a){
   if (isPreview) track('preview_report_viewed', { rischio: a.rischio||'?' });
   var rc=(a.rischio||"").toLowerCase();
   var rl={basso:"Rischio basso",medio:"Rischio medio",alto:"Rischio elevato",critico:"Rischio critico - azione urgente"};
-  var h="";
+  var h='<div class="simple-guidance"><strong>2 di 3 · Leggi il risultato</strong><p>Parti dal riepilogo, poi apri i punti che Sherlock segnala e controlla i riferimenti nella polizza. È un aiuto alla verifica, non un verdetto. Se vuoi rispondere alla compagnia, valuta una richiesta di chiarimento o una bozza da rivedere.</p></div>';
   if (isPreview) {
     h+='<div class="card2 mb12" style="border-color:var(--gold3);text-align:center;padding:14px"><div style="font-size:.66rem;letter-spacing:.18em;color:var(--gold3);font-weight:800;text-transform:uppercase;margin-bottom:4px">Modalità anteprima</div><div style="font-size:.84rem;color:var(--text2);line-height:1.5">Hai già usato la tua analisi gratuita completa. Questa è un\'anteprima: rischio, riepilogo e prime 3 esclusioni.</div></div>';
   }
@@ -1164,7 +1240,7 @@ function viewA(a){
   var vs=a.valutazione_sinistro;
   if(vs && vs.esito){
     var ec=String(vs.esito).toLowerCase();
-    var labels={coperto:"Sinistro probabilmente coperto",non_coperto:"Sinistro escluso dalla polizza",dubbio:"Esito dubbio: probabile contestazione",da_approfondire:"Servono ulteriori elementi"};
+    var labels={coperto:"Sinistro probabilmente coperto",non_coperto:"Possibile esclusione da verificare",dubbio:"Serve verificare le condizioni",da_approfondire:"Servono ulteriori elementi"};
     var icone={coperto:"✓",non_coperto:"✗",dubbio:"⚠",da_approfondire:"?"};
     h+='<div class="vs-banner '+ec+'">';
     h+='<div class="vs-tag">'+icone[ec]+' '+xe(vs.esito.replace("_"," "))+'</div>';
@@ -1365,7 +1441,7 @@ function init(){
   try{
     load();
     track('app_open', { is_pro: S.isPro?1:0, free_used: S.freeUsed||0, build: APP_BUILD, lang: currentLang });
-    setTimeout(function(){try{if(!S.onboardingDone){show("onboard",true);}else{goHome();show("home");}}catch(e){goHome();show("home");}},S.onboardingDone?700:1400);
+    setTimeout(function(){try{goHome();}catch(e){goHome();show("home");}},S.onboardingDone?700:1400);
     on("btn-skip","click",function(){S.onboardingDone=true;save();track('onboarding_completed',{});goHome();show("home");});
     on("btn-ob-next","click",function(){if(slide<2)setSlide(slide+1);else{S.onboardingDone=true;save();track('onboarding_completed',{via:'cta_scan'});goHome();goScanner();}});
     on("tab-home","click",function(){goHome();show("home");});
@@ -1436,3 +1512,4 @@ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded"
 </script>
 </body>
 </html>
+
