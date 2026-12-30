@@ -169,9 +169,11 @@ const jsonLd = [
       if (!r.ok || !data.approveUrl) {
         throw new Error(data.error || 'Errore creazione ordine');
       }
-      if (typeof w.sherlockTrack === 'function') {
-        w.sherlockTrack('paypal_redirect_singolo', { value: 3.99, currency: 'EUR' });
-      }
+      try {
+        if (typeof w.sherlockTrack === 'function') {
+          w.sherlockTrack('paypal_redirect_singolo', { value: 3.99, currency: 'EUR' });
+        }
+      } catch { /* Analytics must not block payment. */ }
       window.location.href = data.approveUrl;
     } catch (e: any) {
       btn.disabled = false;

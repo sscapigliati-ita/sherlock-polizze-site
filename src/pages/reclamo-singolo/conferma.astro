@@ -70,7 +70,9 @@ import Footer from '../../components/Footer.astro';
       <div class="text-red-400 text-5xl mb-4">✗</div>
       <h1 class="text-2xl font-extrabold text-white mb-2">Errore durante la conferma</h1>
       <p id="err-msg" class="text-red-300 mb-6"></p>
-      <a href="/reclamo-singolo" class="inline-block text-gold-400 hover:underline">Torna all'acquisto</a>
+      <p class="text-sm text-navy-200 mb-4">Se hai già autorizzato il pagamento, non iniziare un nuovo acquisto. Verifica prima lo stato su PayPal e riprova la conferma dello stesso ordine.</p>
+      <button id="btn-riprova-conferma" type="button" class="hidden inline-flex bg-gold-400 text-navy-900 font-bold px-5 py-3 rounded-lg">Riprova la conferma</button>
+      <p class="mt-4 text-sm text-navy-300">Se il problema persiste, <a href="mailto:scaplab@sherlockpolizze.it" class="text-gold-400 underline">contatta l'assistenza</a> indicando il riferimento della transazione, senza inviare password o documenti.</p>
     </div>
   </section>
 
@@ -87,6 +89,11 @@ import Footer from '../../components/Footer.astro';
   const errMsg = document.getElementById('err-msg');
   const codiceOut = document.getElementById('codice-out');
   const warnMail = document.getElementById('warn-mail');
+  const retryBtn = document.getElementById('btn-riprova-conferma');
+  if (orderId && retryBtn) {
+    retryBtn.classList.remove('hidden');
+    retryBtn.addEventListener('click', () => window.location.reload());
+  }
 
   async function conferma() {
     if (!orderId) {

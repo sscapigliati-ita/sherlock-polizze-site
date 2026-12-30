@@ -85,11 +85,10 @@ const jsonLd = [
     <p class="text-lg text-navy-300 max-w-2xl mx-auto mb-3">
       <strong class="text-white">Hai già visto l'analisi.</strong>
       Ora ti serve la lettera per contestare: reclamo formale, esposto IVASS o diffida.
-      Parti con la <strong class="text-white">Lettera singola a 3,99&nbsp;€</strong> —
-      passi a Pro solo se hai più pratiche da seguire.
+      Scegli tra <strong class="text-white">Lettera singola a 3,99&nbsp;€</strong> (1 analisi + 1 lettera) e <strong class="text-white">Pass Pro 1 mese a 2,99&nbsp;€</strong> (accesso per 30 giorni, senza rinnovo automatico).
     </p>
     <p class="text-sm text-navy-400 max-w-2xl mx-auto">
-      Un reclamo scritto male può costarti molto più di un abbonamento annuale.
+      Queste sono le offerte acquistabili sul sito tramite PayPal. Nell'app Android verifica le offerte disponibili prima di acquistare.
     </p>
 
   </section>
@@ -101,7 +100,7 @@ const jsonLd = [
         <div class="flex-1">
           <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/40 px-3 py-1 rounded-full text-[11px] uppercase tracking-widest text-emerald-300 font-extrabold mb-3">
             <span aria-hidden="true">⚡</span>
-            Consigliato · La prima lettera
+            Una tantum · 1 analisi + 1 lettera
           </div>
           <h2 class="text-2xl lg:text-3xl font-extrabold text-white mb-2">
             Lettera singola — <span class="text-gold-400">3,99&nbsp;€</span>
@@ -425,7 +424,10 @@ const jsonLd = [
       });
       const data = await r.json();
       if (!r.ok || !data.approveUrl) throw new Error(data.error ?? 'Errore inatteso');
-      sessionStorage.setItem('sherlock_pending', JSON.stringify({ piano, email, orderId: data.orderId }));
+      // Storage is best-effort; the return URL carries the order token.
+      // A browser privacy policy must not prevent the PayPal redirect.
+      try { sessionStorage.setItem('sherlock_pending', JSON.stringify({ piano, email, orderId: data.orderId })); }
+      catch { /* Continue without session storage. */ }
       window.location.href = data.approveUrl;
     } catch (e: any) {
       err.textContent = e?.message ?? 'Errore';
