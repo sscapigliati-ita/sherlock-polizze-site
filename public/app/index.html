@@ -742,7 +742,7 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
         <div class="pw-plan-name">Lettera Singola</div>
         <div class="pw-plan-price">3,99 &euro; <small>una tantum</small></div>
       </div>
-      <div class="pw-plan-body">Codice usa-e-getta per generare <b>1 lettera</b> (Reclamo, IVASS o Diffida). Zero abbonamento, valido 30 giorni.</div>
+      <div class="pw-plan-body">Codice usa-e-getta per generare <b>1 lettera</b> (Reclamo, IVASS o Diffida). Il percorso dedicato sul sito guida dall’analisi AI alla bozza. Zero abbonamento, valido 30 giorni.</div>
       <button class="btn btn-outline btn-full" id="btn-cta-singola">&#128231; Compra la lettera singola</button>
     </div>
 
@@ -763,11 +763,11 @@ button:disabled{cursor:not-allowed;opacity:.55;filter:saturate(.55)}
     <input type="email" class="input mb12" id="pw-email" placeholder="nome@esempio.it" autocomplete="email" data-i18n-attr="placeholder:placeholder_email">
     <button class="btn btn-gold btn-full" id="btn-activate-email" data-i18n="activate_email_btn">Attiva con email</button>
     <div id="pw-err" class="mt8 hide"><small class="text-danger" id="pw-err-msg">Errore</small></div>
-    <div id="pw-ok" class="mt8 hide"><small class="text-ok">&#10003; Licenza attivata! Sherlock Pro per 12 mesi.</small></div>
+    <div id="pw-ok" class="mt8 hide"><small class="text-ok">&#10003; Codice registrato. Durata e funzioni dipendono dal piano associato al codice.</small></div>
     <details class="mt12" style="cursor:pointer">
       <summary style="font-size:.78rem;color:var(--text3);text-align:center">Ho un codice manuale (avanzato)</summary>
       <div class="mt8">
-        <label class="lbl">Codice attivazione (12 mesi)</label>
+        <label class="lbl">Codice di accesso</label>
         <input type="text" class="input mb12" id="pw-code" placeholder="SHK-XXXX-XXXX" maxlength="12" style="text-transform:uppercase;letter-spacing:.1em;" data-i18n-attr="placeholder:placeholder_code">
         <button class="btn btn-outline btn-full" id="btn-activate">Attiva con codice</button>
       </div>
@@ -1341,7 +1341,7 @@ function mkAcc(title,items,fn){
 function toggleAcc(h){var b=h.nextElementSibling,ar=h.querySelector(".acc-ar"),o=b.classList.toggle("open");if(ar)ar.style.transform=o?"rotate(90deg)":"";}
 function renderSettings(){
   var c=document.getElementById("lic-card");
-  if(S.isPro){c.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><img src="/app/img/dog_icon.png" style="width:22px;height:22px;border-radius:50%"><span style="color:var(--gold);font-weight:bold">Sherlock Pro attivo</span></div><small style="color:var(--text3)">Licenza 12 mesi &middot; Codice: '+(S.proCode||"&mdash;")+'</small>';}
+  if(S.isPro){c.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><img src="/app/img/dog_icon.png" style="width:22px;height:22px;border-radius:50%"><span style="color:var(--gold);font-weight:bold">Codice registrato</span></div><small style="color:var(--text3)">Validità e funzioni secondo il piano associato al codice. Codice: '+(S.proCode||"&mdash;")+'</small>';}
   else{
     var rem=freeLeft();
     c.innerHTML='<div style="color:var(--text2);margin-bottom:6px;font-size:.9rem">Piano gratuito</div>'+
@@ -1479,7 +1479,7 @@ function init(){
       var c=document.getElementById("pw-code").value;
       var err=document.getElementById("pw-err"),ok=document.getElementById("pw-ok"),em=document.getElementById("pw-err-msg");
       err.classList.add("hide");ok.classList.add("hide");
-      if(validCode(c)){S.isPro=true;S.proCode=c.trim().toUpperCase();save();track('pro_activated',{method:'code'});ok.classList.remove("hide");Br.vibe();Br.toast("Sherlock Pro attivato!");setTimeout(function(){goHome();show("home");},1500);}
+      if(validCode(c)){S.isPro=true;S.proCode=c.trim().toUpperCase();save();track('pro_activated',{method:'code'});ok.classList.remove("hide");Br.vibe();Br.toast("Codice registrato.");setTimeout(function(){goHome();show("home");},1500);}
       else{if(em)em.textContent="Codice non valido. Verificare il formato SHK-XXXX-XXXX.";err.classList.remove("hide");}
     });
     on("btn-activate-email","click",function(){
@@ -1492,7 +1492,7 @@ function init(){
       apicall(ENDP_ATTIVA,"POST",{"Content-Type":"application/json"},JSON.stringify({email:email})).then(function(r){
         btn.disabled=false;btn.textContent="Attiva con email";
         if(r&&r.error){if(em)em.textContent=r.error;err.classList.remove("hide");return;}
-        if(r&&r.codice){S.isPro=true;S.proCode=r.codice;save();track('pro_activated',{method:'email'});ok.classList.remove("hide");Br.vibe();Br.toast("Sherlock Pro attivato!");setTimeout(function(){goHome();show("home");},1500);}
+        if(r&&r.codice){S.isPro=true;S.proCode=r.codice;save();track('pro_activated',{method:'email'});ok.classList.remove("hide");Br.vibe();Br.toast("Codice registrato.");setTimeout(function(){goHome();show("home");},1500);}
       }).catch(function(e){btn.disabled=false;btn.textContent="Attiva con email";if(em)em.textContent=(e&&e.message)||"Errore di rete";err.classList.remove("hide");});
     });
     on("btn-support","click",function(){Br.url("mailto:"+MAIL+"?subject=Sherlock+v3.0+Supporto");});
