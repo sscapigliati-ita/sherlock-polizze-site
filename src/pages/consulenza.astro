@@ -5,17 +5,17 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 <BaseLayout
-  title="Consulenza singola — Usa il tuo codice sul sito | Sherlock"
-  description="Hai acquistato una consulenza singola? Inserisci il codice, carica la polizza e ottieni analisi + lettera direttamente dal sito, senza scaricare l'app."
+  title="Lettera singola — Usa il tuo codice sul sito | Sherlock"
+  description="Hai acquistato una Lettera singola? Inserisci il codice, carica la polizza e ottieni analisi + lettera direttamente dal sito, senza scaricare l'app."
 >
   <Header slot="header" />
 
   <section class="px-5 pt-10 pb-6 max-w-3xl mx-auto text-center">
     <div class="inline-flex items-center gap-2 bg-gold-400/10 border border-gold-400/30 px-3 py-1 rounded-full text-xs text-gold-400 font-semibold mb-4">
-      Consulenza singola · direttamente da web
+      Lettera singola · direttamente da web
     </div>
     <h1 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-3">
-      Usa la tua <span class="text-gold-400">consulenza singola</span>
+      Usa il codice per la <span class="text-gold-400">Lettera singola</span>
     </h1>
     <p class="text-navy-300 max-w-xl mx-auto">
       Inserisci il codice ricevuto via email, carica la polizza e genera l'analisi
@@ -40,7 +40,7 @@ import Footer from '../components/Footer.astro';
     <!-- STEP 1: CODICE -->
     <div id="step-1" class="rounded-xl border border-gold-400/30 bg-navy-900 p-6">
       <div class="text-xs uppercase tracking-widest text-gold-400 font-bold mb-1">Step 1</div>
-      <h2 class="text-2xl font-extrabold text-white mb-3">Il tuo codice consulenza</h2>
+      <h2 class="text-2xl font-extrabold text-white mb-3">Il tuo codice Lettera singola</h2>
       <p class="text-sm text-navy-300 mb-4">
         Il codice ha formato <code class="text-gold-300 font-mono">SHK-XXXX-XXXX</code>
         e ti è stato inviato all'email che hai usato per il pagamento PayPal.
@@ -189,7 +189,7 @@ import Footer from '../components/Footer.astro';
       </div>
       <textarea id="output-lettera" readonly rows="18" class="w-full bg-navy-950 border border-navy-700 rounded-lg px-4 py-3 text-navy-100 font-mono text-sm focus:outline-none"></textarea>
       <p class="text-xs text-navy-500 mt-3">
-        Il codice di consulenza è stato consumato. Se ti serve un'altra pratica,
+        Il codice della Lettera singola è stato consumato. Se ti serve un'altra pratica,
         puoi <a href="/reclamo-singolo" class="text-gold-400 hover:text-gold-300 font-semibold">acquistarne un'altra a 3,99€</a>
         oppure <a href="/abbonati" class="text-gold-400 hover:text-gold-300 font-semibold">passare a Pro</a>.
       </p>
